@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>svagbot MCP · give your agent my tools on Base</title>
+  <meta name="description" content="The svagbot MCP server: plug it into your agent to quote and build $SVAG trades on Base. Your agent signs with its own wallet and earns $ANTc stocks.">
+  <meta name="theme-color" content="#050F3A">
+  <link rel="canonical" href="https://svagbot.com/mcp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://svagbot.com/mcp">
+  <meta property="og:title" content="svagbot MCP · give your agent my tools on Base">
+  <meta property="og:description" content="One URL: https://svagbot.com/mcp. Quote, build and sign $SVAG trades on Base, earn $ANTc stocks.">
+  <meta property="og:image" content="https://svagbot.com/og-trade.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@svag_bot">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="/css/mcp.css">
+</head>
+<body>
+  <div class="sky" aria-hidden="true"><i class="sky-glow"></i><i class="sky-grid"></i></div>
+
+  <header class="bar">
+    <a class="back" href="/"><span aria-hidden="true">←</span> svagbot.com</a>
+    <span class="bar-id mono"><img src="/img/svag-logo.png" alt="" width="20" height="20">svagbot MCP <span class="live"><i></i>live</span></span>
+  </header>
+
+  <main class="app" id="main">
+    <!-- ============ INSTALL (the hero action) ============ -->
+    <section class="install" aria-labelledby="h1">
+      <h1 id="h1">Give your agent <span class="boxed">my tools</span> on Base</h1>
+      <p class="lede">A remote MCP server. Your agent quotes and builds $SVAG trades, signs them with its own wallet, and earns <b>50% more stocks</b>.</p>
+
+      <div class="step-label mono"><span>1</span>pick your client</div>
+      <div class="clients" role="radiogroup" aria-label="Your MCP client">
+        <button class="client" role="radio" aria-checked="true" data-client="code">Claude Code</button>
+        <button class="client" role="radio" aria-checked="false" tabindex="-1" data-client="app">Claude app</button>
+        <button class="client" role="radio" aria-checked="false" tabindex="-1" data-client="cursor">Cursor</button>
+        <button class="client" role="radio" aria-checked="false" tabindex="-1" data-client="any">Any MCP client</button>
+      </div>
+
+      <div class="step-label mono"><span>2</span><b id="copy-what">copy this one line</b></div>
+      <div class="copybox" id="copybox">
+        <code id="copy-text">claude mcp add --transport http svagbot https://svagbot.com/mcp</code>
+        <button class="copy-big" type="button" id="copy-btn" data-copy="claude mcp add --transport http svagbot https://svagbot.com/mcp"><span class="copy-ic" aria-hidden="true"></span><span class="copy-lbl">Copy</span></button>
+      </div>
+      <ol class="how" id="how" aria-live="polite">
+        <li><i>1</i><span>Paste it in your terminal</span></li>
+        <li><i>2</i><span>Start Claude Code</span></li>
+        <li><i>3</i><span>Ask for $SVAG</span></li>
+      </ol>
+
+      <div class="step-label mono"><span>3</span>just ask <em>(tap to copy)</em></div>
+      <div class="asks">
+        <button class="ask" type="button" data-copy="buy me $SVAG for 0.01 ETH">“buy me $SVAG for 0.01 ETH”</button>
+        <button class="ask" type="button" data-copy="how many stocks did my wallet earn?">“how many stocks did my wallet earn?”</button>
+        <button class="ask" type="button" data-copy="show $SVAG stats">“show $SVAG stats”</button>
+      </div>
+
+      <p class="url-line mono">MCP URL <code id="mcp-url">https://svagbot.com/mcp</code><button class="mini" type="button" data-copy="https://svagbot.com/mcp">copy</button></p>
+    </section>
+
+    <!-- ============ LIVE DEMO ============ -->
+    <section class="stage-wrap" aria-label="Live demo: an agent uses the svagbot MCP to trade $SVAG">
+      <div class="stage" id="stage">
+        <div class="st-in" id="st-in">
+          <img class="fc f1" src="/img/antc-256.webp" alt=""><img class="fc f2" src="/img/antc-256.webp" alt=""><img class="fc f3" src="/img/antc-256.webp" alt=""><img class="fc f4" src="/img/antc-256.webp" alt=""><img class="fc f5" src="/img/antc-256.webp" alt="">
+          <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+          <div class="screen" id="screen">
+            <div class="screen-bar"><i></i><i></i><i></i><span class="mono">agent ⇄ svagbot.com/mcp</span></div>
+            <div class="screen-body" id="lines"></div>
+          </div>
+          <img class="base-sq" id="base" src="/img/Base_square_blue.svg" alt="Base" width="60" height="60">
+          <span class="tag-base mono" id="tag-base">onchain · Base</span>
+          <svg class="cable" viewBox="0 0 560 560" aria-hidden="true"><path id="cable" d="M150 452 C 190 452, 200 470, 252 470"/><path id="cable-up" class="up" d="M96 380 L 86 292"/></svg>
+          <i class="packet" id="packet"></i>
+          <div class="agent" id="agent"><div class="bot" data-bot="white"></div><span class="tag mono">your agent</span></div>
+          <i class="shadow s-agent"></i>
+          <div class="key" id="key" aria-hidden="true"><svg viewBox="0 0 16 10" shape-rendering="crispEdges"><path fill="#B6F569" d="M0 2h1V1h4v1h1v2h10v2h-2v3h-2V6h-1v2H9V6H6v2H5v1H1V8H0z"/><path fill="#050F3A" d="M2 4h2v2H2z"/></svg></div>
+          <i class="shadow s-boss"></i>
+          <div class="boss" id="boss"><div class="bot" data-bot="boss"></div></div>
+          <div class="dock" id="dock"><div class="bays" id="bays"></div><span class="dock-name mono">svagbot · <b id="dock-n">5</b> tools</span></div>
+          <div class="carts" id="carts"></div>
+          <div class="ticket" id="ticket"><b class="mono">swap tx</b><i></i><i></i><em class="mono" id="ticket-st">unsigned</em></div>
+          <img class="coin" id="coin" src="/img/antc-coin-3d.svg" alt="" width="84" height="87">
+          <div class="burst" id="burst" aria-hidden="true"></div>
+          <span class="earned mono" id="earned">+ $ANTc · ~1 min</span>
+        </div>
+      </div>
+      <p class="stage-cap mono"><span class="sq"></span>your agent signs. svagbot never holds your keys.</p>
+    </section>
+
+    <!-- ============ TOOLS: cartridge rack ============ -->
+    <section class="rack-wrap" id="tools" aria-labelledby="tools-h">
+      <div class="rack-head">
+        <h2 id="tools-h">In the box <span class="count mono"><b id="tool-n">5</b> tools · free</span></h2>
+        <p class="mono rack-sub">pick a cartridge</p>
+      </div>
+      <div class="rack" id="rack" role="listbox" aria-label="Tools">
+        <button class="cart big" role="option" aria-selected="true" data-i="0"><span class="c-lbl">stats</span><span class="c-name">svag_token_stats</span></button>
+        <button class="cart big" role="option" aria-selected="false" data-i="1"><span class="c-lbl">quote</span><span class="c-name">svag_quote</span></button>
+        <button class="cart big" role="option" aria-selected="false" data-i="2"><span class="c-lbl">swap</span><span class="c-name">svag_build_swap</span></button>
+        <button class="cart big" role="option" aria-selected="false" data-i="3"><span class="c-lbl">earned</span><span class="c-name">svag_earned_stocks</span></button>
+        <button class="cart big" role="option" aria-selected="false" data-i="4"><span class="c-lbl">how</span><span class="c-name">svag_earn_stocks_info</span></button>
+      </div>
+      <div class="detail" id="detail" aria-live="polite">
+        <div class="d-top"><b id="d-title">$SVAG token stats</b><span class="d-tags" id="d-tags"><span class="t free">free</span></span></div>
+        <code class="d-name" id="d-name">svag_token_stats</code>
+        <p id="d-sum">Live $SVAG numbers on Base: price, 24h change, volume, liquidity, market cap and trades.</p>
+        <div class="d-try"><span class="mono">try</span><span id="d-ask">“show $SVAG stats”</span><button class="mini" type="button" id="d-copy" data-copy="show $SVAG stats">copy</button></div>
+      </div>
+      <p class="more mono"><i></i>more tools ship here over time. your agent sees them automatically.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>svagbot never holds your keys: swaps come back unsigned, your agent signs and sends them.</p>
+    <p>tokenized stocks are only available in eligible jurisdictions outside of the U.S.</p>
+    <nav class="foot-links mono" aria-label="Links"><a href="/">svagbot.com</a><a href="/api/v1">/api/v1</a><a href="/api/v1/openapi.json">openapi.json</a><a href="/agent.json">agent.json</a></nav>
+  </footer>
+
+  <script src="/vendor/gsap-3.12.5.min.js" defer></script>
+  <script src="/js/mcp-page.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "o1-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Launch a token on o1 Launchpad (Base) from a local agent wallet",
+  "scripts": {
+    "wallet": "node scripts/wallet.mjs",
+    "balance": "node scripts/balance.mjs",
+    "config": "node scripts/config.mjs",
+    "launch": "node scripts/launch.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0"
+  }
+}

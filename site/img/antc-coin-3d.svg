@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 540" width="520" height="540">
+  <!-- ANTc coin with volume (vector, any size): face with light falloff + rim edge below. Like og-trade.jpg. -->
+  <defs>
+    <radialGradient id="face" cx="36%" cy="30%" r="78%">
+      <stop offset="0" stop-color="#F3C9A6"/>
+      <stop offset=".45" stop-color="#DDA581"/>
+      <stop offset="1" stop-color="#B9805E"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8E5A3E"/>
+      <stop offset=".35" stop-color="#B57A57"/>
+      <stop offset=".7" stop-color="#9A6345"/>
+      <stop offset="1" stop-color="#6E432D"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="32%" cy="22%" r="40%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- rim (thickness) -->
+  <circle cx="260" cy="278" r="250" fill="url(#rim)"/>
+  <!-- face -->
+  <circle cx="260" cy="256" r="250" fill="url(#face)"/>
+  <circle cx="260" cy="256" r="246" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="4"/>
+  <circle cx="260" cy="256" r="250" fill="url(#shine)"/>
+  <!-- A\ mark -->
+  <g fill="#161412">
+    <path d="M152 362 L222 156 L268 156 L338 362 L292 362 L277 316 L213 316 L198 362 Z M225 278 L265 278 L245 216 Z"/>
+    <path d="M300 156 L342 156 L412 362 L370 362 Z"/>
+  </g>
+</svg>

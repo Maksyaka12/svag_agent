@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 64" width="1000" height="640">
+  <title>money stack</title>
+  <rect x="2" y="2" width="96" height="19" rx="3" fill="#2EB85E" stroke="#1E7A35" stroke-width="2"/>
+  <rect x="2" y="22" width="96" height="19" rx="3" fill="#2EB85E" stroke="#1E7A35" stroke-width="2"/>
+  <rect x="2" y="42" width="96" height="19" rx="3" fill="#2EB85E" stroke="#1E7A35" stroke-width="2"/>
+  <rect x="44" y="1" width="12" height="62" rx="1" fill="#F2D040" stroke="#C9A922" stroke-width="1"/>
+</svg>

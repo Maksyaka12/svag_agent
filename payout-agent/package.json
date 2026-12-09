@@ -1,0 +1,15 @@
+{
+  "name": "svag-payout-agent",
+  "private": true,
+  "type": "module",
+  "description": "$SVAG trade payout agent: watches the SVAG/ANTc pool, pays 0.25% of each trade in ANTc. SEND is OFF by default.",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning worker.mjs",
+    "once": "node --disable-warning=ExperimentalWarning worker.mjs --once",
+    "denylist": "node denylist.mjs",
+    "refill": "node --disable-warning=ExperimentalWarning refill.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "dependencies": { "viem": "2.58.4", "ox": "0.14.67" }
+}

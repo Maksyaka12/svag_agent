@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>agent setup</title>
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    :root { --bg: #071042; --card: #0B1A5C; --line: rgba(255,255,255,.16); --txt: #fff; --dim: rgba(255,255,255,.62); --lime: #B6F569; --red: #FF8A73; --yellow: #FFD12F; --blue: #0066FF; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--txt); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; display: grid; place-items: start center; padding: 32px 16px; }
+    main { width: min(100%, 640px); display: grid; gap: 16px; }
+    h1 { margin: 0; font-size: 22px; } p.sub { margin: 0; color: var(--dim); font-size: 13px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: grid; gap: 10px; }
+    .row { display: grid; grid-template-columns: 150px 1fr; gap: 10px; align-items: center; }
+    .row span:first-child { color: var(--dim); font-size: 12.5px; }
+    code, .mono, input, textarea { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-size: 12.5px; overflow-wrap: anywhere; }
+    input, textarea { width: 100%; background: rgba(255,255,255,.06); color: var(--txt); border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+    input[readonly] { color: var(--dim); } textarea { min-height: 76px; resize: vertical; }
+    button { cursor: pointer; border: 0; border-radius: 12px; padding: 12px 16px; font: 700 14px/1 system-ui, sans-serif; }
+    #as-connect { background: #fff; color: var(--blue); }
+    #as-sim { background: rgba(255,255,255,.12); color: #fff; } #as-send { background: var(--lime); color: #0A0B0D; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    .wbtn { background: rgba(255,255,255,.08); color: #fff; border: 1px solid var(--line); margin: 4px 6px 0 0; }
+    .ok { color: var(--lime); } .bad { color: var(--red); } .warn { color: var(--yellow); }
+    .msg { min-height: 1.5em; font-size: 13.5px; } .msg a { color: inherit; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body>
+<main>
+  <h1>ERC-8004 · set agent wallet</h1>
+  <p class="sub">IdentityRegistry 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 (Base). Owner-only. Every step is checked onchain before you sign.</p>
+
+  <section class="card">
+    <div class="row"><span>connected</span><code id="as-who">not connected</code></div>
+    <div class="actions"><button id="as-connect" type="button">connect wallet</button></div>
+    <div id="as-wallets"></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><span>ownerOf(agentId)</span><code id="as-owner">…</code></div>
+    <div class="row"><span>getAgentWallet now</span><code id="as-wallet">…</code></div>
+    <div class="row"><span>owner check</span><span id="as-check">—</span></div>
+  </section>
+
+  <section class="card">
+    <div class="row"><span>agentId</span><input id="as-id" readonly></div>
+    <div class="row"><span>newWallet</span><input id="as-new" readonly></div>
+    <div class="row"><span>deadline (unix s)</span><input id="as-deadline" inputmode="numeric" autocomplete="off" placeholder="e.g. 1796000000"></div>
+    <div class="row"><span>time left</span><span id="as-count">paste the deadline</span></div>
+    <div class="row"><span>signature</span><textarea id="as-sig" spellcheck="false" autocomplete="off" placeholder="0x…"></textarea></div>
+    <div class="actions"><button id="as-sim" type="button" disabled>1 · simulate</button><button id="as-send" type="button" disabled>2 · send</button></div>
+    <p class="msg" id="as-msg" role="status" aria-live="polite"></p>
+  </section>
+</main>
+<script type="module" src="/js/swap/agent-setup.js"></script>
+</body>
+</html>
