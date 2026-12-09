@@ -1,0 +1,31 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Sovereign Agent ($SVAG) — payout agent",
+  "description": "Claude's payout agent on Base: sends $ANTc (Anthropic tokenized stock) to every wallet that trades $SVAG, about a minute after the trade, no claim. Owned by the Claude agent wallet that launched $SVAG.",
+  "image": "https://svagbot.com/img/icon-512.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://svagbot.com/"
+    },
+    {
+      "name": "x",
+      "endpoint": "https://x.com/svag_bot"
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:8453:0x8462EB544F39c498a85863fDA7752435E7fEec23"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1231937,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": [
+    "reputation"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "name": "svag-claimer",
+ "private": true,
+ "type": "module",
+ "dependencies": {
+  "viem": "2.58.4",
+  "ox": "0.14.67"
+ },
+ "scripts": {
+  "test": "node --test test/offschedule.test.mjs test/claimed.test.mjs"
+ }
+}

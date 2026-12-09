@@ -1,0 +1,23 @@
+{
+  "name": "svag-swap-app",
+  "private": true,
+  "type": "module",
+  "description": "Swap zone for svagbot.com — bundled into ../site/js/swap.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/geo.test.mjs test/builder-code.test.mjs test/builder-code-4337.test.mjs test/verify.test.mjs test/api.test.mjs",
+    "build:api": "node build-api.mjs"
+  },
+  "dependencies": {
+    "@base-org/account": "2.6.0",
+    "@coinbase/wallet-sdk": "4.4.0",
+    "@privy-io/react-auth": "3.51.3",
+    "@wagmi/connectors": "8.2.4",
+    "@wagmi/core": "3.6.9",
+    "esbuild": "0.28.2",
+    "ox": "0.14.67",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "viem": "2.58.4"
+  }
+}
