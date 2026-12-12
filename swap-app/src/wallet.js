@@ -1,6 +1,6 @@
 // Wallet layer (loaded only when the swap zone needs it). Login/connect UI = Privy (lazy React island, ./privy.jsx):
 // external wallets only (MetaMask, Base Account / Coinbase Wallet, detected browser wallets incl. Rabby, WalletConnect).
-// No email / embedded wallets. Base (8453) only.
+// No email / embedded wallets (project rule). Base (8453) only.
 // Sends go through viem over the active wallet's own EIP-1193 provider, and EVERY transaction gets the site Builder Code
 // (ERC-8021, bc_ofkgcsgc) attached HERE, per call: appended to the calldata for EOAs, or as the `dataSuffix` capability of
 // wallet_sendCalls for smart wallets (so it lands at the end of the UserOperation callData) — see sendRaw.
@@ -41,7 +41,7 @@ async function waitFor(fn, ms, why) { const t = Date.now(); while (Date.now() - 
 function diagnose(reason) {
   const s = privyMod && privyMod.bridge ? privyMod.bridge.state : null;
   const iframe = [...document.querySelectorAll('iframe')].some((f) => /auth\.privy\.io/.test(f.src));
-  // one clear line to copy from the console when debugging
+  // one clear line to copy from the console
   console.error(`[svag wallet] Privy login unavailable → using direct wallet connect. reason: ${reason} · origin: ${location.origin} · ` +
     `privy sdk loaded: ${!!privyMod} · privy ready: ${s ? s.ready : 'no'} · wallets ready: ${s ? s.walletsReady : 'no'} · auth.privy.io iframe: ${iframe ? 'present' : 'missing'} · ` +
     `fix: Privy dashboard → App settings → Domains → Allowed Origins must contain exactly ${location.origin}; also check that no extension/ad-blocker blocks auth.privy.io.`);
@@ -154,7 +154,8 @@ export async function sendRaw({ to, data, value = 0n, gas }, wallet = active, { 
     if (id) {
       const st = await wc.waitForCallsStatus({ id, timeout: 600_000, pollingInterval: 1500 });
       const hash = st.receipts && st.receipts.length ? st.receipts[st.receipts.length - 1].transactionHash : null;
-      if (st.status !== 'success') throw new Error('transaction reverted');
+      // smart wallets pick their own gas limit; on the ANTc pools it is sometimes too tight on the first try → caller may retry
+      if (st.status !== 'success') throw Object.assign(new Error('transaction reverted'), { smartRevert: true });
       if (!hash) throw new Error('wallet returned no transaction hash');
       return { hash, viaCalls: true };
     }
