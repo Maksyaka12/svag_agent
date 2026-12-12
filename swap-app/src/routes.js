@@ -5,7 +5,11 @@
 // be simulated or signed. OpenOcean was removed 02.12 (Base Dashboard attributes aggregator swaps via Kyber/LI.FI only).
 import { verifyCalldata, verifyLifi, LIFI_DIAMOND, LIFI_INTEGRATOR } from './verify.js';
 
-export const KYBER_API = 'https://aggregator-api.kyberswap.com/base/api/v1';
+// KyberSwap endpoint: the browser goes through our same-origin proxy (site/api/kyber.js keeps the API key server-side);
+// server code (agent API / MCP) uses the keyed endpoint when KYBER_API_KEY is set, else the public one with our client id.
+const IN_BROWSER = typeof window !== 'undefined';
+const KYBER_KEY = !IN_BROWSER && typeof process !== 'undefined' && process.env ? process.env.KYBER_API_KEY : undefined;
+export const KYBER_API = IN_BROWSER ? '/api/kyber' : KYBER_KEY ? 'https://api.kyberswap.com/swap/base/api/v1' : 'https://aggregator-api.kyberswap.com/base/api/v1';
 export const KYBER_ROUTER = '0x6131B5fae19EA4f9D964eAc0408E4408b66337b5';
 export const LIFI_API = 'https://li.quest/v1';
 export { LIFI_DIAMOND };
@@ -14,7 +18,7 @@ if (LIFI_DIAMOND !== '0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE') throw new Err
 // no longer used for swaps; kept pinned because the payout agent (payout-agent/lib/site.mjs) still recognises past
 // OpenOcean site trades by this router
 export const OO_ROUTER = '0x6352a56caadC4F1E25CD6c75970Fa768A3304e64';
-const CLIENT_ID = 'svagbot', H = { 'x-client-id': CLIENT_ID };
+const CLIENT_ID = 'svagbot', H = IN_BROWSER ? {} : KYBER_KEY ? { 'x-api-key': KYBER_KEY } : { 'x-client-id': CLIENT_ID };
 const DUMMY = '0x000000000000000000000000000000000000dEaD';
 export const REF_TOLERANCE_BPS = 100n;   // LI.FI may be at most 1% worse than Kyber's independent quote
 // swap-zone tokens (USDC, ANTc, SVAG): never a valid LI.FI step target / spender

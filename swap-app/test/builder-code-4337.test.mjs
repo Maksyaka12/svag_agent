@@ -90,3 +90,9 @@ test('isUnsupported: only capability/method errors fall back, never a user rejec
   assert.equal(isUnsupported({ message: 'insufficient funds' }), false);
   assert.equal(isUnsupported(null), false);
 });
+
+test('smart wallet revert is flagged smartRevert (swap zone retries once on it)', async () => {
+  const w = smartWallet('0x4c91D3BEd372C11795b9Ce9a9017dFE447Bf050a', { mode: 'revert' });
+  await assert.rejects(sendRaw({ to: KYBER_ROUTER, data: swapData }, w.wallet),
+    (e) => e.message === 'transaction reverted' && e.smartRevert === true);
+});

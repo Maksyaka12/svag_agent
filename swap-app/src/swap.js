@@ -187,7 +187,7 @@ async function go() {
   const w = await loadWallet();
   const tin = tIn(), tout = tOut();
   if (!(eq(tin.addr, SVAG) || eq(tout.addr, SVAG))) return say('not an official $SVAG swap — aborted', 'bad');
-  let reason = '', approved = false;
+  let reason = '', approved = false, smartRetried = false;
   try {
     for (let attempt = 0; attempt < 3; attempt++) {
       st.busy = attempt ? 'retrying with a fresh route…' : 'finding the best route…'; render();
@@ -216,7 +216,16 @@ async function go() {
         say('approved exact amount · ' + h.slice(0, 10) + '…', 'ok'); approved = true; attempt--; continue;   // rebuild + re-simulate
       }
       st.busy = 'confirm swap in wallet…'; render();
-      const hash = await w.sendSwap(best.to, best.data, best.value, best.sim.gas);   // simulated gas + 35% + 50k buffer
+      let hash;
+      try { hash = await w.sendSwap(best.to, best.data, best.value, best.sim.gas); }   // simulated gas + 35% + 50k buffer (EOA)
+      catch (e) {
+        // smart wallets set their own gas limit and on the ANTc pools the first one is sometimes too tight; the next try
+        // passes → one automatic retry with a fresh route (nothing left the wallet except a tiny network fee)
+        if (!(e && e.smartRevert) || smartRetried) throw e;
+        smartRetried = true; attempt--;
+        say('your smart wallet used too little gas. please try again.', '');
+        await new Promise((r) => setTimeout(r, 1500)); continue;
+      }
       st.busy = false; el.amtIn.value = ''; el.out.value = ''; st.route = null; clearDetails();
       say('', ''); el.msg.innerHTML = `done ✓ via ${best.src} · <a href="https://basescan.org/tx/${hash}" target="_blank" rel="noopener noreferrer">view on basescan ↗</a>`; el.msg.className = 'sw-msg ok';
       root.classList.add('success'); setTimeout(() => root.classList.remove('success'), 2400);
