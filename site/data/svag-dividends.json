@@ -1,0 +1,4 @@
+{
+  "note": "$SVAG holder payouts from svag launchpad protocol revenue. Written by the payout job. Each: { date, usd, amount, holders, tx }",
+  "payouts": []
+}

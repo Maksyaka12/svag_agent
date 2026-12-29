@@ -1,4 +1,4 @@
-// ERC-8004 owner tool: ERC-8004 IdentityRegistry.setAgentWallet(agentId, newWallet, deadline, signature) from the owner's
+// Hidden owner tool: ERC-8004 IdentityRegistry.setAgentWallet(agentId, newWallet, deadline, signature) from the owner's
 // wallet (Base Account / any wallet via Privy or the direct fallback). Live reads, owner check, simulation, then send —
 // through wallet.js, so the site Builder Code (bc_ofkgcsgc) is appended like on every other site tx.
 import { encodeFunctionData, concatHex, isHex } from 'viem';

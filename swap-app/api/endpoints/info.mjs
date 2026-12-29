@@ -1,4 +1,5 @@
-// How "trade $SVAG, earn stocks" works. The site/API extra is "50% more stocks"; the eligibility line is quoted exactly.
+// How "trade $SVAG, earn stocks" works — public wording;
+// the site/API extra is "50% more stocks"; the eligibility line is quoted exactly.
 import { TOKENS, PAYOUT_WALLET, SITE_BUILDER_CODE, ELIGIBILITY, tokenInfo } from '../tokens.mjs';
 
 export function earnInfo() {

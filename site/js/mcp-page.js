@@ -84,11 +84,15 @@
     { name: 'svag_earned_stocks', title: 'Stocks earned by an address', summary: 'How much ANTc an address has received for trading $SVAG, with every payout tx.', usOnlyBlocked: false, price: 'free' },
     { name: 'svag_earn_stocks_info', title: 'How "trade $SVAG, earn stocks" works', summary: 'How trading $SVAG earns ANTc stocks, who is eligible, and how svagbot trades get 50% more stocks.', usOnlyBlocked: false, price: 'free' }
   ];
-  var LABEL = { svag_token_stats: 'stats', svag_quote: 'quote', svag_build_swap: 'swap', svag_earned_stocks: 'earned', svag_earn_stocks_info: 'how' };
+  var LABEL = { svag_token_stats: 'stats', svag_quote: 'quote', svag_build_swap: 'swap', svag_earned_stocks: 'earned', svag_earn_stocks_info: 'how', svag_project_overview: 'all', svag_stocks_leaderboard: 'top', svag_wallet: 'wallet', svag_holder_rewards: 'rewards', svag_holder_rewards_day: 'day', svag_burns: 'burns', svag_claude_winners: 'winners', svag_agents: 'agents',
+    launchpad_tokens: 'tokens', launchpad_token: 'token', launchpad_token_trades: 'trades', launchpad_token_holders: 'holders', launchpad_token_candles: 'chart', launchpad_creators: 'makers', launchpad_creator: 'maker', launchpad_how_to_launch: 'guide', launchpad_pairs: 'pairs', launchpad_launch_post: 'launch', launchpad_token_quote: 'price', launchpad_build_swap: 'trade', launchpad_token_burn_and_dividends: 'burn+', svag_verify_contract: 'verify', svag_about: 'about' };
   var ASK = { svag_token_stats: 'show $SVAG stats', svag_quote: 'how much $SVAG do I get for 10 USDC?', svag_build_swap: 'buy me $SVAG for 0.01 ETH',
-    svag_earned_stocks: 'how many stocks did my wallet earn?', svag_earn_stocks_info: 'how does trade $SVAG, earn stocks work?' };
+    svag_earned_stocks: 'how many stocks did my wallet earn?', svag_earn_stocks_info: 'how does trade $SVAG, earn stocks work?',
+    svag_project_overview: 'how is svagbot doing right now?', svag_stocks_leaderboard: 'who earned the most stocks with $SVAG?', svag_wallet: 'what did my wallet get from svagbot?', svag_holder_rewards: 'what did $SVAG holders get this week?', svag_holder_rewards_day: 'who got $SVAG holder rewards yesterday?', svag_burns: 'how much $SVAG is burned?', svag_claude_winners: 'who won a Claude subscription on svagbot?', svag_agents: 'which onchain agents does svagbot run?',
+    launchpad_tokens: 'top tokens launched through @svag_bot by volume', launchpad_token: 'tell me about this token: 0x…', launchpad_token_trades: 'latest trades of this token: 0x…', launchpad_token_holders: 'who holds this token: 0x…', launchpad_token_candles: 'show the chart of $SVAG for today', launchpad_creators: 'which creators earned the most?', launchpad_creator: 'what did my X account launch and earn?', launchpad_how_to_launch: 'how do I launch a token with @svag_bot?', launchpad_pairs: 'can I pair my token with NVIDIA?', launchpad_launch_post: 'write my launch post: Based Cat, $BCAT, on Clanker', launchpad_token_quote: 'how much of this token do I get for 0.01 ETH: 0x…', launchpad_build_swap: 'buy this token for 0.01 ETH: 0x…',
+    launchpad_token_burn_and_dividends: 'what do holders of this token get: 0x…', svag_verify_contract: 'is this the real $SVAG: 0x…', svag_about: 'what is svagbot?' };
   var COLORS = [['#B6F569', '#0A0B0D'], ['#FFFFFF', '#0A0B0D'], ['#0066FF', '#FFFFFF'], ['#D4A27F', '#0A0B0D'], ['#CC9CEE', '#0A0B0D'], ['#FFD12F', '#0A0B0D']];
-  var label = function (t) { return LABEL[t.name] || String(t.name || '').replace(/^svag_/, '').split('_')[0].slice(0, 7) || 'tool'; };
+  var label = function (t) { return LABEL[t.name] || String(t.name || '').replace(/^(svag|launchpad)_/, '').split('_')[0].slice(0, 7) || 'tool'; };
   var askFor = function (t) { return ASK[t.name] || ('use ' + (t.title || t.name)); };
   var paint = function (el, i) { var c = COLORS[i % COLORS.length]; el.style.setProperty('--c', c[0]); el.style.setProperty('--t', c[1]); };
 
@@ -114,7 +118,7 @@
     var a = askFor(t); $('#d-ask').textContent = '“' + a + '”'; $('#d-copy').setAttribute('data-copy', a);
     var d = $('#detail'); if (anim && !calm) { d.classList.remove('swap'); void d.offsetWidth; d.classList.add('swap'); }
   }
-  rack.addEventListener('click', function (e) { var b = e.target.closest('.cart'); if (b) showTool(+b.getAttribute('data-i'), true); });
+  rack.addEventListener('click', function (e) { var b = e.target.closest('.cart'); if (!b) return; showTool(+b.getAttribute('data-i'), true); var d = $('#detail'), r = d.getBoundingClientRect(); if (r.top > window.innerHeight - 120) d.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'center' }); });
   rack.addEventListener('mouseover', function (e) { var b = e.target.closest('.cart'); if (b && window.matchMedia('(hover: hover)').matches) showTool(+b.getAttribute('data-i'), true); });
   rack.addEventListener('keydown', function (e) {
     var d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : (e.key === 'ArrowLeft' || e.key === 'ArrowUp') ? -1 : 0;

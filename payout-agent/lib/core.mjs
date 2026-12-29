@@ -1,5 +1,5 @@
 // Shared config + trade analysis for the payout agent. No keys here.
-import { createPublicClient, http, parseAbiItem, decodeEventLog, getAddress, formatUnits, parseUnits } from 'viem';
+import { createPublicClient, http, fallback, parseAbiItem, decodeEventLog, getAddress, formatUnits, parseUnits } from 'viem';
 import { base } from 'viem/chains';
 import { Attribution } from 'ox/erc8021';
 import { siteCheck } from './site.mjs';
@@ -48,9 +48,11 @@ export const fmt = (v) => formatUnits(BigInt(v), C.ANTC_DEC);
 
 // HTTP is required (reads, backfill, sends). BASE_WS optional: swap logs pushed via eth_subscribe (lib/stream.mjs).
 // pollingInterval 1 s: viem's default for 200 ms blocks would poll receipts ~10×/s (CU burn).
+// When the main RPC fails, the next one answers.
+export const NODES = env('BASE_RPC_FALLBACKS', 'https://mainnet.base.org,https://mainnet-preconf.base.org,https://base-rpc.publicnode.com').split(',').filter(Boolean);
+export const payTransport = () => fallback([...new Set([env('BASE_RPC', 'https://mainnet.base.org'), ...NODES])].map((u) => http(u, { retryCount: 1, retryDelay: 250, timeout: 10_000 })), { retryCount: 3, retryDelay: 1000 });
 export function makeClients() {
-  const httpT = http(env('BASE_RPC', 'https://mainnet.base.org'), { retryCount: 6, retryDelay: 1200 });
-  const client = createPublicClient({ chain: base, transport: httpT, pollingInterval: 1000 });
+  const client = createPublicClient({ chain: base, transport: payTransport(), pollingInterval: 1000 });
   return { client, wsUrl: env('BASE_WS', null) };
 }
 
@@ -97,6 +99,10 @@ export async function analyse(client, log, receipt, tx, { guardOn = false } = {}
   }
   const infra = new Set([C.POOL_MANAGER, C.HOOK, lc(log.args.sender), lc(tx.to), '0x0000000000000000000000000000000000000000',
     lc(C.SVAG), lc(C.ANTC), ...C.ROUTERS.map(lc), ...creditRecipients]);
+  // a smart account (EIP-7702 or a smart wallet) is often called directly: tx.to is then the TRADER, not a router.
+  // A plain contract (router, bot) stays infrastructure as before.
+  const own = lc(tx.to), moved = net.get(own) || 0n, pinned = new Set([C.POOL_MANAGER, C.HOOK, lc(C.SVAG), lc(C.ANTC), ...C.ROUTERS.map(lc), ...creditRecipients]);
+  if (own && !pinned.has(own) && (side === 'buy' ? moved > 0n : moved < 0n) && (await accountType(client, getAddress(own))) !== 'contract') infra.delete(own);
   // project wallets that never get rewards: agent, payout and the 50% split wallet
   const ours = new Set([lc(C.AGENT_WALLET), lc(C.TEAM_WALLETS[0]), lc(C.PAYOUT_ADDRESS)].filter(Boolean));
   const cands = [...net.entries()].filter(([a]) => !infra.has(a)).sort((x, y) => side === 'buy' ? (y[1] > x[1] ? 1 : -1) : (x[1] > y[1] ? 1 : -1));

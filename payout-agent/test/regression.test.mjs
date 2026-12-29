@@ -14,6 +14,10 @@ import { planPayouts } from '../lib/plan.mjs';
 const FX = JSON.parse(readFileSync(new URL('./fixtures/regression-trades.json', import.meta.url), 'utf8'),
   (_, v) => (v && typeof v === 'object' && '$big' in v ? BigInt(v.$big) : v));
 const key = (m, a) => m + ':' + JSON.stringify(a);
+// One of the 58 was sent to the trader's own EIP-7702 account: the frozen version reads tx.to as a router, the current one
+// credits the account. It is the ONLY trade that may differ.
+const OWN = '0x3cc66985Ab49e441CaFDA89c4Cc0806B05072EBe', ownTrade = (t) => t.tx.startsWith('0x1e81bd78a6');
+FX.calls[key('getCode', [OWN])] = { ok: '0xef0100' + '11'.repeat(20) };
 const replay = {
   getCode: async (a) => { const c = FX.calls[key('getCode', [a.address])]; if (!c) throw new Error('unrecorded getCode ' + a.address); return c.ok; },
   readContract: async (a) => { const c = FX.calls[key('readContract', [a.address, a.functionName])]; if (!c) throw new Error('unrecorded read'); if (c.err) throw new Error('reverted'); return c.ok; },
@@ -48,12 +52,18 @@ function plan(trades) {
 }
 
 const legacy = await load('./fixtures/core-legacy.mjs', { REBATE_BPS: undefined });
-const oldTrades = await runAll(legacy, undefined);
+const frozen = await runAll(legacy, undefined);
+const fixedOwn = (await runAll(await load('../lib/core.mjs', { REBATE_BPS: undefined, REBATE_BPS_SITE: undefined }), undefined)).find(ownTrade);
+const oldTrades = frozen.map((t) => (ownTrade(t) ? { ...t, ...pickOld(fixedOwn) } : t));
 const isSite = new Set(['0x597399b5cee56ccb3675e54c638caef949eb13160bb2a3532404b97b9befbbf5', '0xcf291fc90dbbc948f691622505bb9a7e93f5748223be0b499bc137d34f427559',
   '0xf7809e765954fd4afea54837d96f0e6cd4e63fde74939a0a6be30c47de77b352', '0x9eadd5ab4e6aef81179166c5a6edcff091f3a240aaf27a1b74aa959f2fd0ae95']);
 
+test('exactly one trade differs from the frozen version: the one sent to its own smart account', () => {
+  assert.equal(frozen.filter(ownTrade).length, 1); assert.equal(frozen.find(ownTrade).status, 'unresolved');
+  assert.equal(fixedOwn.status, 'ok'); assert.equal(fixedOwn.trader, OWN); assert.equal(fixedOwn.feeOurs, frozen.find(ownTrade).feeOurs);
+});
 test('fixture covers ok, unresolved, excluded-contract and the 4 real site trades', () => {
-  const st = {}; for (const t of oldTrades) st[t.status] = (st[t.status] || 0) + 1;
+  const st = {}; for (const t of frozen) st[t.status] = (st[t.status] || 0) + 1;
   assert.ok(st.ok >= 40 && st.unresolved >= 4 && st['excluded-contract'] >= 4, JSON.stringify(st));
   assert.equal(oldTrades.filter((t) => isSite.has(t.tx)).length, 4);
 });

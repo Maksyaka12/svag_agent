@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="build" content="2026-12-23e">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>token · svag launchpad</title>
+  
+  <meta name="theme-color" content="#001E94">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body data-page="launchpad">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <div class="nav-start"><a class="brand" href="/" aria-label="$SVAG home"><img src="img/svag-logo.png" alt="" width="30" height="30"><span class="mono">$SVAG</span></a><div class="nav-ico"><a class="nav-docs" href="/docs" data-tip="docs" aria-label="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.6C9.2 4.5 6.7 4 3.5 4A1.5 1.5 0 0 0 2 5.5v11A1.5 1.5 0 0 0 3.5 18c3 0 5.4.6 7.5 2zM13 5.6V20c2.1-1.4 4.5-2 7.5-2a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 4c-3.2 0-5.7.5-7.5 1.6z"/></svg></a><a href="https://x.com/svag_bot" target="_blank" rel="noopener" data-tip="@svag_bot" aria-label="@svag_bot on X"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener" data-tip="DexScreener" aria-label="$SVAG on DexScreener"><img src="/img/brand/dexscreener-white.webp" alt="" width="22" height="22"></a></div></div>
+      <div class="nav-center">
+      <div class="nav-main">
+        <a class="nav-feat nav-sb" href="/svagbot" data-pg="svagbot"><img src="img/svag-logo.png" alt="" width="22" height="22">svagbot</a>
+        <a class="nav-feat nav-lp" href="/launchpad" data-pg="launchpad"><svg class="nav-rocket" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="0" width="8" height="4" fill="currentColor"/><rect x="8" y="4" width="16" height="6" fill="currentColor"/><rect x="6" y="10" width="20" height="24" fill="currentColor"/><rect x="11" y="14" width="10" height="9" fill="#B6F569"/><rect x="0" y="24" width="6" height="12" fill="currentColor"/><rect x="26" y="24" width="6" height="12" fill="currentColor"/><rect x="10" y="34" width="12" height="4" fill="currentColor"/><g class="flame"><rect x="11" y="38" width="10" height="5" fill="#FFD12F"/><rect x="13" y="43" width="6" height="5" fill="#FC401F"/></g></svg>launchpad</a>
+      </div>
+      <nav class="nav-links" aria-label="Pages" id="nav-links">
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="/trade" data-pg="trade"><span>trade</span><b class="earn-pill">earn stocks</b></a>
+        <a href="/stocksmaxxing" data-pg="leaderboard"><span>leaderboard</span></a>
+      </nav>
+      </div>
+      <div class="nav-end">
+      <a class="nav-cta" href="#connect" title="sign in with a wallet or X">connect</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="/"><span class="mono">00</span>home</a>
+      <a href="/svagbot" data-pg="svagbot"><span class="mono">01</span>svagbot</a>
+      <a href="/launchpad" data-pg="launchpad"><span class="mono">02</span>launchpad</a>
+      <a href="/trade" data-pg="trade"><span class="mono">03</span>trade <b class="earn-pill">earn stocks</b></a>
+      <a href="/stocksmaxxing" data-pg="leaderboard"><span class="mono">04</span>leaderboard</a>
+      <a href="/docs"><span class="mono">05</span>docs</a>
+      <a class="sheet-x" href="#connect">connect →</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tk scene-night" data-token>
+      <div class="wrap wide">
+        <a class="tk-back mono" href="/launchpad">← launchpad</a>
+        <p class="tk-demo mono" data-demo-flag hidden>example token for the preview · not a real contract</p>
+        <div class="tk-grid">
+          <div class="tk-main">
+            <div class="tk-id">
+              <img data-t-img src="img/svag-logo.png" alt="" width="64" height="64">
+              <div class="tk-idtxt">
+                <h1><span data-t="name">…</span> <em data-t="ticker"></em></h1>
+                <div class="tk-chips">
+                  <button class="tk-ca mono" type="button" data-copy-ca><span data-t="cashort"></span> <i>copy</i></button>
+                  <span class="tk-chip" data-chip="pair"><img data-pair-logo src="img/tok/eth.svg" alt=""><span data-t="pairsym">ETH</span></span>
+                  <span class="tk-chip tax" data-chip="tax">Tax</span>
+                  <span class="tk-chip imm" data-chip="imm">Immutable</span>
+                </div>
+              </div>
+              <div class="tk-links">
+                <a class="tk-lnk" data-link="pad" target="_blank" rel="noopener noreferrer"><span class="lg lg-o1" data-pad-lg><img src="img/brand/o1.png" alt=""></span><span data-pad-name>o1 exchange</span></a>
+                <a class="tk-lnk" data-link="dex" target="_blank" rel="noopener noreferrer"><span class="lg"><img src="img/brand/dexscreener.png" alt=""></span><span>DexScreener</span></a>
+                <a class="tk-lnk" data-link="scan" target="_blank" rel="noopener noreferrer"><span class="lg lg-scan"><img src="img/brand/basescan.png" alt=""></span><span>BaseScan</span></a>
+              </div>
+            </div>
+            <div class="tk-kpis">
+              <div><span class="mono">market cap</span><b data-t="mcap">–</b><em class="mono" data-t="mcapq"></em></div>
+              <div><span class="mono">token price</span><b data-t="price">–</b><em class="mono" data-chg><i data-t="chg">–</i> 24h</em></div>
+              <div><span class="mono">volume 24h</span><b data-t="vol">–</b><em class="mono" data-t="volq"></em></div>
+              <div><span class="mono">pool liquidity</span><b data-t="liq">–</b><em class="mono" data-t="liqq"></em></div>
+              <div><span class="mono">total supply</span><b data-t="supply">–</b></div>
+              <div><span class="mono">holders</span><b data-t="holders">–</b></div>
+              <div class="tk-kpi-tax"><span class="mono">buy / sell tax</span><b><span data-t="buytax">–</span> <small>/</small> <span data-t="selltax">–</span></b></div>
+            </div>
+            <div class="tk-chart" data-chartbox>
+              <div class="tkc-top">
+                <div class="tkc-now"><b data-c-price>–</b><em data-c-chg></em><span class="mono" data-c-time></span></div>
+                <div class="tkc-tf" role="tablist"><button type="button" data-tf="1d" class="on">1D</button><button type="button" data-tf="7d">7D</button><button type="button" data-tf="30d">30D</button><button type="button" data-tf="all">ALL</button></div>
+              </div>
+              <div class="tkc-plot"><svg data-chart aria-label="price chart"></svg><div class="tkc-tip mono" data-c-tip hidden></div></div>
+            </div>
+            <div class="tk-info">
+              <div><span class="mono">creator</span><a data-t="creatorlink" target="_blank" rel="noopener noreferrer">–</a></div>
+              <div><span class="mono">created</span><b data-t="created">–</b></div>
+              <div><span class="mono">lifetime volume</span><b data-t="vollife">–</b></div>
+              <div data-earn="creator"><span class="mono">creator revenue</span><b data-t="creatorusd">–</b></div>
+              <div data-earn="holders" hidden><span class="mono">holders revenue</span><b data-t="holdersusd">–</b></div>
+              <div><span class="mono">protocol revenue</span><b data-t="protousd">–</b></div>
+            </div>
+
+            <div class="tk-tabs2" role="tablist">
+              <button type="button" class="on" data-tab="tx">Transactions</button><button type="button" data-tab="holders">Holders</button><button type="button" data-tab="fees">Fees</button><button type="button" data-tab="burn">Burn</button><button type="button" data-tab="div">Dividends</button><button type="button" data-tab="eco" hidden>Economy</button>
+            </div>
+
+            <div class="tk-pane" data-pane="tx">
+              <div class="tk-sub" role="tablist"><button type="button" class="on" data-side="">All</button><button type="button" data-side="buy">Buy</button><button type="button" data-side="sell">Sell</button></div>
+              <div class="tk-tx-wrap">
+                <table class="tk-table">
+                  <thead><tr><th class="mono">time</th><th class="mono">type</th><th class="mono">price</th><th class="mono">amount</th><th class="mono">value</th><th class="mono">fee</th><th class="mono">wallet</th><th class="mono">tx</th></tr></thead>
+                  <tbody data-txs><tr><td colspan="8" class="tk-tx-empty mono">loading…</td></tr></tbody>
+                </table>
+              </div>
+              <button class="tk-more mono" type="button" data-tx-more hidden>load more transactions</button>
+            </div>
+
+            <div class="tk-pane" data-pane="holders" hidden>
+              <div class="tk-hsum"><div><span class="mono">holders</span><b data-t="holders2">–</b></div><div><span class="mono">top 10</span><b data-t="top10">–</b></div></div>
+              <div class="tk-tx-wrap">
+                <table class="tk-table">
+                  <thead><tr><th class="mono">#</th><th class="mono">holder</th><th class="mono">balance</th><th class="mono">supply</th><th class="mono">value</th><th class="mono">tags</th></tr></thead>
+                  <tbody data-holders><tr><td colspan="6" class="tk-tx-empty mono">loading…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tk-pane" data-pane="fees" hidden>
+              <div class="tk-fee-top">
+                <div><span class="mono">buy tax</span><b data-t="buytax2">–</b><em class="mono" data-t="buyproto"></em></div>
+                <div><span class="mono">sell tax</span><b data-t="selltax2">–</b><em class="mono" data-t="sellproto"></em></div>
+                <div><span class="mono">anti-snipe window</span><b data-t="snipe">–</b><em class="mono" data-t="snipenote">fees start at 99% and fall to the tax</em></div>
+              </div>
+              <h3 class="tk-h3"><span data-t="splith">where the tax goes</span> <span class="mono" data-t="afterproto"></span></h3>
+              <div class="tk-tx-wrap">
+                <table class="tk-table tk-split">
+                  <thead><tr><th class="mono">allocation</th><th class="mono">share</th><th class="mono">buy</th><th class="mono">sell</th></tr></thead>
+                  <tbody data-split></tbody>
+                </table>
+              </div>
+              <div class="tk-claimbox" data-creator-claim hidden>
+                <div><span class="mono">your creator fees</span><b data-creator-owed>–</b></div>
+                <button class="btn-buy" type="button" data-creator-go>claim</button>
+                <p class="tks-msg mono" data-creator-msg></p>
+              </div>
+            </div>
+
+            <div class="tk-pane" data-pane="burn" hidden>
+              <p class="tk-p" data-burn-text>these tokens were collected by the creator's burn tax. burning sends them to the dead address, removing them from circulation for good. your own tokens are never used. anyone can press burn.</p>
+              <div class="tk-fee-top two">
+                <div><span class="mono">ready to burn</span><b data-burn-ready>–</b></div>
+                <div><span class="mono">at the burn address</span><b data-burn-dead>–</b><em class="mono">0x0000…dEaD</em></div>
+              </div>
+              <button class="btn-buy" type="button" data-burn-go disabled>burn</button>
+              <p class="tks-msg mono" data-burn-msg></p>
+              <div data-burn-svag hidden><h4 class="tkd-h mono">burn transactions</h4><div class="svp" data-burn-rows><p class="svp-note">loading…</p></div></div>
+            </div>
+
+            <div class="tk-pane" data-pane="eco" hidden>
+              <section class="eco eco-pie">
+                <div class="eco-donut">
+                  <svg viewBox="0 0 42 42" aria-hidden="true">
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="7"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#B6F569" stroke-width="7" stroke-dasharray="49.4 50.6" stroke-dashoffset="0"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#FC401F" stroke-width="7" stroke-dasharray="29.4 70.6" stroke-dashoffset="-50"/>
+                    <circle cx="21" cy="21" r="15.915" fill="none" stroke="#3C8AFF" stroke-width="7" stroke-dasharray="19.4 80.6" stroke-dashoffset="-80"/>
+                  </svg>
+                  <div class="eco-mid"><b>0.2%</b><span class="mono">of every trade</span></div>
+                </div>
+                <div class="eco-leg">
+                  <h4 class="eco-h"><span class="sq"></span>svag protocol revenue</h4>
+                  <p class="tk-p">every token launched through @svag_bot on X pays the protocol 0.2% of every trade.</p>
+                  <ul>
+                    <li><i style="background:#B6F569"></i><b>50%</b><span><span class="eco-tl">to $SVAG holders<a class="eco-go" href="#dividends" data-go-tab="div">see dividends <span aria-hidden="true">→</span></a></span><em>in $ANTc, every day, for holders of 500K+ $SVAG</em></span></li>
+                    <li><i style="background:#FC401F"></i><b>30%</b><span><span class="eco-tl">buyback &amp; burn<a class="eco-go" href="#burn" data-go-tab="burn">see what's burned <span aria-hidden="true">→</span></a></span><em>buys $SVAG and burns it</em></span></li>
+                    <li><i style="background:#3C8AFF"></i><b>20%</b><span>infrastructure<em>servers, data and the agent that runs it all</em></span></li>
+                  </ul>
+                </div>
+              </section>
+              <section class="eco eco-trade">
+                <img src="img/antc.webp" alt="" width="56" height="56">
+                <div>
+                  <h4 class="eco-h"><span class="sq"></span>trade $SVAG, earn stocks</h4>
+                  <p class="tk-p">every time you trade $SVAG, on any venue, $ANTc (Anthropic tokenized stock) lands directly in your wallet about a minute later. trade on the svag launchpad or in the trade section on svagbot.com to earn 50% more stocks.</p>
+                </div>
+              </section>
+            </div>
+
+            <div class="tk-pane" data-pane="div" hidden>
+              <div data-div-svag hidden>
+                <p class="tk-p tkd-lead">hold at least 500K $SVAG and get a share of 50% of svag protocol revenue in $ANTc, Anthropic tokenized stock. the more $SVAG you hold and the longer you hold it, the bigger your share.</p>
+                <div class="tk-fee-top">
+                  <div><span class="mono">holders' share</span><b data-t="svhold">–</b><em class="mono" data-t="svholdusd">for the next payout</em></div>
+                  <div><span class="mono">paid to holders</span><b data-t="svpaid">–</b><em class="mono" data-t="svcount">–</em></div>
+                  <div><span class="mono">payouts</span><b>daily · 12:00 UTC</b><em class="mono" data-t="svnext">–</em></div>
+                </div>
+                <h4 class="tkd-h mono">payouts</h4>
+                <div class="svp" data-svdiv-rows><p class="svp-note">loading…</p></div>
+              </div>
+              <div data-div-off hidden><p class="tk-empty-big">dividends are not on for this token.</p><p class="tk-p">the creator chose no holders share at launch. launch your own token with one in <a href="/svagbot">svag bot</a>.</p></div>
+              <div data-div-on hidden>
+                <div class="tk-fee-top">
+                  <div><span class="mono">holders share</span><b data-t="divshare">–</b><em class="mono">of every buy and sell</em></div>
+                  <div><span class="mono">paid in</span><b data-t="divtoken">–</b></div>
+                  <div><span class="mono">min. holding</span><b data-t="divmin">–</b></div>
+                </div>
+                <div class="tk-claimbox">
+                  <div><span class="mono">your dividends</span><b data-div-amt>connect wallet</b></div>
+                  <button class="btn-buy" type="button" data-div-go>connect wallet</button>
+                  <p class="tks-msg mono" data-div-msg></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="tk-side">
+            <div class="tk-card tk-swap" data-tswap>
+              <div class="tks-tabs" role="tablist"><button type="button" class="on" data-side="buy">buy</button><button type="button" data-side="sell">sell</button></div>
+              <label class="tks-box"><span class="mono">you pay</span><div><input inputmode="decimal" placeholder="0.0" data-tks-in aria-label="amount"><button type="button" class="tks-tok" data-tks-intok>ETH</button></div><em class="mono" data-tks-bal></em></label>
+              <div class="tks-quick" data-tks-quick></div>
+              <label class="tks-box tks-out"><span class="mono">you get</span><div><output data-tks-out>0.0</output><button type="button" class="tks-tok" data-tks-outtok>…</button></div><em class="mono" data-tks-usd></em></label>
+              <div class="tks-set">
+                <div class="tks-slip"><span>max slippage <i class="tks-i" title="the most the price may move against you before the swap cancels itself. auto picks it from the price impact.">i</i></span>
+                  <div class="tks-slipctl"><button type="button" class="on" data-slip-auto>auto</button><label><input inputmode="decimal" data-slip-in aria-label="max slippage, %"><span>%</span></label></div></div>
+                <button type="button" class="tks-det-t" data-det-toggle>trade details <i>▾</i></button>
+                <dl class="tks-det" data-det hidden></dl>
+              </div>
+              <p class="tks-bonus" data-tks-bonus hidden><img src="img/antc.webp" alt="" width="22" height="22"><span>trade $SVAG here and earn <b>50% more stocks</b></span></p>
+              <button class="btn-buy tk-btn" type="button" data-tks-go>connect wallet</button>
+              <p class="tks-msg mono" data-tks-msg></p>
+              <p class="tk-or mono">or just ask on X</p>
+              <code class="tk-code">@svag_bot buy 0.01 ETH of <span data-t="ticker"></span></code>
+            </div>
+            <div class="tk-card tk-born">
+              <p class="label mono"><span class="sq"></span>BORN FROM</p>
+              <a class="tkp" data-link="post" target="_blank" rel="noopener noreferrer">
+                <div class="tkp-h"><img data-t-avatar src="img/x/svag_bot.jpg" alt="" width="40" height="40"><div><b data-t="postbyname"></b><span class="mono" data-t="postby"></span></div><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></div>
+                <p class="tkp-t" data-t="posttext"></p>
+                <span class="tkp-f mono"><span data-t="postat"></span> · see it on X ↗</span>
+              </a>
+            </div>
+            <div class="tk-card tk-fees">
+              <p class="label mono"><span class="sq"></span>FEES · <span data-t="taxlabel"></span></p>
+              <ul class="tkf" data-fees></ul>
+              <div class="tkf-earned" data-earned><div data-earn="creator"><span class="mono">creator earned</span><b data-t="creatorusd">–</b></div><div data-earn="holders" hidden><span class="mono">holders earned</span><b data-t="holdersusd">–</b></div><div><span class="mono">protocol earned</span><b data-t="claudeusd">–</b></div></div>
+              <p class="tkf-note tkf-info"><span class="tk-i" aria-hidden="true">i</span>protocol revenue goes back to $SVAG and its holders.</p>
+            </div>
+          </aside>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="sw-modal" id="sw-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sw-modal-t">
+      <div class="sw-modal-card">
+        <p class="mono" id="sw-modal-t">CONNECT A WALLET · BASE</p>
+        <div id="sw-modal-list"></div>
+        <p class="sw-modal-note">we never ask for your seed phrase. approvals are for the exact swap amount only.</p>
+        <button type="button" class="btn-ghost" id="sw-modal-close">cancel</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer scene-blue from-night">
+    <div class="burst slow" aria-hidden="true"></div>
+    <div class="bot bot-foot" data-bot="white" data-idle="wave" aria-hidden="true"></div>
+    <p class="foot-big">Claude has money on Base</p>
+    <p class="foot-small mono"><a href="/docs">docs</a> · not affiliated with anthropic · not financial advice</p>
+  </footer>
+
+  <script src="js/pages.js" defer></script>
+  <script src="js/launches-src.js" defer></script>
+  <script src="js/launchpad.js" defer></script>
+<script src="js/token-tabs.js" defer></script>
+<script type="module" src="js/swap/token-swap.js"></script>
+<script type="module" src="js/swap/connect.js"></script>
+</body>
+</html>

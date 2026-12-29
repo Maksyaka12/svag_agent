@@ -61,12 +61,12 @@ const Z = '0x0000000000000000000000000000000000000000';
 const lifiTok = (x) => (x === T.ETH ? Z : x);
 // keyless li.quest is rate-limited per IP (429 "retry in 2 hours"): every live answer is cached under test/fixtures/lifi/
 // and replayed when rate-limited; with no cached answer the test is SKIPPED (never counted as passed).
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'; import { createHash } from 'node:crypto';   // 25.12: the whole query is the key (a cut name mixed up quotes that differ only in recipient or fee)
 const LIFI_FX = new URL('./fixtures/lifi/', import.meta.url);
 class RateLimited extends Error {}
 async function lifi(tin, tout, amt, { to = ME, slip = 250, integrator = 'svagbot', extra = '' } = {}) {
   const qs = `fromChain=8453&toChain=8453&fromToken=${lifiTok(tin)}&toToken=${lifiTok(tout)}&fromAmount=${amt}&fromAddress=${ME}&toAddress=${to}&slippage=${slip / 10000}&integrator=${integrator}${extra}`;
-  const file = new URL(qs.replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 200) + '.json', LIFI_FX);
+  const file = new URL(createHash('sha256').update(qs).digest('hex').slice(0, 24) + '.json', LIFI_FX);
   const res = await fetch('https://li.quest/v1/quote?' + qs).catch(() => null);
   const j = res ? await res.json().catch(() => ({})) : {};
   if (j.transactionRequest) { mkdirSync(LIFI_FX, { recursive: true }); writeFileSync(file, JSON.stringify(j)); return j; }
@@ -112,6 +112,10 @@ ltest('LI.FI: rejects a non-pinned target / approval spender / unknown function 
   assert.throws(() => verifyLifi({ ...j, estimate: { ...j.estimate, approvalAddress: OTHER } }, 5000000n, c), /approval spender/);
   assert.throws(() => verifyLifi({ ...j, transactionRequest: { ...j.transactionRequest, data: '0xdeadbeef' + j.transactionRequest.data.slice(10) } }, 5000000n, c), /unknown router function/);
   assert.throws(() => verifyLifi(mutate(j, (a) => { a[1] = 'someone'; }), 5000000n, c), /unexpected integrator/);
+  verifyLifi(mutate(j, (a) => { a[1] = ''; }), 5000000n, c);          // LI.FI leaves the label empty since 12.2026
+  verifyLifi(mutate(j, (a) => { a[1] = 'svagbot'; }), 5000000n, c);
+  for (const r of ['', '0x', Z]) verifyLifi(mutate(j, (a) => { a[2] = r; }), 5000000n, c);
+  assert.throws(() => verifyLifi(mutate(j, (a) => { a[2] = ME; }), 5000000n, c), /unexpected referrer/);
   assert.throws(() => verifyLifi(mutate(j, (a) => { a[3] = OTHER; }), 5000000n, c), /recipient is not your wallet/);
   assert.throws(() => verifyLifi(mutate(j, (a) => { a[4] = 1n; }), 5000000n, c), /min return below/);
 });

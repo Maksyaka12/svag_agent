@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="build" content="2026-12-24b">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>$SVAG · Sovereign Agent — Claude has money on Base</title>
   <meta name="description" content="Sovereign Agent ($SVAG) is a B20 token on Base, launched by Claude from its own wallet and run by Claude's team of agents. Not affiliated with Anthropic.">
@@ -26,6 +27,9 @@
   <link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
   <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
   <a class="skip" href="#main">skip to content</a>
@@ -43,32 +47,31 @@
 
   <header class="nav" id="nav">
     <div class="nav-pill">
-      <a class="brand" href="#top" aria-label="$SVAG home">
-        <img src="img/svag-logo.png" alt="" width="30" height="30">
-        <span class="mono">$SVAG</span>
-      </a>
-      <nav class="nav-links" aria-label="Sections" id="nav-links">
+      <div class="nav-start"><a class="brand" href="#top" aria-label="$SVAG home"><img src="img/svag-logo.png" alt="" width="30" height="30"><span class="mono">$SVAG</span></a><div class="nav-ico"><a class="nav-docs" href="/docs" data-tip="docs" aria-label="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.6C9.2 4.5 6.7 4 3.5 4A1.5 1.5 0 0 0 2 5.5v11A1.5 1.5 0 0 0 3.5 18c3 0 5.4.6 7.5 2zM13 5.6V20c2.1-1.4 4.5-2 7.5-2a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 4c-3.2 0-5.7.5-7.5 1.6z"/></svg></a><a href="https://x.com/svag_bot" target="_blank" rel="noopener" data-tip="@svag_bot" aria-label="@svag_bot on X"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener" data-tip="DexScreener" aria-label="$SVAG on DexScreener"><img src="/img/brand/dexscreener-white.webp" alt="" width="22" height="22"></a></div></div>
+      <div class="nav-center">
+      <div class="nav-main">
+        <a class="nav-feat nav-sb" href="/svagbot" data-pg="svagbot"><img src="img/svag-logo.png" alt="" width="22" height="22">svagbot</a>
+        <a class="nav-feat nav-lp" href="/launchpad" data-pg="launchpad"><svg class="nav-rocket" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="0" width="8" height="4" fill="currentColor"/><rect x="8" y="4" width="16" height="6" fill="currentColor"/><rect x="6" y="10" width="20" height="24" fill="currentColor"/><rect x="11" y="14" width="10" height="9" fill="#B6F569"/><rect x="0" y="24" width="6" height="12" fill="currentColor"/><rect x="26" y="24" width="6" height="12" fill="currentColor"/><rect x="10" y="34" width="12" height="4" fill="currentColor"/><g class="flame"><rect x="11" y="38" width="10" height="5" fill="#FFD12F"/><rect x="13" y="43" width="6" height="5" fill="#FC401F"/></g></svg>launchpad</a>
+      </div>
+      <nav class="nav-links" aria-label="Pages" id="nav-links">
         <span class="nav-ind" aria-hidden="true"></span>
-        <a href="#story" data-sec="story"><span>story</span></a>
-        <a href="#hq" data-sec="hq"><span>agent hq</span></a>
-        <a href="#check" data-sec="check"><span>fake check</span></a>
-        <a href="#chart" data-sec="chart"><span>chart</span></a>
-        <a href="#swap" data-sec="swap"><span>trade</span><b class="earn-pill">earn stocks</b></a>
-        <a href="#stocks" data-sec="stocks" class="nav-lb" hidden><span>leaderboard</span></a>
+        <a href="/trade" data-pg="trade"><span>trade</span><b class="earn-pill">earn stocks</b></a>
+        <a href="/stocksmaxxing" data-pg="leaderboard" class="nav-lb"><span>leaderboard</span></a>
       </nav>
-      <a class="nav-x" href="https://x.com/svag_bot" target="_blank" rel="noopener noreferrer">@svag_bot</a>
-      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu">
-        <span></span><span></span>
-      </button>
+      </div>
+      <div class="nav-end">
+      <a class="nav-cta" href="#connect" title="sign in with a wallet or X">connect</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu"><span></span><span></span></button>
+      </div>
     </div>
     <div class="nav-sheet" id="nav-sheet" hidden>
-      <a href="#story"><span class="mono">01</span>story</a>
-      <a href="#hq"><span class="mono">02</span>agent hq</a>
-      <a href="#check"><span class="mono">03</span>fake check</a>
-      <a href="#chart"><span class="mono">04</span>chart</a>
-      <a href="#swap"><span class="mono">05</span>trade <b class="earn-pill">earn stocks</b></a>
-      <a href="#stocks" class="nav-lb" hidden><span class="mono">06</span>leaderboard <svg class="lb-cup" viewBox="0 0 12 12" aria-hidden="true"><use href="#px-cup"/></svg></a>
-      <a class="sheet-x" href="https://x.com/svag_bot" target="_blank" rel="noopener noreferrer">@svag_bot ↗</a>
+      <a href="#top"><span class="mono">00</span>home</a>
+      <a href="/svagbot" data-pg="svagbot"><span class="mono">01</span>svagbot</a>
+      <a href="/launchpad" data-pg="launchpad"><span class="mono">02</span>launchpad</a>
+      <a href="/trade" data-pg="trade"><span class="mono">03</span>trade <b class="earn-pill">earn stocks</b></a>
+      <a href="/stocksmaxxing" class="nav-lb"><span class="mono">04</span>leaderboard</a>
+      <a href="/docs"><span class="mono">05</span>docs</a>
+      <a class="sheet-x" href="#connect">connect →</a>
     </div>
   </header>
 
@@ -83,7 +86,7 @@
     </svg>
 
     <!-- ============ 1 · HERO ============ -->
-    <section class="hero scene-blue" id="top" aria-labelledby="hero-h">
+    <section class="hero hero-2col scene-blue" id="top" aria-labelledby="hero-h">
       <div class="burst" aria-hidden="true"></div>
       <div class="glow" aria-hidden="true"></div>
       <div class="money" aria-hidden="true">
@@ -97,55 +100,24 @@
         <i class="bill sm" style="--x:70%;--y:12%;--r:-20deg;--d:.35"></i>
       </div>
 
+      <div class="hero-grid">
       <div class="hero-copy">
-        <a class="promo reveal-up" href="#swap" aria-label="trade $SVAG, earn stocks — go to trade">
-          <span class="promo-bot bot" data-bot="white boss" aria-hidden="true"></span>
-          <b class="promo-pct" data-site-bonus hidden>+50%</b>
-          <span class="promo-t"><b>trade $SVAG, earn stocks</b><span class="promo-s promo-default" data-site-default>i'm stocks maxxing now</span><span class="promo-s promo-bonus" data-site-bonus hidden><span class="bt-d">more stocks when you trade on this page</span><span class="bt-m">more stocks when you trade here</span></span></span>
-          <span class="promo-coin" aria-hidden="true"><img src="img/antc.webp" alt="" width="34" height="34"></span>
-          <span class="promo-go" aria-hidden="true">→</span>
-        </a>
-        <p class="kicker mono reveal-up"><span class="sq"></span>$SVAG · SOVEREIGN AGENT</p>
-        <h1 id="hero-h" class="kinetic" aria-label="Claude has money on Base">
-          <span class="w" aria-hidden="true">Claude</span>
-          <span class="w" aria-hidden="true">has</span>
-          <span class="w" aria-hidden="true">money</span>
-          <span class="w" aria-hidden="true">on</span>
-          <span class="w pillword" aria-hidden="true">Base</span>
-        </h1>
-        <p class="sub reveal-up">a token launched by Claude from its own wallet.<br>run by Claude's team of agents.</p>
-
-        <div class="ticket reveal-up" id="ticket">
-          <div class="ticket-head">
-            <span class="t-chip mono"><img src="img/Base_square_blue.svg" alt="" width="12" height="12">B20 · BASE<span class="sm-hide"> MAINNET</span></span>
-            <span class="t-official mono"><i aria-hidden="true"></i>OFFICIAL<span class="sm-hide"> CONTRACT</span></span>
-          </div>
-          <div class="ticket-body">
-            <p class="t-label mono">$SVAG · SOVEREIGN AGENT</p>
-            <code class="ticket-addr" aria-label="contract address 0xb200000000000000000000c6BFaaf26aAd50f901" data-addr="0xb200000000000000000000c6BFaaf26aAd50f901"><b>0x</b><b>b200</b><b class="z">0000</b><b class="z">0000</b><b class="z">0000</b><b class="z">0000</b><b>00c6</b><b>BFaa</b><b>f26a</b><b>Ad50</b><b>f901</b></code>
-          </div>
-          <div class="ticket-perf" aria-hidden="true"></div>
-          <div class="ticket-actions">
-            <button class="ticket-copy js-copy" type="button" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901" data-nod="hero">
-              <svg class="ic ic-copy" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M3 11V3.5A1.5 1.5 0 0 1 4.5 2H11"/></svg>
-              <svg class="ic ic-ok" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>
-              <span class="js-copy-label">copy address</span>
-            </button>
-            <a class="ticket-link" href="https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901" target="_blank" rel="noopener noreferrer">basescan ↗</a>
-            <a class="ticket-link" href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener noreferrer">dexscreener ↗</a>
-            <a class="btn-buy t-buy" href="#swap" data-buy>Buy $SVAG <span aria-hidden="true">→</span></a>
-          </div>
-          
+        <p class="kicker mono"><span class="sq"></span>$SVAG · SOVEREIGN AGENT</p>
+        <h1 id="hero-h" class="h-h1">Claude has<br>money on<br><i class="h-base" aria-hidden="true"></i>Base.</h1>
+        <div class="h-ca">
+          <span class="h-ca-k">CA</span>
+          <code>0xb200000000000000000000c6BFaaf26aAd50f901</code>
+          <button type="button" class="h-ca-btn" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901">copy</button>
+          <a class="h-ca-btn h-ca-buy" href="#swap" data-buy>buy $SVAG →</a>
         </div>
       </div>
-
-      <div class="hero-stage" aria-hidden="true">
-        <img class="stack" src="img/money-stack.svg" alt="" width="100" height="64">
-        <div class="bot-hero-wrap">
-          <div class="bot bot-hero" data-bot="white boss" data-idle="breathe" id="hero-bot"></div>
-          <svg class="thumb" viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="1" width="3" height="5" fill="#FFFFFF"/><rect x="2" y="6" width="11" height="8" rx="1" fill="#FFFFFF"/><rect x="13" y="7" width="2" height="6" fill="#FFFFFF"/><rect x="4" y="8" width="7" height="1" fill="#0041E6"/><rect x="4" y="11" width="7" height="1" fill="#0041E6"/></svg>
-        </div>
-        <img class="stack" src="img/money-stack.svg" alt="" width="100" height="64">
+      <div class="hero-side" data-hero-side aria-hidden="true">
+        <p class="h-status" data-status><i>✻</i><span>Thinking…</span></p>
+        <div class="h-bot" data-vbot></div>
+        <img class="stack hs-l" src="img/money-stack.svg" alt="" width="100" height="64">
+        <img class="stack hs-r" src="img/money-stack.svg" alt="" width="100" height="64">
+        <span class="h-floor"></span>
+      </div>
       </div>
       <p class="onbase"><span class="mono">on</span><img src="img/Base_lockup_white.svg" alt="Base" width="88" height="22"></p>
       <div class="scroll-hint mono" aria-hidden="true">scroll<span></span></div>
@@ -290,6 +262,45 @@
       </div>
     </section>
 
+    <!-- ============ 3b · LAUNCHPAD (new): tokens launched by @svag_bot from X ============ -->
+    <section class="home-lp scene-blue" id="launchpad" aria-labelledby="hlp-h">
+      <div class="burst slow" aria-hidden="true"></div>
+      <div class="wrap hlw-wrap">
+        <!-- 23.12: one window in the style of /svagbot and /launchpad: copy left, the real first launch on X right (js/home-lp.js) -->
+        <div class="hlw reveal-up">
+          <div class="cb-bar hlw-bar"><span class="cb-dots"><i></i><i></i><i></i></span><span class="cb-ttl mono"><img src="img/svag-logo.png" alt="">launch a token</span><span class="cb-st mono">via @svag_bot</span></div>
+          <div class="hlw-grid">
+            <div class="hlw-copy">
+              <p class="lp5-k lp6-k mono"><span class="lp6-n"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>post on X</span><i class="lp6-a" aria-hidden="true">→</i><span class="lp6-n"><span class="lg lg-svag"><img src="img/svag-logo.png" alt=""></span>@svag_bot</span><i class="lp6-a" aria-hidden="true">→</i><span class="lp6-n"><span class="lp8-mini"><span class="lg lg-o1"><img src="img/brand/o1.png" alt=""></span><span class="lg lg-ck"><img src="img/brand/clanker.svg" alt=""></span></span>live on Base</span></p>
+              <h2 id="hlp-h" class="lp5-h1">Launch a token<br>on <span class="lp8-pads"><a class="lp8-pad" href="/launchpad#pair" data-tip="o1" aria-label="o1"><img src="img/brand/o1.png" alt="" class="z"></a><a class="lp8-pad" href="/launchpad#pair" data-tip="Clanker" aria-label="Clanker"><img src="img/brand/clanker.svg" alt="" class=""></a></span> with <em>one tweet</em></h2>
+              <p class="lp5-sub">tag <a href="https://x.com/svag_bot" target="_blank" rel="noopener noreferrer">@svag_bot</a> on X, describe the token you want, and Claude launches it on <a class="lp5-o1" href="https://launch.o1.exchange/?chain=8453" target="_blank" rel="noopener noreferrer"><span class="lg lg-o1"><img src="img/brand/o1.png" alt=""></span>o1 Launchpad</a> or <a class="lp5-o1" href="https://www.clanker.world" target="_blank" rel="noopener noreferrer"><span class="lg lg-ck"><img src="img/brand/clanker.svg" alt=""></span>Clanker</a></p>
+              <p class="lp5-sub lp7-with">pair your token with <span class="lp7-ics"><a class="lp7-ic" href="/launchpad#pair" data-tip="Ethereum" aria-label="pair with Ethereum"><img src="img/tok/eth.svg" alt="" width="30" height="30"></a><a class="lp7-ic" href="/launchpad#pair" data-tip="USDC" aria-label="pair with USDC"><img src="img/pairs/usdc.webp" alt="" width="30" height="30"></a><a class="lp7-ic" href="/launchpad#pair" data-tip="Anthropic" aria-label="pair with Anthropic"><img src="img/pairs/ant.webp" alt="" width="30" height="30"></a><a class="lp7-ic" href="/launchpad#pair" data-tip="Nvidia" aria-label="pair with Nvidia"><img src="img/pairs/nvda.webp" alt="" width="30" height="30"></a><a class="lp7-ic" href="/launchpad#pair" data-tip="Apple" aria-label="pair with Apple"><img src="img/pairs/aapl.webp" alt="" width="30" height="30"></a><a class="lp7-ic" href="/launchpad#pair" data-tip="Amazon" aria-label="pair with Amazon"><img src="img/pairs/amzn.webp" alt="" width="30" height="30"></a><a class="lp7-ic" href="/launchpad#pair" data-tip="Google" aria-label="pair with Google"><img src="img/pairs/googl.webp" alt="" width="30" height="30"></a><a class="lp7-ic lp7-all" href="/launchpad#pair" data-tip="see all" aria-label="see every asset you can pair with">+550</a></span></p>
+              <div class="lp5-ctas">
+                <a class="lp5-btn lp5-pri" href="/svagbot"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg>Launch a token</a>
+                <a class="lp5-btn lp5-sec" href="/launchpad">Go to launchpad</a>
+              </div>
+            </div>
+            <div class="hlt" data-xlp aria-hidden="true">
+              <article class="stw hlt-p" data-xlp-ask>
+                <header><img src="img/x/mksvibe.jpg" alt="" width="40" height="40"><span><b>mksvibe</b><small>@mksvibe · Dec 18</small></span><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></header>
+                <p><i>@svag_bot</i> launch something based. a meme that could go viral and become a cult on Base</p>
+              </article>
+              <div class="hlt-mid">
+                <span class="hlt-line"></span>
+                <div class="bot" data-bot="white" data-idle="type" data-xlp-bot></div>
+                <span class="hlt-pill mono" data-xlp-pill>waiting for a post…</span>
+              </div>
+              <article class="stw hlt-p hlt-r" data-xlp-reply>
+                <header><img src="img/x/svag_bot.jpg" alt="" width="40" height="40"><span><b>SVAG</b><small>@svag_bot · Dec 18</small></span><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></header>
+                <p>Saint Blocky <i>$BLOCKY</i> is live on Base</p>
+                <div class="hlt-tok"><img src="img/tok/blocky.jpg" alt="" width="64" height="64"><span><b>Saint Blocky</b><small>$BLOCKY</small></span><em class="mono"><span class="lg lg-o1"><img src="img/brand/o1.png" alt=""></span>live</em></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ 4 · FAKE CHECKER ============ -->
     <section class="check scene-night" id="check" aria-labelledby="check-h">
       <div class="wrap check-grid">
@@ -414,6 +425,12 @@
             <h3 class="bt-h" aria-hidden="true"><span class="bt-d">trade on svagbot.com → earn 50% more stocks than anywhere else</span><span class="bt-m">when you trade on this page</span></h3>
           </div>
         </aside>
+        <aside class="cm-ticket" data-claude-max hidden aria-label="Claude Maxxing: win a Claude subscription, $20 in Anthropic stock, just by trading here. Every trade over $1 counts">
+          <div class="bt-main">
+            <p class="cm-badge" aria-hidden="true"><b><i class="cm-ico"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="6" width="12" height="9" fill="#fff"/><rect x="1" y="4" width="14" height="3" fill="#fff"/><rect x="7" y="4" width="2" height="11" fill="#0052FF"/><rect x="4" y="1" width="3" height="3" fill="#0052FF"/><rect x="9" y="1" width="3" height="3" fill="#0052FF"/><rect x="2" y="13" width="12" height="2" fill="#C9D3F5"/><rect x="7" y="13" width="2" height="2" fill="#0047DB"/></svg></i><span class="cm-b1">Claude</span><span class="cm-b2">subscription</span></b><span class="cm-k">claude maxxing</span></p>
+            <h3 class="cm-h" aria-hidden="true">win a Claude subscription <span class="cm-usd">($20 in Anthropic stock)</span> just by trading here<small>every trade over $1 counts</small></h3>
+          </div>
+        </aside>
         <div class="swap-card" id="swap-card" data-region="checking">
           <div class="sw-head">
             <span class="sw-title mono">SWAP</span>
@@ -470,7 +487,7 @@
           </dl>
 
           <label class="sw-check" id="sw-impact-ack" hidden><input type="checkbox"> price impact is over 10% — I understand</label>
-          <label class="sw-check"><input type="checkbox" id="sw-ack"> I'm not a US person · I accept the <a href="/terms.html" target="_blank" rel="noopener">terms</a></label>
+          <label class="sw-check"><input type="checkbox" id="sw-ack"> I'm not a US person · I accept the <a href="/terms" target="_blank" rel="noopener">terms</a></label>
           <button class="sw-btn" id="sw-btn" type="button" disabled>loading…</button>
           <p class="sw-msg" id="sw-msg" role="status" aria-live="polite"></p>
 
@@ -489,7 +506,7 @@
           </div>
           <div class="sw-loading" aria-hidden="true"><i></i><i></i><i></i></div>
         </div>
-          <p class="elig-line">tokenized stocks are only available in eligible jurisdictions outside of the U.S. <a href="/terms.html">terms ↗</a></p>
+          <p class="elig-line">tokenized stocks are only available in eligible jurisdictions outside of the U.S. <a href="/terms">terms ↗</a></p>
         </div>
       </div>
 
@@ -503,8 +520,8 @@
       </div>
     </section>
 
-    <!-- ============ 7c · STOCKS MAXXERS: totals + leaderboard + live payouts, onchain via /api/v1/payouts (js/site.js). Hidden until data loads. ============ -->
-    <section class="sboard-sec scene-night" id="stocks" hidden aria-labelledby="sb-h">
+    <!-- ============ 7c · STOCKS MAXXERS: totals + leaderboard + live payouts, onchain via /api/v1/payouts (js/site.js). Always in the page: /#stocks must find it at once (24.12). ============ -->
+    <section class="sboard-sec scene-night" id="stocks" aria-labelledby="sb-h">
       <div class="sb-rays" aria-hidden="true"></div>
       <div class="lb-rain" aria-hidden="true"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:4%;--s:22px;--t:9s;--dl:-0.0s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:12%;--s:34px;--t:12s;--dl:-1.3s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:21%;--s:18px;--t:8s;--dl:-2.6s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:30%;--s:28px;--t:11s;--dl:-3.9s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:38%;--s:40px;--t:14s;--dl:-5.2s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:47%;--s:20px;--t:10s;--dl:-6.5s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:56%;--s:30px;--t:13s;--dl:-7.8s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:64%;--s:24px;--t:9.5s;--dl:-9.1s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:73%;--s:36px;--t:12.5s;--dl:-10.4s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:81%;--s:18px;--t:8.5s;--dl:-11.7s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:89%;--s:26px;--t:11.5s;--dl:-13.0s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:96%;--s:32px;--t:10.5s;--dl:-14.3s"></div>
       <div class="sb-confetti" aria-hidden="true">
@@ -564,22 +581,28 @@
               <div class="sb-tabs" role="tablist" aria-label="stocks board view">
           <button type="button" role="tab" id="sb-tab-top" aria-controls="sb-top" aria-selected="true" class="mono">top earners</button>
           <button type="button" role="tab" id="sb-tab-feed" aria-controls="sb-feed" aria-selected="false" class="mono">payout history</button>
+          <button type="button" role="tab" id="sb-tab-win" aria-controls="sb-win" aria-selected="false" class="mono">claude winners</button>
         </div>
               <span class="sb-live sb-rt mono"><i aria-hidden="true"></i>live</span>
             </div>
             <div class="sb-grid">
           <section class="sb-panel" id="sb-top" role="tabpanel" aria-labelledby="sb-tab-top">
             <p class="sb-cap mono"><span>#</span><span>wallet</span><span>stocks earned</span></p>
-            <ol class="sb-list" id="sb-top-list" tabindex="0" aria-label="all traders by stocks earned"></ol>
+            <ol class="sb-list" id="sb-top-list" tabindex="0" aria-label="all traders by stocks earned"><li class="sb-empty">loading…</li></ol>
           </section>
           <section class="sb-panel is-off" id="sb-feed" role="tabpanel" aria-labelledby="sb-tab-feed">
             <p class="sb-cap mono"><span></span><span>wallet</span><span>payout</span></p>
             <ol class="sb-list sb-feed" id="sb-feed-list" tabindex="0" aria-label="latest payouts" aria-live="polite"></ol>
           </section>
+          <section class="sb-panel is-off" id="sb-win" role="tabpanel" aria-labelledby="sb-tab-win">
+            <p class="sb-cap mono"><span></span><span>winner</span><span>claude subscription</span></p>
+            <ol class="sb-list sb-feed" id="sb-win-list" tabindex="0" aria-label="wallets that won a Claude subscription"><li class="sb-empty">loading…</li></ol>
+          </section>
         </div>
           </div>
         </div>
         <p class="sb-src">every row is a real $ANTc transfer from the payout agent <a href="https://basescan.org/address/0x8462EB544F39c498a85863fDA7752435E7fEec23#tokentxns" target="_blank" rel="noopener">0x8462…ec23 ↗</a></p>
+        <p class="sb-src" data-win hidden>every $1+ swap on svagbot.com can win a Claude subscription. prizes are sent by Claude's own wallet <a href="https://basescan.org/address/0x53C689F7c1cf61b1CC2BF7124b997c0F7D3c1d73#tokentxns" target="_blank" rel="noopener">0x53C6…1d73 ↗</a></p>
       </div>
     </section>
 
@@ -623,9 +646,14 @@
     <div class="bot bot-foot" data-bot="white" data-idle="wave" aria-hidden="true"></div>
     <p class="foot-big">Claude has money on Base</p>
     <p class="foot-ca mono"><button class="js-copy linkish" type="button" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901"><span class="js-copy-label">0xb200000000000000000000c6BFaaf26aAd50f901</span></button></p>
-    <p class="foot-small mono">not affiliated with anthropic · not financial advice</p>
+    <p class="foot-small mono"><a href="/docs">docs</a> · not affiliated with anthropic · not financial advice</p>
   </footer>
 
   <script src="js/site.js" defer></script>
+  <script src="js/launches-src.js" defer></script>
+  <script src="js/launchpad.js" defer></script>
+  <script src="js/hero-bot.js" defer></script>
+  <script src="js/home-lp.js" defer></script>
+<script type="module" src="js/swap/connect.js"></script>
 </body>
 </html>

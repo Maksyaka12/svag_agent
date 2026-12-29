@@ -9,7 +9,7 @@ const newestFirst = (a, b) => (b.block > a.block ? 1 : b.block < a.block ? -1 : 
 
 export async function board(args = {}, opts = {}) {
   const { head, logs } = await payouts(opts);
-  const top = Math.min(500, Math.max(1, Number(args.top) || 25));
+  const top = opts.all ? Infinity : Math.min(500, Math.max(1, Number(args.top) || 25)), from = Number(args.offset) || 0, rf = Number(args.recentOffset) || 0;
   const recent = Math.min(100, Math.max(1, Number(args.recent) || 25));
   const by = new Map();
   let total = 0n;
@@ -24,10 +24,11 @@ export async function board(args = {}, opts = {}) {
   return {
     token: { symbol: 'ANTc', name: 'Anthropic, PBC (tokenized stock)', address: TOKENS.ANTc.addr, decimals: 8 },
     totals: { antc: formatUnits(total, 8), payouts: logs.length, wallets: by.size },
-    leaderboard: ranked.slice(0, top).map((w, i) => ({ rank: i + 1, address: w.address, totalAntc: formatUnits(w.wei, 8),
+    leaderboard: ranked.slice(from, from + top).map((w, i) => ({ rank: from + i + 1, address: w.address, totalAntc: formatUnits(w.wei, 8),
       payouts: w.payouts, lastAt: iso(w.last?.at) })),
-    recent: [...logs].sort(newestFirst).slice(0, recent).map((l) => ({ address: l.to, amountAntc: formatUnits(l.value, 8),
+    recent: [...logs].sort(newestFirst).slice(rf, rf + recent).map((l) => ({ address: l.to, amountAntc: formatUnits(l.value, 8),
       tx: l.tx, block: Number(l.block), at: iso(l.at), basescan: `https://basescan.org/tx/${l.tx}` })),
+    ...(from + top < ranked.length ? { nextOffset: from + top } : {}), ...(rf + recent < logs.length ? { nextRecentOffset: rf + recent } : {}),
     source: { payoutWallet: PAYOUT_WALLET, method: 'ANTc Transfer logs from the payout wallet', fromBlock: Number(PAYOUT_START_BLOCK), toBlock: Number(head) },
     eligibility: ELIGIBILITY,
   };

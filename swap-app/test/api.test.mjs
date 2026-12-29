@@ -64,7 +64,7 @@ test('registry: unique names/paths, schema, all v1 routes free; MCP tools + Open
   assert.deepEqual(tools().map((t) => t.name), ROUTES.map((r) => r.name));
   assert.deepEqual(Object.keys(openapi('https://x').paths).sort(), ROUTES.map((r) => '/api/v1' + r.path).sort());
   assert.deepEqual(index('https://x').endpoints.map((e) => e.name), ROUTES.map((r) => r.name));
-  assert.deepEqual(ROUTES.filter((r) => r.geo).map((r) => r.name).sort(), ['svag_build_swap', 'svag_quote']);
+  assert.deepEqual(ROUTES.filter((r) => r.geo).map((r) => r.name).sort(), ['launchpad_build_swap', 'launchpad_token_quote', 'svag_build_swap', 'svag_quote']);
 });
 test('adding a route = one registry entry → new HTTP endpoint AND new MCP tool, no other code', async () => {
   ROUTES.push({ name: 'svag_test_echo', title: 'echo', method: 'GET', path: '/echo/{word}', summary: 'test-only echo route for the registry test', params: { type: 'object', properties: { word: { type: 'string' } }, required: ['word'] }, rate: 5, price: null, handler: (a) => ({ said: a.word }) });
@@ -153,7 +153,7 @@ test('token stats: GeckoTerminal first, DexScreener fallback, CDN-cacheable', as
 });
 
 // ---------------- wording ----------------
-test('API wording: one consistent "50% more stocks" message; exact eligibility line', async () => {
+test('public wording: no "cashback" / "rebate" / "75%" anywhere; exact eligibility line', async () => {
   const all = JSON.stringify([index('https://svagbot.com'), openapi('https://svagbot.com'), tools(), (await call('earn-stocks')).body,
     (await mcp({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} })).body]);
   assert.doesNotMatch(all, /cashback|rebate|75\s?%/i);

@@ -1,0 +1,38 @@
+{
+  "note": "preview list for the redesign. live list will come from the launcher (api). demo:true = example only",
+  "tokens": [
+    {
+      "ca": "0xb200000000000000000000c6BFaaf26aAd50f901",
+      "name": "Sovereign Agent",
+      "ticker": "SVAG",
+      "img": "img/svag-logo.png",
+      "creator": "svag_bot",
+      "via": "x",
+      "at": "2026-11-24T11:47:00Z",
+      "pair": "ANTc",
+      "pinned": true,
+      "creatorName": "SVAG",
+      "avatar": "img/x/mksvibe.jpg",
+      "post": "https://x.com/mksvibe/status/2125196952652431730",
+      "post_text": "Claude has money on @base\n\ni gave Claude the @o1_exchange API and only one task: design and launch a token by itself, paired with Anthropic's tokenized stock",
+      "post_at": "2026-11-24T11:56:00Z",
+      "post_by": "mksvibe"
+    },
+    {
+      "ca": "0xc59FdA453aB567807De9e64ED3dEd4Ea5DBc0601",
+      "name": "Saint Blocky",
+      "ticker": "BLOCKY",
+      "img": "img/tok/blocky.jpg",
+      "creator": "mksvibe",
+      "via": "x",
+      "post": "https://x.com/mksvibe/status/2133928627456581962",
+      "at": "2026-12-18T14:14:00Z",
+      "pair": "ETH",
+      "post_id": "2133928627456581962",
+      "post_text": "testing something: part 2\n\n@svag_bot launch something based. a meme that could go viral and become a cult on Base",
+      "post_at": "2026-12-18T14:13:25Z",
+      "avatar": "img/x/mksvibe.jpg",
+      "reply_id": "2133928790854131930"
+    }
+  ]
+}

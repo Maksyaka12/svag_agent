@@ -1,0 +1,15 @@
+{
+  "name": "svag-launchpad",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "How a token launch through @svag_bot is built: o1 and Clanker, fee shares, dev buy routes, free launches",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "clanker-sdk": "5.1.1",
+    "ox": "0.14.67",
+    "viem": "^2.58.14"
+  }
+}

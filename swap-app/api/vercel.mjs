@@ -1,4 +1,4 @@
-// Vercel Node function entry (bundled by build-api.mjs into apps/site/api/v1.js, CommonJS, no runtime deps).
+// Vercel Node function entry (bundled by build-api.mjs into site/api/v1.js, CommonJS, no runtime deps).
 // vercel.json rewrites /api/v1/:path* → /api/v1?__p=:path* and /mcp → /api/v1?__p=__mcp.
 import { handle } from './server.mjs';
 

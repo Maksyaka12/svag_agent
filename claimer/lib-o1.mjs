@@ -1,13 +1,16 @@
 // copy of launch/scripts/lib.mjs for the hosted claimer: env comes from host variables (no .env, no dotenv)
 import { fileURLToPath } from 'node:url';
-import { createPublicClient, createWalletClient, http, formatEther } from 'viem';
+import { createPublicClient, createWalletClient, http, fallback, formatEther } from 'viem';
 import { base } from 'viem/chains';
 import { privateKeyToAccount } from 'viem/accounts';
 
 export const API = 'https://api.launch.o1.exchange/v1';
 export const CHAIN_ID = 8453;
 export const RPC = process.env.BASE_RPC_URL || 'https://mainnet.base.org';
-export const pub = createPublicClient({ chain: base, transport: http(RPC) });
+// slow retries (same signed tx, so a resend is safe) + Base's second official endpoint as fallback.
+const T = (u) => http(u, { retryCount: 6, retryDelay: 2000, timeout: 20_000 });
+export const transport = () => fallback([T(RPC), T('https://mainnet-preconf.base.org')]);
+export const pub = createPublicClient({ chain: base, transport: transport() });
 
 export function account() {
   let pk = (process.env.WALLET_PRIVATE_KEY || '').trim();
@@ -16,7 +19,7 @@ export function account() {
   return privateKeyToAccount(pk);
 }
 export function wallet() {
-  return createWalletClient({ account: account(), chain: base, transport: http(RPC) });
+  return createWalletClient({ account: account(), chain: base, transport: transport() });
 }
 export async function api(path, { method = 'GET', body, headers = {} } = {}) {
   const key = process.env.O1_API_KEY;

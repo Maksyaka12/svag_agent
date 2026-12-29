@@ -1,4 +1,4 @@
-/* $SVAG landing v2 — brand per .claude/skills/art-director/brand.md + archive/agents/meme-agent/STYLE_GUIDE.md.
+/* $SVAG landing v2
    No external requests. Motion is CSS + a small vanilla JS file; prefers-reduced-motion gets a calm static page. */
 
 @font-face { font-family: "Inter"; src: url("../fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
@@ -491,7 +491,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -.03em; line-height: 1
 .nav-sheet .sheet-x { justify-content: center; margin-top: 6px; background: #fff; color: var(--pilltext); font: 700 13px/1 var(--mono); letter-spacing: .06em; }
 @media (min-width: 860px) {
   .nav .nav-links, .nav .nav-x { display: flex; }
-  .nav-menu, .nav-sheet { display: none !important; }
+  .nav .nav-menu, .nav-sheet { display: none !important; }   /* burger only: the wallet dropdown (body > .nav-menu) shares the class */
 }
 /* 5 · anchors never land under the nav; contract bar now docks at the bottom */
 section[id], footer { scroll-margin-top: 76px; }
@@ -776,7 +776,7 @@ html { overflow-x: clip; }
 .hero-coin::after, .coin-sm::after, .promo-coin::after, .st-coin::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
   background: radial-gradient(circle at 30% 24%, rgba(255,255,255,.6) 0, rgba(255,255,255,.12) 26%, transparent 46%), linear-gradient(160deg, transparent 55%, rgba(80,40,10,.25)); }
 .coin-sm, .promo-coin, .st-coin { box-shadow: 0 3px 0 var(--antc-d), 0 6px 14px rgba(0,0,40,.35); }
-/* stage: big boss + hero coin + sticker */
+/* stage: big robot + hero coin + sticker */
 .camp-stage { position: relative; height: 300px; max-width: 560px; margin: 4px 0 8px; }
 .camp-robot { position: absolute; left: 0; bottom: 0; width: 230px; z-index: 2; filter: drop-shadow(0 24px 30px rgba(0,0,50,.45)); }
 .hero-coin { position: absolute; left: 175px; top: 36px; width: 190px; height: 190px; z-index: 1; overflow: hidden;
@@ -872,6 +872,38 @@ html { overflow-x: clip; }
 .bt-m { display: none; }
 @media (max-width: 560px) { .bt-d { display: none; } .bt-m { display: inline; } .bt-h { font-size: 22px; } }
 @media (max-width: 400px) { .bt-main { gap: 14px; } .bt-pct b { font-size: 40px; } }
+/* Claude Maxxing (13.12): second home pill + swap ticket */
+[data-claude-max][hidden] { display: none !important; }
+.promos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 0 0 22px; max-width: 100%; }
+.promos .promo { margin: 0; }
+/* home pill: white like its neighbour, Base-blue gift badge, lime ring */
+.promos .promo-cm, .site-bonus-on .promos .promo-cm { background: #fff; color: var(--ink); box-shadow: 0 0 0 4px var(--lime), 0 14px 34px rgba(0,0,40,.4); }
+.promos .promo-cm .promo-s { color: var(--base); }
+.promos .promo-cm::after { animation-delay: 4.5s; }
+.promo-gift { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--base); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-4deg); }
+.promo-gift svg { width: 22px; height: 22px; image-rendering: pixelated; animation: cm-hop 2.4s ease-in-out infinite; }
+/* swap ticket: same build as the +50% ticket, white card, Base-blue "Claude subscription" gift card */
+.cm-ticket { position: relative; overflow: hidden; border-radius: 22px; padding: 20px 18px 16px 22px; background: #fff; color: var(--ink);
+  box-shadow: 0 6px 0 #B9C6F2, 0 18px 40px rgba(0,0,40,.45); animation: bt-in .7s ease .15s both; }
+.cm-ticket::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 18px, rgba(0,82,255,.045) 18px 20px); }
+.cm-ticket::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%);
+  background: linear-gradient(105deg, transparent 35%, rgba(182,245,105,.55) 50%, transparent 65%); animation: bt-shine 3.6s ease-in-out 2.8s infinite; }
+.cm-badge { margin: 0; display: grid; justify-items: center; line-height: .9; flex: none; }
+.cm-badge b { position: relative; display: grid; justify-items: start; padding: 9px 12px 10px; background: var(--base); color: #fff; border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink); transform: rotate(-3deg); }
+.cm-b1 { font: 900 30px/1 var(--sans); letter-spacing: -.03em; }
+.cm-b2 { margin-top: 3px; font: 800 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--lime); }
+.cm-ico { position: absolute; top: -12px; left: -12px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; background: var(--lime); box-shadow: 2px 2px 0 var(--ink); transform: rotate(-10deg); }
+.cm-ico svg { width: 20px; height: 20px; image-rendering: pixelated; animation: cm-hop 2.4s ease-in-out infinite; }
+.cm-ico svg rect[fill="#fff"] { fill: #fff; }
+.cm-k { margin-top: 12px; font: 800 10px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--base); }
+.cm-h { margin: 0; font: 900 18px/1.2 var(--sans); letter-spacing: -.02em; }
+.cm-usd { color: var(--base); }
+.cm-h small { display: block; margin-top: 7px; font: 800 10px/1.2 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--g80, #3a4a7a); }
+@keyframes cm-hop { 0%, 70%, 100% { transform: none; } 80% { transform: translateY(-3px) rotate(-6deg); } 90% { transform: translateY(0) rotate(4deg); } }
+@media (max-width: 480px) { .promo-cm { max-width: calc(100vw - 32px); } .promo-cm .promo-s { white-space: normal; } .cm-h { font-size: 16.5px; } .cm-b1 { font-size: 26px; } }
+@media (prefers-reduced-motion: reduce) { .promo-gift svg, .cm-ico svg, .cm-ticket, .cm-ticket::after { animation: none !important; } }
 /* promo banner (home, under the header) */
 .promo { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px; padding: 6px 6px 6px 8px; border-radius: 999px; text-decoration: none; color: var(--ink);
   background: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,.16), 0 14px 34px rgba(0,0,40,.35); position: relative; overflow: hidden; max-width: 100%;
@@ -1410,3 +1442,16 @@ html { overflow-x: clip; }
 /* ≈ $ value under each swap amount */
 .sw-usd { min-height: 15px; margin-top: 2px; font-size: 11px; letter-spacing: .02em; color: rgba(255,255,255,.55); text-transform: none; }
 .sw-usd:empty::before { content: "\00a0"; }
+
+/* 22.12: claude winners tab */
+.sb-list li.sb-empty { display: block; padding: 18px 10px; color: rgba(255,255,255,.7); font-size: 13px; text-align: center; }
+#sb-win-list .sb-who small a { color: var(--lime); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 520px) { .lb-board-h { flex-wrap: wrap; } .lb-board-h .sb-tabs button { padding: 8px 9px; font-size: 9.5px; letter-spacing: 0; white-space: nowrap; } }
+#sb-win-list .sb-who small a { display: block; width: max-content; }
+.sb-src[hidden] { display: none; }
+.lb-board-h .sb-tabs button { white-space: nowrap; padding-left: 11px; padding-right: 11px; letter-spacing: .02em; }
+@media (max-width: 520px) { .lb-board-h .sb-tabs button { padding-left: 9px; padding-right: 9px; letter-spacing: 0; } }
+/* 28.12: Claude winners, prize status colours (sent keeps the lime) */
+#sb-win-list .sb-amt.is-pending { color: #FF9F2E; } #sb-win-list .sb-amt.is-expired { color: #FF5A45; } #sb-win-list .sb-amt.is-expired small { letter-spacing: 0; }
+/* 28.12: phones: the three totals keep one-line labels, so the numbers stand in one row */
+@media (max-width: 560px) { .lb-head .lb-s { padding: 14px 3px; } .lb-head .lb-s .mono { font-size: clamp(7.5px, 2.3vw, 9.5px); letter-spacing: .02em; white-space: nowrap; } }

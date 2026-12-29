@@ -137,7 +137,7 @@ test('review fixes: alert redaction, private-network RESERVE_URL only, config fl
   assert.equal(redact('rpc failed URL: https://base-mainnet.g.alchemy.com/v2/SECRETKEY details'), 'rpc failed URL: <url> details');
   const tx = 'https://basescan.org/tx/0x' + 'ab'.repeat(32); assert.equal(redact('done ' + tx), 'done ' + tx);
   assert.equal(redact('data 0x' + 'f'.repeat(100)), 'data <hex>');
-  assert.equal(okReserveUrl('http://svag-cashback.railway.internal:8090/reserve'), true);
+  assert.equal(okReserveUrl('http://payout-agent.railway.internal:8090/reserve'), true);
   for (const u of ['https://evil.example/reserve', 'http://railway.internal.evil.com/', 'nonsense', '']) assert.equal(okReserveUrl(u), false, u);
   const c = parseConfig({ OFF_CLAIM_MIN_ANTC: '0', OFF_MIN_GAS_ETH: '0' }); assert.equal(c.minClaim, A(0.1)); assert.equal(c.minEth, E(0.00003)); assert.equal(c.warnings.length, 2);
   assert.equal(parseConfig({ OFF_CLAIM_MIN_ANTC: '0.02' }).minClaim, A(0.02));

@@ -1,0 +1,28 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://svagbot.com/api/v1",
+      "service-desc": [
+        {
+          "href": "https://svagbot.com/api/v1/openapi.json",
+          "type": "application/vnd.oai.openapi+json;version=3.1"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://svagbot.com/llms.txt",
+          "type": "text/plain"
+        }
+      ]
+    },
+    {
+      "anchor": "https://svagbot.com/mcp",
+      "service-doc": [
+        {
+          "href": "https://svagbot.com/mcp",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

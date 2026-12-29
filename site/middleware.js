@@ -1,6 +1,6 @@
 // Vercel Routing Middleware (static site, no framework, no deps) — U.S. geoblock for the swap zone.
 // Tokenized stocks are only available in eligible jurisdictions outside of the U.S., so trading on
-// svagbot.com trading is off for U.S. visitors.
+// svagbot.com is off for U.S. visitors.
 //   /api/site-status → { country, blocked, reason } (no-store) — the page asks this before loading the swap
 //   /js/swap/*       → 451 for blocked or unverified visitors, so the trade UI can't load even if the page is edited
 // Fail-closed: no country = blocked. Test override (?region=XX / cookie svag_rg) works ONLY outside production.

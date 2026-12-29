@@ -7,6 +7,6 @@
   "ox": "0.14.67"
  },
  "scripts": {
-  "test": "node --test test/offschedule.test.mjs test/claimed.test.mjs"
+  "test": "node --test test/offschedule.test.mjs test/claimed.test.mjs test/div.test.mjs test/received.test.mjs test/live.test.mjs"
  }
 }

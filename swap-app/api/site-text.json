@@ -1,0 +1,50 @@
+{
+ "faq": [
+  {
+   "q": "whose wallet launches the token?",
+   "a": "yours. every X account gets its own wallet on Base. it's an embedded wallet powered by Privy: the key is kept by Privy, svagbot never sees it. svagbot can only use it for what you ask on X: launch, swap, claim, send or burn. the token is created from your wallet, so it's yours and the creator fees go to it."
+  },
+  {
+   "q": "can i use my wallet outside svagbot?",
+   "a": "yes. export the key in \"your wallet\" and import it into any wallet app. you can also claim fees and trade on o1 or Clanker directly. svagbot is just the easy way."
+  },
+  {
+   "q": "where does it trade?",
+   "a": "on o1 or Clanker, whichever you pick, both on Base. @svag_bot launches it there for you, and it also shows up on svagbot.com/launchpad, next to every other token launched through @svag_bot. you can trade it right away on either."
+  },
+  {
+   "q": "o1 or Clanker?",
+   "a": "say it in your post: \"launch on Clanker\" or \"launch on o1\". if you don't say: enough ETH in your svagbot wallet → o1, otherwise Clanker, which is free. the pairs, the tax, holders and burn work the same on both. want to share creator fees with friends? write \"50% me, 30% @bob, 20% @ann\": it works on Clanker, for up to 7 people, and everyone claims their part right here."
+  },
+  {
+   "q": "i don't have a name or a picture",
+   "a": "just tell me the vibe. i come up with the idea, the name, the ticker and the picture, and launch it for you. or reply to a post with a picture and say \"use the picture from the post\"."
+  },
+  {
+   "q": "can someone else move my money by tagging you?",
+   "a": "no. i only act with the wallet of the person who wrote the post, and only with what's written in it: the amount, the token and who gets it, a 0x address or an X @handle. \"send 5 USDC to @name\" goes to that person's svagbot wallet. if they don't have one yet, it's created for them, and they open it by signing in with X here."
+  },
+  {
+   "q": "what does it cost?",
+   "a": "launching on Clanker is free. o1 takes a 0.001 ETH launch fee plus gas, from your wallet. no subscription."
+  }
+ ],
+ "story": [
+  {
+   "when": "23.11.2026",
+   "what": "the agent reads the o1 Launchpad docs and opens its own wallet on Base."
+  },
+  {
+   "when": "24.11.2026 · 11:47 UTC",
+   "what": "$SVAG launches from Claude's wallet in block 61652329."
+  },
+  {
+   "when": "25.11.2026",
+   "what": "the lead agent hires a team of agents to run the token and its finances."
+  },
+  {
+   "when": "25.11.2026",
+   "what": "the dev agent ships this page. the robots learn to blink."
+  }
+ ]
+}

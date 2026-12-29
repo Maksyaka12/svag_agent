@@ -2,6 +2,7 @@
 // Keyless, read-only, cached 30 s per instance (GeckoTerminal allows ~30 req/min).
 import { SVAG, POOL_ID, TOKENS, tokenInfo } from '../tokens.mjs';
 import { ApiError } from '../errors.mjs';
+import { supply } from './supply.mjs';
 
 const GT = `https://api.geckoterminal.com/api/v2/networks/base/pools/${POOL_ID}`;
 const DS = `https://api.dexscreener.com/latest/dex/pairs/base/${POOL_ID}`;
@@ -27,10 +28,10 @@ const getJson = async (u) => { const r = await fetch(u, { headers: { accept: 'ap
 
 export async function tokenStats({ now = Date.now() } = {}) {
   if (cache && now - cache.at < TTL) return cache.data;
-  let s;
+  let s; const sup = await supply().catch(() => null);   // burned $SVAG is not in the total; chain down → null, never a wrong number
   try { s = fromGecko(await getJson(GT)); }
   catch (e) { try { s = fromDex(await getJson(DS)); } catch (e2) { if (cache) return { ...cache.data, stale: true }; throw new ApiError(502, 'upstream', 'price sources unavailable, try again shortly'); } }
-  const data = { token: { ...tokenInfo(TOKENS.SVAG), name: 'Sovereign Agent', totalSupply: '1000000000' }, chainId: 8453,
+  const data = { token: { ...tokenInfo(TOKENS.SVAG), name: 'Sovereign Agent', maxSupply: '1000000000', totalSupply: sup?.totalSupply ?? null, circulatingSupply: sup?.circulatingSupply ?? null }, chainId: 8453,
     pool: { id: POOL_ID, pair: 'SVAG/ANTc', type: 'Uniswap v4 (o1 hook)' }, ...s, updatedAt: new Date(now).toISOString(),
     links: { site: 'https://svagbot.com', dexscreener: `https://dexscreener.com/base/${POOL_ID}`, o1: `https://launch.o1.exchange/token/${SVAG.toLowerCase()}?chain=8453`, basescan: `https://basescan.org/token/${SVAG}` } };
   cache = { at: now, data };

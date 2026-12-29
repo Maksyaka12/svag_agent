@@ -5,6 +5,7 @@
 import { formatUnits, parseUnits, getAddress } from 'viem';
 
 import { quoteAll, buildTx, autoSlippageBps, KYBER_ROUTER } from './routes.js';
+import { watchPrize, checkWalletPrize } from './prize.js';   // site prize popup (12.12) — never affects the swap
 
 const KYBER = 'https://aggregator-api.kyberswap.com/base/api/v1';
 const CLIENT_ID = 'svagbot';
@@ -72,7 +73,7 @@ async function quote() {
     el.rate.textContent = `1 ${tIn().sym} ≈ ${rate >= 1 ? rate.toLocaleString('en-US', { maximumFractionDigits: 2 }) : rate.toPrecision(4)} ${tOut().sym}`;
     el.min.textContent = `${fmt(minOut, tOut().dec)} ${tOut().sym}`;
     el.impact.textContent = (st.impact * 100).toFixed(2) + '%';
-    el.impactRow.className = 'sw-row ' + (st.impact > 0.05 ? 'bad' : st.impact > 0.03 ? 'warn' : '');
+    el.impactRow.className = 'sw-row ' + (st.impact > 0.10 ? 'bad' : st.impact > 0.05 ? 'warn' : '');
     el.gas.textContent = r.gasUsd ? usd(r.gasUsd) : '—';
     setUsd(r.inUsd, r.outUsd);
     el.route.textContent = r.src + (r.path.length ? ' · ' + r.path.map((p) => p === 'uniswap-v4-o1' ? 'o1 pool' : p).join(' → ') : ' · best of 2 aggregators');
@@ -83,7 +84,7 @@ async function quote() {
   } finally { if (seq === qSeq) root.classList.remove('quoting'); render(); }
 }
 function clearDetails() { for (const k of ['rate', 'min', 'impact', 'gas', 'route']) el[k].textContent = '—'; el.impactRow.className = 'sw-row'; setUsd(null, null); }
-// ≈ $ value under each amount (USD figures come from the winning aggregator's quote)
+// ≈ $ value under each amount (SVAG side from our pool price, other side from the aggregator's quote)
 function setUsd(a, b) {
   const put = (node, v) => { if (node) node.textContent = Number(v) > 0 ? '≈ ' + usd(v) : ''; };
   put(el.inUsd, a); put(el.outUsd, b);
@@ -104,7 +105,7 @@ function render() {
   el.menu.querySelectorAll('[data-tok]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tok === st.other)));
   el.slip.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.slip === 'auto' ? st.slipMode === 'auto' : st.slipMode !== 'auto' && Number(b.dataset.slip) === st.slippageBps)));
   const autoBtn = root.querySelector('[data-slip="auto"]'); if (autoBtn) autoBtn.textContent = st.slipMode === 'auto' ? `auto ${(slip() / 100).toFixed(1)}%` : 'auto';
-  el.impactAck.hidden = !(st.route && st.impact > 0.05);
+  el.impactAck.hidden = !(st.route && st.impact > 0.10);
   const amt = parseIn();
   let label = 'enter an amount', disabled = true;
   if (st.busy) label = st.busy;
@@ -113,7 +114,7 @@ function render() {
   else if (st.bal !== null && amt > st.bal) label = `not enough ${tIn().sym}`;
   else if (!st.route) label = root.classList.contains('quoting') ? 'getting quote…' : 'no quote';
   else if (!el.ack.checked) label = 'confirm eligibility above';
-  else if (st.impact > 0.05 && !$('input', el.impactAck).checked) label = 'confirm high price impact';
+  else if (st.impact > 0.10 && !$('input', el.impactAck).checked) label = 'confirm high price impact';
   else { label = st.needsApproval ? `approve ${tIn().sym} (exact amount)` : (st.buy ? 'buy $SVAG' : `sell $SVAG for ${tOut().sym}`); disabled = false; }
   el.btn.textContent = label; el.btn.disabled = disabled;
   el.who.textContent = st.acct ? st.acct.slice(0, 6) + '…' + st.acct.slice(-4) : '';
@@ -122,7 +123,9 @@ function render() {
   el.max.hidden = st.bal === null;
 }
 
+let prizeChecked = null;
 async function refreshWalletData() {
+  if (st.acct && st.acct !== prizeChecked) { prizeChecked = st.acct; checkWalletPrize(st.acct).catch(() => {}); }
   if (!st.acct || !st.wallet) { st.bal = null; st.needsApproval = false; render(); return; }
   try {
     st.bal = await st.wallet.balanceOf(tIn().native ? 'native' : tIn().addr, st.acct);
@@ -229,7 +232,7 @@ async function go() {
       st.busy = false; el.amtIn.value = ''; el.out.value = ''; st.route = null; clearDetails();
       say('', ''); el.msg.innerHTML = `done ✓ via ${best.src} · <a href="https://basescan.org/tx/${hash}" target="_blank" rel="noopener noreferrer">view on basescan ↗</a>`; el.msg.className = 'sw-msg ok';
       root.classList.add('success'); setTimeout(() => root.classList.remove('success'), 2400);
-      refreshWalletData(); return;
+      refreshWalletData(); watchPrize(hash).catch(() => {}); return;
     }
     st.busy = false;
     say(`this swap would fail right now${reason ? ' (' + reason.slice(0, 80) + ')' : ''} — nothing was sent. try again in a moment${st.slipMode === 'auto' ? '' : ' or set slippage to auto'}.`, 'bad');

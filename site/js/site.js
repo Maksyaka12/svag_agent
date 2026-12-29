@@ -3,6 +3,7 @@
    in view; if it fails the counter falls back to a local 5-blocks-per-second estimate. */
 (function () {
   'use strict';
+  var V2 = document.body.classList.contains('v2');   // v2 preview palette: Base blue + white
   var CA = '0xb200000000000000000000c6BFaaf26aAd50f901';
   var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -81,7 +82,7 @@
   function sparks(host) {
     if (RM) return;
     var box = document.createElement('span'); box.className = 'sparks'; host.appendChild(box);
-    var cols = ['#B6F569', '#FFD12F', '#FFFFFF', '#2EB85E'];
+    var cols = V2 ? ['#FFFFFF', '#A9BDFF', '#FFFFFF', '#6F8CFF'] : ['#B6F569', '#FFD12F', '#FFFFFF', '#2EB85E'];
     for (var i = 0; i < 14; i++) {
       var s = document.createElement('i'), a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 70;
       s.style.cssText = '--sx:' + (20 + Math.random() * 30) + '%;--sy:' + (60 + Math.random() * 25) + '%;--dx:' + Math.cos(a) * d + 'px;--dy:' + Math.sin(a) * d + 'px;--c:' + cols[i % 4];
@@ -129,17 +130,24 @@
     });
   });
 
+  var hero = $('.hero') || $('.t-hero');   // .t-hero = v2 preview hero   // trade.html reuses this file without the home sections: home-only blocks run only when the hero is there
+  if (hero) {
   /* ---------- sticky CA bar ---------- */
-  var cabar = $('#cabar'), hero = $('.hero');
-  new IntersectionObserver(function (es) {
+  var cabar = $('#cabar');
+  if (cabar) new IntersectionObserver(function (es) {
     var e = es[0], show = !e.isIntersecting && e.boundingClientRect.top < 0;
     cabar.classList.toggle('show', show);
     cabar.setAttribute('aria-hidden', show ? 'false' : 'true');
     $$('a, button', cabar).forEach(function (el) { el.tabIndex = show ? 0 : -1; });
   }, { threshold: 0, rootMargin: '-40% 0px 0px 0px' }).observe(hero);
 
+  }
+  // shared nav (20.12): pages that use this file (trade.html) mark their own menu item, like js/pages.js does
+  var pgName = document.body.getAttribute('data-page');
+  if (pgName) $$('[data-pg]').forEach(function (l) { if (l.getAttribute('data-pg') === pgName) { l.classList.add('active'); l.setAttribute('aria-current', 'page'); } });
   /* ---------- glass nav: sliding active indicator + mobile sheet ---------- */
   var nav = $('#nav'), navLinks = $$('.nav-links a'), ind = $('.nav-ind'), menu = $('.nav-menu'), sheet = $('#nav-sheet');
+  if (nav && ind && menu && sheet) {
   var navSecs = navLinks.map(function (a) { return document.getElementById(a.getAttribute('data-sec')); }), activeNav = null;
   function moveInd(a) {
     if (a === activeNav) return; activeNav = a;
@@ -150,7 +158,7 @@
   function navScroll() {
     nav.classList.toggle('scrolled', window.scrollY > 20);
     var mid = window.innerHeight * 0.4, hit = null;
-    navSecs.forEach(function (s, i) { var b = s.getBoundingClientRect(); if (b.top <= mid && b.bottom > mid) hit = navLinks[i]; });
+    navSecs.forEach(function (s, i) { if (!s) return; var b = s.getBoundingClientRect(); if (b.top <= mid && b.bottom > mid) hit = navLinks[i]; });
     moveInd(hit);
   }
   var navTick = false;
@@ -164,7 +172,9 @@
   menu.addEventListener('click', function () { setSheet(sheet.hidden); });
   $$('a', sheet).forEach(function (a) { a.addEventListener('click', function () { setSheet(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !sheet.hidden) { setSheet(false); menu.focus(); } });
+  }
 
+  if (hero) {
   /* ---------- scroll-driven bits (one rAF loop) ---------- */
   var story = $('#story'), storyN = $('#story-n'), track = $('#track'), lastStep = -1, boomed = false, ticking = false;
   function onScroll() {
@@ -183,10 +193,12 @@
       if (step === 0) { boomed = false; story.classList.remove('boom'); }
     }
     // timeline fill
+    if (track) {
     var tr = track.getBoundingClientRect();
     var f = clamp((vh * 0.75 - tr.top) / (tr.height || 1), 0, 1);
     track.style.setProperty('--fill', RM ? 1 : f.toFixed(3));
     $$('li', track).forEach(function (li, i, all) { li.classList.toggle('lit', RM || f >= i / (all.length - 1) - 0.02); });
+    }
   }
   story.setAttribute('data-step', '0');
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
@@ -241,7 +253,7 @@
   var names = ['LEAD AGENT', 'X AGENT', 'MARKET ANALYST', 'DEV AGENT', 'ART DIRECTOR', 'SECURITY AGENT'];
   var items = typers.map(function (t, i) { return '<span><b>' + names[i] + '</b>' + t.lines[0] + '</span>'; }).join('') +
     typers.map(function (t, i) { return '<span><b>' + names[i] + '</b>' + t.lines[1] + '</span>'; }).join('');
-  $('#ticker').innerHTML = items + (RM ? '' : '<span aria-hidden="true" style="display:contents">' + items + '</span>');
+  if ($('#ticker')) $('#ticker').innerHTML = items + (RM ? '' : '<span aria-hidden="true" style="display:contents">' + items + '</span>');
 
   /* ---------- fake checker (pure client-side compare) ---------- */
   var form = $('#checker'), input = $('#ca-in'), out = $('#check-out'), secBox = $('.check-bot'), verdict = $('#verdict');
@@ -326,12 +338,14 @@
     var d = Math.min(14, Math.max(2, 3 - Math.floor(Math.log10(p))));
     return '$' + p.toFixed(d);
   }
-  function getJSON(url) {
-    var c = cc.cache[url];
+  // GeckoTerminal's free API refuses bursts (429) when the launchpad block loads at the same time: retry 3x, 1.5 / 3 / 5 s apart
+  function getJSON(url, n) {
+    var c = cc.cache[url]; n = n == null ? 3 : n;
     if (c && Date.now() - c.t < 55000) return Promise.resolve(c.data);
     return fetch(url, { headers: { Accept: 'application/json' }, credentials: 'omit', referrerPolicy: 'no-referrer' })
       .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
-      .then(function (j) { cc.cache[url] = { t: Date.now(), data: j }; return j; });
+      .then(function (j) { cc.cache[url] = { t: Date.now(), data: j }; return j; })
+      .catch(function (e) { if (n <= 0) throw e; return new Promise(function (ok) { setTimeout(ok, [5000, 3000, 1500][n - 1]); }).then(function () { return getJSON(url, n - 1); }); });
   }
   function setState(s) { card.setAttribute('data-state', s); }
   function stamp(ok) {
@@ -354,7 +368,7 @@
       var list = (j.data.attributes.ohlcv_list || []).slice().sort(function (a, b) { return a[0] - b[0]; });
       if (!list.length) throw new Error('empty');
       cc.area.setData(list.map(function (k) { return { time: k[0], value: k[4] }; }));
-      cc.vol.setData(list.map(function (k) { return { time: k[0], value: k[5], color: k[4] >= k[1] ? 'rgba(182,245,105,.45)' : 'rgba(204,156,238,.45)' }; }));
+      cc.vol.setData(list.map(function (k) { return { time: k[0], value: k[5], color: k[4] >= k[1] ? (V2 ? 'rgba(0,0,255,.28)' : 'rgba(182,245,105,.45)') : (V2 ? 'rgba(10,11,13,.14)' : 'rgba(204,156,238,.45)') }; }));
       cc.chart.timeScale().fitContent();
       cc.hasData = true;
     });
@@ -368,16 +382,16 @@
     var L = window.LightweightCharts; if (!L) { setState('error'); return; }
     cc.chart = L.createChart($('#cc-chart'), {
       autoSize: true,
-      layout: { background: { type: 'solid', color: 'transparent' }, textColor: 'rgba(255,255,255,.62)', fontFamily: 'JetBrains Mono, ui-monospace, monospace', fontSize: 11, attributionLogo: true },
-      grid: { vertLines: { color: 'rgba(138,187,251,.06)' }, horzLines: { color: 'rgba(138,187,251,.1)' } },
+      layout: { background: { type: 'solid', color: 'transparent' }, textColor: V2 ? '#5B616E' : 'rgba(255,255,255,.62)', fontFamily: 'JetBrains Mono, ui-monospace, monospace', fontSize: 11, attributionLogo: true },
+      grid: { vertLines: { color: V2 ? '#EEF0F3' : 'rgba(138,187,251,.06)' }, horzLines: { color: V2 ? '#EEF0F3' : 'rgba(138,187,251,.1)' } },
       rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.12, bottom: 0.22 } },
       timeScale: { borderVisible: false, timeVisible: true, secondsVisible: false },
-      crosshair: { vertLine: { color: 'rgba(182,245,105,.55)', labelBackgroundColor: '#0000FF' }, horzLine: { color: 'rgba(182,245,105,.55)', labelBackgroundColor: '#0000FF' } },
+      crosshair: { vertLine: { color: V2 ? '#B1B7C3' : 'rgba(182,245,105,.55)', labelBackgroundColor: '#0000FF' }, horzLine: { color: V2 ? '#B1B7C3' : 'rgba(182,245,105,.55)', labelBackgroundColor: '#0000FF' } },
       handleScroll: { vertTouchDrag: false }
     });
     cc.area = cc.chart.addSeries(L.AreaSeries, {
-      lineColor: '#3C8AFF', lineWidth: 2, topColor: 'rgba(0,102,255,.5)', bottomColor: 'rgba(0,0,255,0)',
-      priceLineColor: '#B6F569', priceLineStyle: 2, crosshairMarkerBackgroundColor: '#B6F569', crosshairMarkerBorderColor: '#050F3A',
+      lineColor: V2 ? '#0000FF' : '#3C8AFF', lineWidth: 2, topColor: V2 ? 'rgba(0,0,255,.16)' : 'rgba(0,102,255,.5)', bottomColor: V2 ? 'rgba(0,0,255,0)' : 'rgba(0,0,255,0)',
+      priceLineColor: V2 ? '#0000FF' : '#B6F569', priceLineStyle: 2, crosshairMarkerBackgroundColor: V2 ? '#0000FF' : '#B6F569', crosshairMarkerBorderColor: V2 ? '#FFFFFF' : '#050F3A',
       priceFormat: { type: 'custom', minMove: 1e-12, formatter: function (p) { return usd(p).slice(1); } }
     });
     cc.vol = cc.chart.addSeries(L.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
@@ -408,6 +422,7 @@
     }
   }, { rootMargin: '400px 0px' }).observe($('#chart'));
 
+  }
   /* ---------- swap zone: U.S. geoblock first (middleware /api/site-status, fail-closed; HEAD /js/swap/swap.js as fallback), then lazy-load js/swap/swap.js near view ---------- */
   var swapCard = $('#swap-card'), swapStarted = false, swapNear = false, geo = 'checking';
   function startSwap() {
@@ -423,9 +438,9 @@
     if (ac) { opts.signal = ac.signal; t = setTimeout(function () { ac.abort(); }, ms || 5000); }
     return fetch(url, opts).finally(function () { clearTimeout(t); });
   }
-  // site bonus copy (50% more stocks for trades made here): flip to true only when the payout agent runs with
-  // REBATE_BPS_SITE=7500 on the payout agent. Shown only to visitors who can trade (geo ok).
-  var SITE_BONUS = true;   // 02.12: the worker runs REBATE_BPS_SITE=7500 since 01.12 ~23:11 Kyiv
+  var SITE_BONUS = true;
+  // Claude Maxxing banners (13.12, worker PRIZES=live): home pill + swap ticket. Off → set false and redeploy.
+  var CLAUDE_MAXXING = true;
   function setGeo(state) {
     geo = state;
     if (SITE_BONUS && state === 'ok') {
@@ -433,6 +448,8 @@
       Array.prototype.forEach.call(document.querySelectorAll('[data-site-default]'), function (el) { el.hidden = true; });
       document.documentElement.classList.add('site-bonus-on');
     }
+    if (CLAUDE_MAXXING && state === 'ok')
+      Array.prototype.forEach.call(document.querySelectorAll('[data-claude-max]'), function (el) { el.hidden = false; });
     if (state === 'ok') startSwap(); else swapCard.setAttribute('data-region', state);
   }
   // fallback when the status endpoint itself failed: the server's real gate (451 on /js/swap/*) decides
@@ -516,7 +533,7 @@
     };
     var coin = function () { var s = el('span', 'sb-rank'), i = el('img'); i.src = 'img/antc.webp'; i.alt = ''; i.width = 30; i.height = 30; s.appendChild(i); return s; };
     var fmtInt = function (n) { return Math.round(Number(n)).toLocaleString('en-US'); };
-    var sbCounted = false, sbShown = false, sbPending = [];
+    var sbReady = false, sbCounted = false, sbShown = false, sbPending = [];
     var countTo = function (node, to, fmt, animate) {
       if (!node) return;
       if (!animate || RM) { node.textContent = fmt(to); return; }
@@ -529,6 +546,7 @@
         if (p < 1) requestAnimationFrame(step); else node.textContent = fmt(to);
       };
       requestAnimationFrame(step);
+      setTimeout(function () { if (t0 === null) { t0 = -1e9; node.textContent = fmt(to); } }, dur + 400);   // no animation frames (busy or background tab) → the number itself
     };
 
     // refill a scrollable list without jumping: keep the reader's scroll position across the 15 s refresh
@@ -571,27 +589,29 @@
       });
       var rt = $('.sb-rt');   // heartbeat: the live pill blinks on every refresh
       if (rt && !RM) { rt.classList.add('is-tick'); setTimeout(function () { rt.classList.remove('is-tick'); }, 600); }
-      if (sb.hidden) {
-        sb.hidden = false;
+      if (!sbReady) {
+        sbReady = true;
         $$('.nav-lb').forEach(function (a) { a.hidden = false; });
         dispatchEvent(new Event('resize'));   // re-place the nav indicator now that the menu has one more item
-        // podium rises + totals count up when the podium actually scrolls into view
-        var showIo = new IntersectionObserver(function (es) {
-          if (!es[0].isIntersecting) return;
-          showIo.disconnect(); sbShown = true; sb.classList.add('in');
-          var run = sbPending; sbPending = []; run.forEach(function (f) { f(); });
-        }, { threshold: 0.25 });
-        showIo.observe($('.podium'));
+        // totals count up and the podium rises when they are on screen. 25.12: this used to wait for ONE IntersectionObserver
+        // signal; when the browser merged or missed it, the board stayed at zeros with an empty podium. Now we look ourselves until done.
+        var onScreen = function (n) { var b = n.getBoundingClientRect(); return b.height > 0 && b.top < innerHeight * 0.9 && b.bottom > 0; };
+        var wake = function () {
+          if (!sbShown && onScreen($('#sb-paid'))) { sbShown = true; var run = sbPending; sbPending = []; run.forEach(function (f) { f(); }); }
+          if (!sb.classList.contains('in') && onScreen($('.podium'))) sb.classList.add('in');
+          if (sbShown && sb.classList.contains('in')) { clearInterval(wakeT); window.removeEventListener('scroll', wake); }
+        };
+        var wakeT = setInterval(wake, 400); window.addEventListener('scroll', wake, { passive: true }); wake();
       }
     };
     var load = function () {
       clearTimeout(sbTimer);
       if (document.hidden || (!sbOn && sbSeen)) return;   // first load always (menu item + section), then poll only near view
-      fetch('/api/v1/payouts?top=500&recent=100', { headers: { accept: 'application/json' } })
+      fetch('/api/v1/payouts?top=500&recent=100', { headers: { accept: 'application/json' }, signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined })   // a hung request → try again
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (d) { if (d && d.leaderboard && d.recent) render(d); })
-        .catch(function () { /* keep the last good data; the section stays hidden if it never loaded */ })
-        .then(function () { sbTimer = setTimeout(load, SB_POLL); });
+        .catch(function () { /* keep the last good data; it says loading… until the first answer */ })
+        .then(function () { sbTimer = setTimeout(load, sbReady ? SB_POLL : 3000); });
     };
     // poll while the trade section or the board itself is near the screen
     var near = {};
@@ -599,15 +619,53 @@
       es.forEach(function (e) { near[e.target.id] = e.isIntersecting; });
       var was = sbOn; sbOn = !!(near.swap || near.stocks); if (sbOn && !was) load();
     }, { rootMargin: '600px 0px' });
-    sbIo.observe($('#swap')); sbIo.observe(sb);
-    setTimeout(load, 1200);
+    if ($('#swap')) sbIo.observe($('#swap')); sbIo.observe(sb);
+    // 24.12: "leaderboard" in the menu of any page = /#stocks. The section used to be hidden until its data came, so the
+    // browser found nothing and stayed on top of the home page. Now it is always there; while the blocks above it are still
+    // filling in (they push it down) we keep it in place, until the visitor scrolls or 4 s pass.
+    var atBoard = location.hash === '#stocks';
+    if (atBoard) {
+      var hold = true, free = function () { hold = false; if (holdRo) holdRo.disconnect(); };
+      var place = function () { if (hold) sb.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+      var holdRo = window.ResizeObserver ? new ResizeObserver(place) : null;
+      if (holdRo) holdRo.observe(document.body);
+      ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, free, { once: true, passive: true }); });
+      place(); window.addEventListener('load', place); setTimeout(free, 4000);
+    }
+    setTimeout(load, atBoard ? 0 : 1200);
     document.addEventListener('visibilitychange', function () { if (!document.hidden && sbOn) load(); });
+
+    // claude winners (22.12): wallets that won a Claude subscription, with the winning swap and the prize transfer
+    var winAt = 0, winDay = function (iso) { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    var txUrl = function (h) { return 'https://basescan.org/tx/' + h; };
+    var loadWinners = function () {
+      if (Date.now() - winAt < 30000) return;
+      winAt = Date.now();
+      var list = $('#sb-win-list');
+      fetch('/api/prize?winners=1', { headers: { accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (d) {
+          var ws = d.winners || [];
+          if (!ws.length) { refill(list, [el('li', 'sb-empty', 'no winners yet. every $1+ swap on svagbot.com counts')]); return; }
+          refill(list, ws.map(function (w) {
+            var sent = w.status === 'sent' && w.sentTx;
+            var li = row(coin(), w.wallet, 'won ' + winDay(w.wonAt), sent ? 'prize sent ↗' : w.status === 'expired' ? 'expired' : 'pending', w.status === 'expired' ? 'not claimed in 7 days' : '$' + w.usd + ' in $ANTc', sent ? txUrl(w.sentTx) : null);
+            if (!sent) $('.sb-amt', li).classList.add(w.status === 'expired' ? 'is-expired' : 'is-pending');   // 28.12: sent green, pending orange, expired red
+            $('.sb-who small', li).appendChild(link(txUrl(w.winTx), 'winning swap ↗'));
+            return li;
+          }));
+        })
+        .catch(function () { winAt = 0; if ($('.sb-empty', list)) refill(list, [el('li', 'sb-empty', 'could not load, open the tab again in a moment')]); });
+    };
+    $('#sb-tab-win').addEventListener('click', loadWinners);
+    if (location.hash === '#winners') setTimeout(function () { $('#sb-tab-win').click(); }, 0);   // svagbot.com/stocksmaxxing#winners
 
     // tabs (mobile): top earners ⇄ live payouts
     var tabs = $$('.sb-tabs [role="tab"]');
     tabs.forEach(function (t) {
       t.addEventListener('click', function () {
         tabs.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); $('#' + x.getAttribute('aria-controls')).classList.toggle('is-off', !on); });
+        var win = t.id === 'sb-tab-win'; $$('.sb-src').forEach(function (p) { p.hidden = p.hasAttribute('data-win') !== win; });
       });
     });
   }

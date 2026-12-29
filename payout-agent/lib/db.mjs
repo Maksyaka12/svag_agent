@@ -38,7 +38,7 @@ export function openDb(file) {
       FROM trades WHERE substr(created_at,1,10)=?`),
     payoutsDay: q(`SELECT COUNT(*) n, COALESCE(SUM(CAST(amount AS INTEGER)),0) s FROM payouts WHERE day=? AND status IN ('dry-run','signed','sent','confirmed','unknown')`),
     sandwich: q(`UPDATE trades SET status='excluded-sandwich' WHERE status='ok' AND (block, trader) IN
-      (SELECT block, trader FROM trades WHERE trader IS NOT NULL AND block BETWEEN ? AND ? GROUP BY block, trader HAVING COUNT(*) > 1)`),
+      (SELECT block, trader FROM trades WHERE trader IS NOT NULL AND block BETWEEN ? AND ? GROUP BY block, trader HAVING COUNT(DISTINCT side) > 1 OR COUNT(DISTINCT tx) < COUNT(*))`),
     credits: q(`SELECT lower(trader) a, SUM(CAST(rebate AS INTEGER)) s FROM trades WHERE status='ok' GROUP BY lower(trader)`),
     debits: q(`SELECT lower(to_addr) a, SUM(CAST(amount AS INTEGER)) s FROM payouts WHERE status IN ('dry-run','signed','sent','confirmed','unknown') GROUP BY lower(to_addr)`),
     paidDayWallet: q(`SELECT lower(to_addr) a, SUM(CAST(amount AS INTEGER)) s FROM payouts WHERE day=? AND status IN ('dry-run','signed','sent','confirmed','unknown') GROUP BY lower(to_addr)`),

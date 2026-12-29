@@ -52,9 +52,9 @@ test('ledger: signed (not yet broadcast) payouts already count as paid → no do
   db.setPayout(1, 'failed'); // a failed (reverted) payout gives the amount back
   assert.equal(db.pending().get(A.toLowerCase()), 150_000n);
 });
-test('ledger: sandwich filter excludes 2+ swaps by one trader in one block', () => {
+test('ledger: sandwich filter excludes buy + sell by one trader in one block', () => {
   const db = tempDb();
-  db.addTrade(trade('s1', 20, B, 10)); db.addTrade(trade('s2', 20, B, 10)); db.addTrade(trade('s3', 21, B, 10));
+  db.addTrade(trade('s1', 20, B, 10)); db.addTrade({ ...trade('s2', 20, B, 10), side: 'sell' }); db.addTrade(trade('s3', 21, B, 10));
   assert.equal(db.markSandwiches(0, 100), 2);
   assert.equal(db.pending().get(B.toLowerCase()), 10n);
 });

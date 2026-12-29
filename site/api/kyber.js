@@ -10,7 +10,32 @@ const OK = new Set([
   '0xb20000000000000000000016e38fd364d271ba28', // ANTc
   '0xb200000000000000000000c6bfaaf26aad50f901', // SVAG
 ]);
-const ok = (a, b) => OK.has(String(a || '').toLowerCase()) && OK.has(String(b || '').toLowerCase()) && String(a).toLowerCase() !== String(b).toLowerCase();
+const okSwapZone = (a, b) => OK.has(String(a || '').toLowerCase()) && OK.has(String(b || '').toLowerCase()) && String(a).toLowerCase() !== String(b).toLowerCase();
+
+// 19.12: launchpad token pages also swap here: ETH ↔ a token launched by @svag_bot (o1 says its integrator = agent wallet)
+const AGENT = '0x53c689f7c1cf61b1cc2bf7124b997c0f7d3c1d73', ETH = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee';
+const lp = new Map();   // token → { ok, quote, at }
+const USDC = '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';
+async function launchpadToken(a) {
+  a = String(a || '').toLowerCase(); if (!/^0x[0-9a-f]{40}$/.test(a)) return false;
+  const c = lp.get(a); if (c && Date.now() - c.at < 3600_000) return c.ok && c;
+  let ok = false, quote = ETH;
+  try {
+    const r = await fetch('https://api.launch.o1.exchange/v1/tokens/8453/' + a, { signal: AbortSignal.timeout(6000) });
+    const d = r.ok ? (await r.json()).data : null;
+    ok = !!d && String(d.token && d.token.address).toLowerCase() === a && String(d.launch && d.launch.tax && d.launch.tax.integrator_fee_recipient).toLowerCase() === AGENT;
+    const qa = String(d && d.launch && d.launch.quote && d.launch.quote.address || '').toLowerCase(); if (/^0x[0-9a-f]{40}$/.test(qa) && !/^0x0+$/.test(qa)) quote = qa;
+  } catch (e) { return false; }
+  const v = { ok, quote, at: Date.now() }; lp.set(a, v); if (lp.size > 2000) lp.clear();
+  return ok && v;
+}
+async function ok(a, b) {
+  if (okSwapZone(a, b)) return true;
+  a = String(a || '').toLowerCase(); b = String(b || '').toLowerCase();
+  // a launchpad token against ETH, USDC or its own paired asset (the swap card's pay-with picker, like o1)
+  const side = async (tok, other) => { const v = await launchpadToken(tok); return !!v && (other === ETH || other === USDC || other === v.quote); };
+  return (await side(b, a)) || (await side(a, b));
+}
 
 async function readBody(req) {
   try { const b = req.body; if (b !== undefined) return typeof b === 'string' || Buffer.isBuffer(b) ? String(b) : JSON.stringify(b); } catch (e) { return ''; }
@@ -35,7 +60,7 @@ module.exports = async function handler(req, res) {
   try {
     if (p === 'routes' && req.method === 'GET') {
       const q = url.searchParams;
-      if (!ok(q.get('tokenIn'), q.get('tokenOut')) || !/^\d{1,78}$/.test(q.get('amountIn') || '')) return send(res, 400, { code: 400, message: 'pair not supported' });
+      if (!(await ok(q.get('tokenIn'), q.get('tokenOut'))) || !/^\d{1,78}$/.test(q.get('amountIn') || '')) return send(res, 400, { code: 400, message: 'pair not supported' });
       const up = new URLSearchParams({ tokenIn: q.get('tokenIn'), tokenOut: q.get('tokenOut'), amountIn: q.get('amountIn') });
       if (q.get('gasInclude')) up.set('gasInclude', q.get('gasInclude') === 'true' ? 'true' : 'false');
       const r = await fetch(`${base}/routes?${up}`, { headers, signal: AbortSignal.timeout(8000) });
@@ -44,7 +69,7 @@ module.exports = async function handler(req, res) {
     if (p === 'route/build' && req.method === 'POST') {
       let j; try { j = JSON.parse(await readBody(req)); } catch (e) { return send(res, 400, { code: 400, message: 'bad body' }); }
       const rs = j && j.routeSummary;
-      if (!rs || !ok(rs.tokenIn, rs.tokenOut)) return send(res, 400, { code: 400, message: 'pair not supported' });
+      if (!rs || !(await ok(rs.tokenIn, rs.tokenOut))) return send(res, 400, { code: 400, message: 'pair not supported' });
       const r = await fetch(`${base}/route/build`, { method: 'POST', headers: { ...headers, 'content-type': 'application/json' },
         body: JSON.stringify(j), signal: AbortSignal.timeout(10000) });
       return send(res, r.status, await r.text());

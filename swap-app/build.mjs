@@ -4,7 +4,7 @@ import { rmSync } from 'node:fs';
 const outdir = new URL('../site/js/swap/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
 rmSync(outdir, { recursive: true, force: true });
 const r = await build({
-  entryPoints: ['src/swap.js', 'src/agent-setup.js'], bundle: true, splitting: true, format: 'esm', outdir, minify: true, sourcemap: false, jsx: 'automatic', loader: { '.js': 'jsx' },
+  entryPoints: ['src/swap.js', 'src/agent-setup.js', 'src/token-swap.js', 'src/connect.js'], bundle: true, splitting: true, format: 'esm', outdir, minify: true, sourcemap: false, jsx: 'automatic', loader: { '.js': 'jsx' },
   target: ['es2020'], platform: 'browser', metafile: true, legalComments: 'linked', logLevel: 'warning',
   define: { 'process.env.NODE_ENV': '"production"', global: 'globalThis' },
 });

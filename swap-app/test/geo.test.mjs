@@ -1,9 +1,9 @@
-// U.S. geoblock rules in apps/site/middleware.js (Vercel Routing Middleware). node --test test/geo.test.mjs
+// U.S. geoblock rules in site/middleware.js (Vercel Routing Middleware). node --test test/geo.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-// apps/site has no package.json ("type": "module"), so load the ESM file via a data: URL.
+// site has no package.json ("type": "module"), so load the ESM file via a data: URL.
 const src = readFileSync(new URL('../../site/middleware.js', import.meta.url), 'utf8');
 const mw = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
 const { decide, overrideAllowed, resolveCountry, BLOCKED, config } = mw;

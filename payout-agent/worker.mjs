@@ -28,7 +28,7 @@ import { base } from 'viem/chains';
 import { existsSync, mkdirSync, writeFileSync, readFileSync, unlinkSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { C, lc, fmt, makeClients, swapEvent, analyse, minPayoutAntc } from './lib/core.mjs';
+import { C, lc, fmt, makeClients, payTransport, swapEvent, analyse, minPayoutAntc } from './lib/core.mjs';
 import { openDb } from './lib/db.mjs';
 import { planPayouts } from './lib/plan.mjs';
 import { startLogStream } from './lib/stream.mjs';
@@ -105,7 +105,7 @@ if (LIVE) {
   const forbidden = [C.AGENT_WALLET, ...C.TEAM_WALLETS].map(lc);
   if (!C.PAYOUT_ADDRESS || lc(account.address) !== lc(C.PAYOUT_ADDRESS)) { console.error('PAYOUT_ADDRESS does not match the payout key'); unlock(); process.exit(2); }
   if (forbidden.includes(lc(account.address))) { console.error('refusing: the payout key must be a separate wallet, not the creator/treasury wallet'); unlock(); process.exit(2); }
-  wallet = createWalletClient({ account, chain: base, transport: http(process.env.BASE_RPC || 'https://mainnet.base.org') });
+  wallet = createWalletClient({ account, chain: base, transport: payTransport() });
 }
 const payer = LIVE ? account.address : (C.PAYOUT_ADDRESS || C.AGENT_WALLET); // dry run simulates from the payout wallet if known
 

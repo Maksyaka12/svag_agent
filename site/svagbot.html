@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="build" content="2026-12-24d">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>set up your svagbot: connect X, get your wallet on Base</title>
+  <meta name="description" content="Set up your svagbot: connect your X, get your own wallet on Base, add a little ETH, then tag @svag_bot on X to launch tokens, swap, claim fees and send.">
+  <meta name="theme-color" content="#001E94">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body data-page="svagbot">
+  <a class="skip" href="#main">skip to content</a>
+
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <div class="nav-start"><a class="brand" href="/" aria-label="$SVAG home"><img src="img/svag-logo.png" alt="" width="30" height="30"><span class="mono">$SVAG</span></a><div class="nav-ico"><a class="nav-docs" href="/docs" data-tip="docs" aria-label="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.6C9.2 4.5 6.7 4 3.5 4A1.5 1.5 0 0 0 2 5.5v11A1.5 1.5 0 0 0 3.5 18c3 0 5.4.6 7.5 2zM13 5.6V20c2.1-1.4 4.5-2 7.5-2a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 4c-3.2 0-5.7.5-7.5 1.6z"/></svg></a><a href="https://x.com/svag_bot" target="_blank" rel="noopener" data-tip="@svag_bot" aria-label="@svag_bot on X"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener" data-tip="DexScreener" aria-label="$SVAG on DexScreener"><img src="/img/brand/dexscreener-white.webp" alt="" width="22" height="22"></a></div></div>
+      <div class="nav-center">
+      <div class="nav-main">
+        <a class="nav-feat nav-sb" href="/svagbot" data-pg="svagbot"><img src="img/svag-logo.png" alt="" width="22" height="22">svagbot</a>
+        <a class="nav-feat nav-lp" href="/launchpad" data-pg="launchpad"><svg class="nav-rocket" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="0" width="8" height="4" fill="currentColor"/><rect x="8" y="4" width="16" height="6" fill="currentColor"/><rect x="6" y="10" width="20" height="24" fill="currentColor"/><rect x="11" y="14" width="10" height="9" fill="#B6F569"/><rect x="0" y="24" width="6" height="12" fill="currentColor"/><rect x="26" y="24" width="6" height="12" fill="currentColor"/><rect x="10" y="34" width="12" height="4" fill="currentColor"/><g class="flame"><rect x="11" y="38" width="10" height="5" fill="#FFD12F"/><rect x="13" y="43" width="6" height="5" fill="#FC401F"/></g></svg>launchpad</a>
+      </div>
+      <nav class="nav-links" aria-label="Pages" id="nav-links">
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="/trade" data-pg="trade"><span>trade</span><b class="earn-pill">earn stocks</b></a>
+        <a href="/stocksmaxxing" data-pg="leaderboard"><span>leaderboard</span></a>
+      </nav>
+      </div>
+      <div class="nav-end">
+      <a class="nav-cta" href="#connect" title="sign in with a wallet or X">connect</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="/"><span class="mono">00</span>home</a>
+      <a href="/svagbot" data-pg="svagbot"><span class="mono">01</span>svagbot</a>
+      <a href="/launchpad" data-pg="launchpad"><span class="mono">02</span>launchpad</a>
+      <a href="/trade" data-pg="trade"><span class="mono">03</span>trade <b class="earn-pill">earn stocks</b></a>
+      <a href="/stocksmaxxing" data-pg="leaderboard"><span class="mono">04</span>leaderboard</a>
+      <a href="/docs"><span class="mono">05</span>docs</a>
+      <a class="sheet-x" href="#connect">connect →</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="sb scene-blue" id="top">
+      <div class="burst" aria-hidden="true"></div>
+
+      <!-- 2 · the cabinet: one window, three steps, then my launches (js/cabinet.js drives it) -->
+      <div class="wrap cbw-wrap cb-top" id="me">
+        <!-- the mascot lives on the page background, next to the window (js/pet.js) -->
+        <div class="pet-rail">
+          <div class="pet" data-pet>
+            <span class="pet-say" data-pet-say>connect X to wake me up</span>
+            <button class="pet-hit" type="button" data-pet-hit aria-label="your svagbot"><span class="bot" data-bot="white"></span></button>
+            <span class="pet-z mono" aria-hidden="true"><i>z</i><i>z</i><i>z</i></span>
+          </div>
+        </div>
+        <div class="cb" data-cab>
+          <div class="cb-bar"><span class="cb-dots"><i></i><i></i><i></i></span><span class="cb-ttl mono"><img src="img/svag-logo.png" alt="">svagbot</span><span class="cb-st mono" data-cab-status>not connected</span></div>
+          <!-- signed out: what svagbot is + one way in -->
+          <div class="cb-out" data-cab-out>
+          <div class="cb-intro sbi">
+            <div class="cbh-copy">
+              <h1 class="pg-h1 cb-h1">set up your <span class="cb-lime">svagbot</span></h1>
+              <p class="pg-sub cb-sub">connect your X to get a separate wallet on Base, linked to your X account. launch, claim and trade by tagging <b>@svag_bot</b> on X.</p>
+              <p class="sbi-k mono">what you can post</p>
+              <ul class="stws">
+                <li class="stw"><header><img src="img/x/mksvibe.jpg" alt="" width="40" height="40"><span><b>mksvibe</b><small>@mksvibe</small></span><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></header><p><i>@svag_bot</i> launch something based</p></li>
+                <li class="stw"><header><img src="img/x/mksvibe.jpg" alt="" width="40" height="40"><span><b>mksvibe</b><small>@mksvibe</small></span><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></header><p><i>@svag_bot</i> buy 0.01 ETH of <i>$SVAG</i></p></li>
+                <li class="stw"><header><img src="img/x/mksvibe.jpg" alt="" width="40" height="40"><span><b>mksvibe</b><small>@mksvibe</small></span><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></header><p><i>@svag_bot</i> claim my fees</p></li>
+                <li class="stw"><header><img src="img/x/mksvibe.jpg" alt="" width="40" height="40"><span><b>mksvibe</b><small>@mksvibe</small></span><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></header><p><i>@svag_bot</i> send 5 USDC to 0x…</p></li>
+              </ul>
+            </div>
+            <ol class="sbi-steps">
+              <li><i class="mono">1</i><div><h3>connect your X</h3><p>you get a separate wallet, linked to your X account.</p></div><span class="sbi-v dark" aria-hidden="true"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span></li>
+              <li><i class="mono">2</i><div><h3>add a little ETH</h3><p class="sbi-pads"><span><span class="lg lg-o1"><img src="img/brand/o1.png" alt=""></span><b>o1 Launchpad</b> 0.001 ETH + gas</span><span><span class="lg lg-ck"><img src="img/brand/clanker.svg" alt=""></span><b>Clanker</b> free, no ETH needed</span></p></div><span class="sbi-v" aria-hidden="true"><img src="img/tok/eth.svg" alt=""></span></li>
+              <li><i class="mono">3</i><div><h3>tag @svag_bot on X</h3><p>launch, swap, claim and send with a post. or claim and send right here.</p></div><span class="sbi-v full" aria-hidden="true"><img src="img/svag-logo.png" alt=""></span></li>
+            </ol>
+          </div>
+          <div class="cbg">
+            <div class="cbg-l">
+              <p class="cd-cmd mono"><i>›</i> step 1 of 3</p>
+              <h2 class="cbg-h">connect your X to start</h2>
+              <p class="cbg-p">setup is free. your wallet is ready right after you sign in.</p>
+              <p class="cbg-p" data-cab-gate hidden></p>
+            </div>
+            <button class="btn-x cbg-btn" type="button" data-cab-signin><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> connect X</button>
+          </div>
+          </div>
+
+          <!-- signed in: the person's own svagbot, like a Claude Code session -->
+          <div class="cd" data-cab-in hidden>
+            <p class="cab-preview mono" data-cab-preview hidden>preview · real data of a real launch wallet</p>
+            <div class="cd-me">
+              <img class="cd-ava" data-cab-avatar src="img/x/svag_bot.jpg" alt="">
+              <div class="cd-who">
+                <p class="cd-cmd mono"><i>›</i> whoami</p>
+                <div class="cd-hrow"><h2 data-cab-handle>@…</h2><span class="cd-set" data-cab-set hidden><i aria-hidden="true">✓</i><span data-cab-set-t>you're all set</span></span></div>
+                <p class="cd-sub mono"><span class="cd-dot"></span><span data-cab-sub>X connected · your svagbot runs on Base</span></p>
+              </div>
+              <div class="cd-me-r">
+                <a class="btn-buy cd-post" href="https://x.com/intent/post?text=%40svag_bot%20launch%20" target="_blank" rel="noopener"><svg class="xlogo" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> launch on X</a>
+                <button class="cd-link mono" type="button" data-cab-signout>sign out</button>
+              </div>
+            </div>
+
+            <!-- 23.12: what to do next, until the first launch (js/cabinet.js nextStep) -->
+            <div class="cdn" data-cab-next hidden><span class="cdn-n mono" data-cab-next-n></span><div><h3 data-cab-next-h></h3><p data-cab-next-p></p></div><a class="btn-buy cd-btn" data-cab-next-post href="https://x.com/intent/post?text=%40svag_bot%20launch%20something%20based" target="_blank" rel="noopener" hidden>post it on X</a>
+              <div class="cdn-two" data-cab-next-two hidden>
+                <div class="cdn-o"><span class="lg lg-ck"><img src="img/brand/clanker.svg" alt=""></span><div><b>Clanker <em class="mono">free</em></b><p>no ETH needed. just post it on X.</p></div><a class="btn-buy cd-btn" href="https://x.com/intent/post?text=%40svag_bot%20launch%20something%20based%0Alaunchpad%3A%20Clanker" target="_blank" rel="noopener">post it on X</a></div>
+                <div class="cdn-o"><span class="lg lg-o1"><img src="img/brand/o1.png" alt=""></span><div><b>o1 Launchpad <em class="mono">0.001 ETH + gas</em></b><p>top up first. then just post it on X.</p></div><button class="cdn-t mono" type="button" data-cab-next-top>+ top up</button></div>
+              </div>
+            </div>
+
+            <div class="cd-grid">
+              <section class="cdp cd-wal">
+                <header class="cdp-h mono"><span><i>›</i> wallet</span><em>base</em></header>
+                <div class="cd-big"><b data-cab-total>–</b><em class="mono" data-cab-totaln></em></div>
+                <ul class="cd-hold" data-cab-hold><li class="mono cd-hold-w">loading…</li></ul>
+                <button class="cd-link mono cd-hold-m" type="button" data-cab-holdm hidden></button>
+                <div class="cd-full"><code data-cab-full>0x…</code><button class="cd-copy mono" type="button" data-cab-copy>copy</button></div>
+                <div class="cd-acts">
+                  <button class="btn-buy cd-btn" type="button" data-cab-topup>+ top up</button>
+                  <button class="cd-ghostbtn mono" type="button" data-cab-sendopen>send</button>
+                  <button class="cd-ghostbtn mono" type="button" data-cab-export>export key</button>
+                  <a class="cd-link mono" data-cab-scan href="#" target="_blank" rel="noopener">basescan ↗</a>
+                </div>
+              </section>
+
+              <section class="cdp cd-fees">
+                <header class="cdp-h mono"><span><i>›</i> fees</span><em>ready to claim</em></header>
+                <div class="cd-big"><b data-cab-owedusd>–</b></div>
+                <ul class="cd-cur" data-cab-owed><li class="mono">loading…</li></ul>
+                <button class="btn-buy cd-btn cd-claim" type="button" data-cab-claim disabled>claim all</button>
+              </section>
+
+              <section class="cdp cd-stats">
+                <header class="cdp-h mono"><span><i>›</i> stats</span><em>all time</em></header>
+                <div class="cd-kv"><span class="mono">tokens launched</span><b data-cab-n>–</b></div>
+                <div class="cd-kv"><span class="mono">earned</span><b class="lime" data-cab-earned>–</b></div>
+              </section>
+            </div>
+            <p class="cab-msg mono" data-cab-msg></p>
+
+            <section class="cdp cd-toks">
+              <header class="cdp-h mono"><span><i>›</i> my launches</span><div class="cd-flt" data-cab-flt role="group" aria-label="filter by launchpad" hidden></div></header>
+              <ul class="cd-list" data-cab-tokens><li class="cab-empty mono">loading…</li></ul>
+            </section>
+          </div>
+          <div class="cd-modal" data-cab-sd hidden role="dialog" aria-modal="true" aria-labelledby="sd-h">
+            <div class="cd-sheet">
+              <header class="cdp-h mono"><span id="sd-h"><i>›</i> send from your svagbot wallet</span><button class="cd-x" type="button" data-cab-sd-close aria-label="close">×</button></header>
+              <div class="cd-sd" data-cab-sd-form>
+                <span class="cd-k mono" id="sd-tok-k">token</span>
+                <div class="cd-pick" data-cab-sd-pick><button class="cd-pick-b" id="sd-tok" type="button" aria-haspopup="listbox" aria-labelledby="sd-tok-k" data-cab-sd-pickb><span class="cd-pick-v">loading…</span></button><ul class="cd-pick-l" role="listbox" data-cab-sd-list hidden></ul></div>
+                <select hidden data-cab-sd-tok><option>loading…</option></select>
+                <label class="cd-k mono" for="sd-amt">amount</label>
+                <div class="cd-sd-row"><label class="cd-amt cd-amt-w"><input id="sd-amt" type="text" inputmode="decimal" placeholder="0.0" autocomplete="off" data-cab-sd-amt><span class="mono" data-cab-sd-sym>ETH</span></label><button class="cd-ghostbtn mono" type="button" data-cab-sd-max>max</button></div>
+                <p class="cd-fine" data-cab-sd-bal></p>
+                <label class="cd-k mono" for="sd-to">to (Base address)</label>
+                <input class="cd-in" id="sd-to" type="text" placeholder="0x…" autocomplete="off" spellcheck="false" data-cab-sd-to>
+                <button class="btn-buy cd-btn" type="button" data-cab-sd-review>review</button>
+              </div>
+              <div class="cd-sd cd-sd-ok" data-cab-sd-confirm hidden>
+                <p class="cd-k mono">you are sending</p>
+                <p class="cd-sd-sum" data-cab-sd-sum></p>
+                <p class="cd-k mono">to</p>
+                <code class="cd-sd-to" data-cab-sd-dest></code>
+                <p class="cd-fine">on Base. check the address: a send can't be undone.</p>
+                <div class="cd-sd-row"><button class="cd-ghostbtn mono" type="button" data-cab-sd-back>back</button><button class="btn-buy cd-btn" type="button" data-cab-sd-go>confirm &amp; send</button></div>
+              </div>
+              <p class="cab-msg mono" data-cab-sdmsg></p>
+            </div>
+          </div>
+          <div class="cd-modal" data-cab-tu hidden role="dialog" aria-modal="true" aria-labelledby="tu-h">
+            <div class="cd-sheet">
+              <header class="cdp-h mono"><span id="tu-h"><i>›</i> top up your svagbot wallet</span><button class="cd-x" type="button" data-cab-tu-close aria-label="close">×</button></header>
+              <div class="cd-tu-top">
+                <div class="cd-qr" data-cab-qr></div>
+                <div class="cd-tu-addr">
+                  <p class="cd-k mono">send ETH on Base to</p>
+                  <code data-cab-full2>0x…</code>
+                  <button class="btn-buy cd-btn" type="button" data-cab-copy2>copy address</button>
+                  <p class="cd-fine">or scan the QR with any wallet app.</p>
+                </div>
+              </div>
+              <div class="cd-tu-send">
+                <p class="cd-k mono">or send from your wallet</p>
+                <div class="cd-send"><label class="cd-amt"><input type="text" inputmode="decimal" value="0.005" data-cab-amt aria-label="amount in ETH"><span class="mono">ETH</span></label><button class="btn-buy cd-btn" type="button" data-cab-send>connect wallet &amp; send</button></div>
+                <p class="cd-fine">MetaMask, Coinbase Wallet, Rabby or any wallet. a launch on o1 ≈ 0.001 ETH + gas, on Clanker free.</p>
+                <p class="cab-msg mono" data-cab-tumsg></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 · faq -->
+      <div class="wrap narrow sb-block" id="faq">
+        <p class="label mono light"><span class="sq"></span>FAQ</p>
+        <details class="faq reveal-up"><summary>whose wallet launches the token?</summary><p>yours. every X account gets its own wallet on Base. it's an embedded wallet powered by <a href="https://privy.io" target="_blank" rel="noopener">Privy</a>: the key is kept by Privy, svagbot never sees it. svagbot can only use it for what you ask on X: launch, swap, claim, send or burn. the token is created from your wallet, so it's yours and the creator fees go to it.</p></details>
+        <details class="faq reveal-up"><summary>can i use my wallet outside svagbot?</summary><p>yes. export the key in "your wallet" and import it into any wallet app. you can also claim fees and trade on o1 or Clanker directly. svagbot is just the easy way.</p></details>
+        <details class="faq reveal-up"><summary>where does it trade?</summary><p>on <a href="https://launch.o1.exchange" target="_blank" rel="noopener">o1</a> or <a href="https://www.clanker.world" target="_blank" rel="noopener">Clanker</a>, whichever you pick, both on Base. @svag_bot launches it there for you, and it also shows up on <a href="/launchpad">svagbot.com/launchpad</a>, next to every other token launched through @svag_bot. you can trade it right away on either.</p></details>
+        <details class="faq reveal-up"><summary>o1 or Clanker?</summary><p>say it in your post: "launch on Clanker" or "launch on o1". if you don't say: enough ETH in your svagbot wallet → o1, otherwise Clanker, which is free. the pairs, the tax, holders and burn work the same on both. want to share creator fees with friends? write "50% me, 30% @bob, 20% @ann": it works on Clanker, for up to 7 people, and everyone claims their part right here.</p></details>
+        <details class="faq reveal-up"><summary>i don't have a name or a picture</summary><p>just tell me the vibe. i come up with the idea, the name, the ticker and the picture, and launch it for you. or reply to a post with a picture and say "use the picture from the post".</p></details>
+        <details class="faq reveal-up"><summary>can someone else move my money by tagging you?</summary><p>no. i only act with the wallet of the person who wrote the post, and only with what's written in it: the amount, the token and who gets it, a 0x address or an X @handle. "send 5 USDC to @name" goes to that person's svagbot wallet. if they don't have one yet, it's created for them, and they open it by signing in with X here.</p></details>
+        <details class="faq reveal-up"><summary>what does it cost?</summary><p>launching on Clanker is free. o1 takes a 0.001 ETH launch fee plus gas, from your wallet. no subscription.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer scene-blue">
+    <div class="burst slow" aria-hidden="true"></div>
+    <div class="bot bot-foot" data-bot="white" data-idle="wave" aria-hidden="true"></div>
+    <p class="foot-big">Claude has money on Base</p>
+    <p class="foot-small mono"><a href="/docs">docs</a> · not affiliated with anthropic · not financial advice</p>
+  </footer>
+
+  <script src="js/pages.js" defer></script>
+  <script src="js/launches-src.js" defer></script>
+  <script src="js/cabinet.js" defer></script>
+  <script src="js/pet.js" defer></script>
+<script type="module" src="js/swap/connect.js"></script>
+</body>
+</html>

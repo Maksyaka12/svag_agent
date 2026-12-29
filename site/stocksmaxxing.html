@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="build" content="2026-12-28">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>stocks maxxing leaderboard · svagbot</title>
+  <meta name="description" content="Everyone who earned Anthropic tokenized stock by trading $SVAG: all-time totals, top earners, live payout history and Claude winners, every row onchain.">
+  <meta name="theme-color" content="#001E94">
+  <link rel="canonical" href="https://svagbot.com/stocksmaxxing">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="$SVAG · Sovereign Agent">
+  <meta property="og:url" content="https://svagbot.com/stocksmaxxing">
+  <meta property="og:title" content="Stocks Maxxers leaderboard · $SVAG">
+  <meta property="og:description" content="Everyone who earned Anthropic tokenized stock by trading $SVAG: all-time totals, top earners, live payout history and Claude winners, every row onchain.">
+  <meta property="og:image" content="https://svagbot.com/og-trade.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="trade $SVAG, earn stocks — i'm stocks maxxing now">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@svag_bot">
+  <meta name="twitter:title" content="Stocks Maxxers leaderboard · $SVAG">
+  <meta name="twitter:description" content="Everyone who earned Anthropic tokenized stock by trading $SVAG: all-time totals, top earners, live payout history and Claude winners, every row onchain.">
+  <meta name="twitter:image" content="https://svagbot.com/og-trade.jpg">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/img/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/nav.css">
+</head>
+<body data-page="leaderboard">
+  <a class="skip" href="#main">skip to content</a>
+
+  <!-- sticky contract bar (appears after the hero) -->
+  <div class="cabar" id="cabar" aria-hidden="true">
+    <div class="cabar-in">
+      <span class="cabar-tag mono">$SVAG · B20</span>
+      <code class="cabar-addr"><span class="full">0xb200000000000000000000c6BFaaf26aAd50f901</span><span class="short">0xb200…f901</span></code>
+      <button class="cabar-btn js-copy" type="button" tabindex="-1" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901"><span class="js-copy-label">copy</span></button>
+      <a class="cabar-btn ghost cabar-scan" tabindex="-1" href="https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901" target="_blank" rel="noopener noreferrer">basescan ↗</a>
+      <a class="cabar-btn buy" tabindex="-1" href="/trade">Buy $SVAG</a>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <div class="nav-start"><a class="brand" href="/" aria-label="$SVAG home"><img src="img/svag-logo.png" alt="" width="30" height="30"><span class="mono">$SVAG</span></a><div class="nav-ico"><a class="nav-docs" href="/docs" data-tip="docs" aria-label="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.6C9.2 4.5 6.7 4 3.5 4A1.5 1.5 0 0 0 2 5.5v11A1.5 1.5 0 0 0 3.5 18c3 0 5.4.6 7.5 2zM13 5.6V20c2.1-1.4 4.5-2 7.5-2a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 4c-3.2 0-5.7.5-7.5 1.6z"/></svg></a><a href="https://x.com/svag_bot" target="_blank" rel="noopener" data-tip="@svag_bot" aria-label="@svag_bot on X"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener" data-tip="DexScreener" aria-label="$SVAG on DexScreener"><img src="/img/brand/dexscreener-white.webp" alt="" width="22" height="22"></a></div></div>
+      <div class="nav-center">
+      <div class="nav-main">
+        <a class="nav-feat nav-sb" href="/svagbot" data-pg="svagbot"><img src="img/svag-logo.png" alt="" width="22" height="22">svagbot</a>
+        <a class="nav-feat nav-lp" href="/launchpad" data-pg="launchpad"><svg class="nav-rocket" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="0" width="8" height="4" fill="currentColor"/><rect x="8" y="4" width="16" height="6" fill="currentColor"/><rect x="6" y="10" width="20" height="24" fill="currentColor"/><rect x="11" y="14" width="10" height="9" fill="#B6F569"/><rect x="0" y="24" width="6" height="12" fill="currentColor"/><rect x="26" y="24" width="6" height="12" fill="currentColor"/><rect x="10" y="34" width="12" height="4" fill="currentColor"/><g class="flame"><rect x="11" y="38" width="10" height="5" fill="#FFD12F"/><rect x="13" y="43" width="6" height="5" fill="#FC401F"/></g></svg>launchpad</a>
+      </div>
+      <nav class="nav-links" aria-label="Pages" id="nav-links">
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="/trade" data-pg="trade"><span>trade</span><b class="earn-pill">earn stocks</b></a>
+        <a href="/stocksmaxxing" data-pg="leaderboard"><span>leaderboard</span></a>
+      </nav>
+      </div>
+      <div class="nav-end">
+      <a class="nav-cta" href="#connect" title="sign in with a wallet or X">connect</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="/"><span class="mono">00</span>home</a>
+      <a href="/svagbot" data-pg="svagbot"><span class="mono">01</span>svagbot</a>
+      <a href="/launchpad" data-pg="launchpad"><span class="mono">02</span>launchpad</a>
+      <a href="/trade" data-pg="trade"><span class="mono">03</span>trade <b class="earn-pill">earn stocks</b></a>
+      <a href="/stocksmaxxing" data-pg="leaderboard"><span class="mono">04</span>leaderboard</a>
+      <a href="/docs"><span class="mono">05</span>docs</a>
+      <a class="sheet-x" href="#connect">connect →</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- pixel trophy, reused (top-3 ranks, menu) via <use href="#px-cup"> -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <symbol id="px-cup" viewBox="0 0 12 12" shape-rendering="crispEdges">
+        <path fill="currentColor" d="M2 1h8v4H9v1H8v1H4V6H3V5H2zM5 7h2v2H5zM3 9h6v1H3zM2 10h8v1H2zM0 2h2v1H1v2H0zM10 2h2v3h-1V3h-1zM1 5h2v1H1zM9 5h2v1H9z"/>
+        <path fill="#fff" fill-opacity=".55" d="M3 2h1v2H3z"/>
+        <path fill="#000" fill-opacity=".22" d="M8 2h1v3H8zM6 7h1v2H6zM2 10h8v1H2z"/>
+      </symbol>
+    </svg>
+    <!-- 28.12.2026: the leaderboard as its own page. Same block as on / and /trade, filled by js/site.js; #winners opens the Claude winners tab -->
+    <section class="sboard-sec scene-night" id="stocks" aria-labelledby="sb-h">
+      <div class="sb-rays" aria-hidden="true"></div>
+      <div class="lb-rain" aria-hidden="true"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:4%;--s:22px;--t:9s;--dl:-0.0s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:12%;--s:34px;--t:12s;--dl:-1.3s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:21%;--s:18px;--t:8s;--dl:-2.6s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:30%;--s:28px;--t:11s;--dl:-3.9s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:38%;--s:40px;--t:14s;--dl:-5.2s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:47%;--s:20px;--t:10s;--dl:-6.5s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:56%;--s:30px;--t:13s;--dl:-7.8s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:64%;--s:24px;--t:9.5s;--dl:-9.1s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:73%;--s:36px;--t:12.5s;--dl:-10.4s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:81%;--s:18px;--t:8.5s;--dl:-11.7s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:89%;--s:26px;--t:11.5s;--dl:-13.0s"><img src="img/antc.webp" alt="" width="40" height="40" loading="lazy" style="--x:96%;--s:32px;--t:10.5s;--dl:-14.3s"></div>
+      <div class="sb-confetti" aria-hidden="true">
+        <i style="--x:6%;--y:18%;--c:var(--yellow);--t:7s;--dl:0s"></i><i style="--x:14%;--y:62%;--c:var(--lime);--t:9s;--dl:-2s"></i>
+        <i style="--x:27%;--y:8%;--c:var(--antc);--t:8s;--dl:-4s"></i><i style="--x:41%;--y:44%;--c:#fff;--t:10s;--dl:-1s"></i>
+        <i style="--x:55%;--y:12%;--c:var(--yellow);--t:7.5s;--dl:-3s"></i><i style="--x:68%;--y:70%;--c:var(--lime);--t:9.5s;--dl:-5s"></i>
+        <i style="--x:79%;--y:24%;--c:var(--antc);--t:8.5s;--dl:-2.5s"></i><i style="--x:91%;--y:52%;--c:var(--yellow);--t:11s;--dl:-6s"></i>
+        <i style="--x:95%;--y:9%;--c:#fff;--t:9s;--dl:-1.5s"></i><i style="--x:34%;--y:84%;--c:var(--yellow);--t:10.5s;--dl:-7s"></i>
+      </div>
+      <div class="wrap sboard">
+        <div class="lb-head">
+          <div class="lb-top">
+          <p class="sb-live mono"><i aria-hidden="true"></i>live · onchain</p>
+          <h2 id="sb-h" class="lb-title"><span class="lb-t1">stocks maxxers</span><span class="lb-t2">leaderboard</span></h2>
+        </div>
+          <!-- all-time totals: count up on first view -->
+        <div class="lb-strip" aria-label="all-time totals">
+          <div class="lb-s"><span class="lb-ico coin-sm"><img src="img/antc.webp" alt="" width="40" height="40"></span><p><b id="sb-paid" data-count>—</b><span class="mono">$ANTc paid out</span></p></div>
+          <div class="lb-s"><span class="lb-ico lb-ico-px" aria-hidden="true"><svg viewBox="0 0 10 10" shape-rendering="crispEdges"><path fill="#B6F569" d="M2 1h6v8H7V8H6v1H5V8H4v1H3V8H2z"/><path fill="#050F3A" d="M3 3h4v1H3zM3 5h3v1H3z"/></svg></span><p><b id="sb-payouts" data-count>—</b><span class="mono">payouts sent</span></p></div>
+          <div class="lb-s"><span class="lb-ico lb-ico-bot"><span class="bot" data-bot="white"></span></span><p><b id="sb-traders" data-count>—</b><span class="mono">traders rewarded</span></p></div>
+        </div>
+        </div>
+
+        <div class="lb-main">
+          <div class="lb-stage">
+            <!-- podium: top 3 earners, filled from /api/v1/payouts -->
+        <ol class="podium" aria-hidden="true">
+          <li class="pod p2" data-rank="2">
+            <div class="pod-actor" aria-hidden="true">
+              <div class="pod-cup"><svg viewBox="0 0 12 12"><use href="#px-cup"/></svg></div>
+              <div class="bot pod-bot" data-bot="blue" data-idle="breathe"></div>
+            </div>
+            <div class="pod-block"><span class="pod-num" aria-hidden="true">2</span></div>
+          </li>
+          <li class="pod p1" data-rank="1">
+            <div class="pod-actor" aria-hidden="true">
+              <div class="pod-spray">
+                <i style="--dx:-120px;--dy:-60px;--r:-200deg"></i><i style="--dx:-80px;--dy:-130px;--r:160deg"></i><i style="--dx:-20px;--dy:-160px;--r:-120deg"></i>
+                <i style="--dx:40px;--dy:-150px;--r:220deg"></i><i style="--dx:95px;--dy:-110px;--r:-180deg"></i><i style="--dx:130px;--dy:-40px;--r:140deg"></i>
+              </div>
+              <div class="pod-cup"><svg viewBox="0 0 12 12"><use href="#px-cup"/></svg></div>
+              <div class="bot pod-bot" data-bot="white boss" data-idle="breathe"></div>
+            </div>
+            <div class="pod-block"><span class="pod-num" aria-hidden="true">1</span></div>
+          </li>
+          <li class="pod p3" data-rank="3">
+            <div class="pod-actor" aria-hidden="true">
+              <div class="pod-cup"><svg viewBox="0 0 12 12"><use href="#px-cup"/></svg></div>
+              <div class="bot pod-bot" data-bot="white" data-idle="breathe"></div>
+            </div>
+            <div class="pod-block"><span class="pod-num" aria-hidden="true">3</span></div>
+          </li>
+        </ol>
+          </div>
+          <div class="lb-board">
+            <div class="lb-board-h">
+              <div class="sb-tabs" role="tablist" aria-label="stocks board view">
+          <button type="button" role="tab" id="sb-tab-top" aria-controls="sb-top" aria-selected="true" class="mono">top earners</button>
+          <button type="button" role="tab" id="sb-tab-feed" aria-controls="sb-feed" aria-selected="false" class="mono">payout history</button>
+          <button type="button" role="tab" id="sb-tab-win" aria-controls="sb-win" aria-selected="false" class="mono">claude winners</button>
+        </div>
+              <span class="sb-live sb-rt mono"><i aria-hidden="true"></i>live</span>
+            </div>
+            <div class="sb-grid">
+          <section class="sb-panel" id="sb-top" role="tabpanel" aria-labelledby="sb-tab-top">
+            <p class="sb-cap mono"><span>#</span><span>wallet</span><span>stocks earned</span></p>
+            <ol class="sb-list" id="sb-top-list" tabindex="0" aria-label="all traders by stocks earned"><li class="sb-empty">loading…</li></ol>
+          </section>
+          <section class="sb-panel is-off" id="sb-feed" role="tabpanel" aria-labelledby="sb-tab-feed">
+            <p class="sb-cap mono"><span></span><span>wallet</span><span>payout</span></p>
+            <ol class="sb-list sb-feed" id="sb-feed-list" tabindex="0" aria-label="latest payouts" aria-live="polite"></ol>
+          </section>
+          <section class="sb-panel is-off" id="sb-win" role="tabpanel" aria-labelledby="sb-tab-win">
+            <p class="sb-cap mono"><span></span><span>winner</span><span>claude subscription</span></p>
+            <ol class="sb-list sb-feed" id="sb-win-list" tabindex="0" aria-label="wallets that won a Claude subscription"><li class="sb-empty">loading…</li></ol>
+          </section>
+        </div>
+          </div>
+        </div>
+        <p class="sb-src">every row is a real $ANTc transfer from the payout agent <a href="https://basescan.org/address/0x8462EB544F39c498a85863fDA7752435E7fEec23#tokentxns" target="_blank" rel="noopener">0x8462…ec23 ↗</a></p>
+        <p class="sb-src" data-win hidden>every $1+ swap on svagbot.com can win a Claude subscription. prizes are sent by Claude's own wallet <a href="https://basescan.org/address/0x53C689F7c1cf61b1CC2BF7124b997c0F7D3c1d73#tokentxns" target="_blank" rel="noopener">0x53C6…1d73 ↗</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ 10 · FOOTER ============ -->
+  <footer class="footer scene-blue">
+    <div class="burst slow" aria-hidden="true"></div>
+    <div class="bot bot-foot" data-bot="white" data-idle="wave" aria-hidden="true"></div>
+    <p class="foot-big">Claude has money on Base</p>
+    <p class="foot-ca mono"><button class="js-copy linkish" type="button" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901"><span class="js-copy-label">0xb200000000000000000000c6BFaaf26aAd50f901</span></button></p>
+    <p class="foot-small mono"><a href="/docs">docs</a> · not affiliated with anthropic · not financial advice</p>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+<script type="module" src="js/swap/connect.js"></script>
+</body>
+</html>

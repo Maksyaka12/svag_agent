@@ -30,8 +30,8 @@ const timeout = (ms) => AbortSignal.timeout(ms);
 // > 2% in 22%) + the trade's own price impact. 2.5% floor, 5% cap.
 export const autoSlippageBps = (impact) => Math.min(500, Math.max(250, Math.round(150 + (impact || 0) * 15000)));
 
-async function kyberQuote(tin, tout, amt) {
-  const j = await (await fetch(`${KYBER_API}/routes?tokenIn=${tin.addr}&tokenOut=${tout.addr}&amountIn=${amt}&gasInclude=true`, { headers: H, signal: timeout(8000) })).json();
+async function kyberQuote(tin, tout, amt, { gasInclude = true } = {}) {
+  const j = await (await fetch(`${KYBER_API}/routes?tokenIn=${tin.addr}&tokenOut=${tout.addr}&amountIn=${amt}&gasInclude=${gasInclude}`, { headers: H, signal: timeout(8000) })).json();
   if (j.code !== 0 || !j.data?.routeSummary) throw new Error(j.message || 'no route');
   const r = j.data.routeSummary;
   if (!eq(j.data.routerAddress, KYBER_ROUTER) || !eq(r.tokenIn, tin.addr) || !eq(r.tokenOut, tout.addr) || BigInt(r.amountIn) !== amt) throw new Error('quote failed safety checks');
@@ -60,13 +60,63 @@ async function lifiQuote(tin, tout, amt, slippageBps, account) {
     impact: inUsd > 0 && outUsd > 0 ? Math.max(0, 1 - outUsd / inUsd) : 0, path: [], lifi: j };
 }
 
+// SVAG's USD price = live price in our main pool (Uniswap v4 StateView.getSlot0, read on chain) × ANTc's USD price.
+// Aggregator / DexScreener SVAG prices lag the pool when it moves fast (13.12: "8.23%" and "6.73%" impact on $1–3 buys
+// whose real cost was ~1–2.5%). Falls back to DexScreener if the chain read fails.
+const SVAG_ADDR = '0xb200000000000000000000c6BFaaf26aAd50f901', ANTC_ADDR = '0xb20000000000000000000016e38FD364d271Ba28';
+const MAIN_PAIR = '0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b';
+const STATE_VIEW = '0xa3c0c9b65bad0b08107aa264b0f3db444b867a71', RPC = 'https://mainnet.base.org';
+let svagPx = { at: 0, v: null }, antcPx = { at: 0, v: null };
+async function poolSvagPerAntc(fetchImpl) {   // pool: currency0 = ANTc (8 dec), currency1 = SVAG (18 dec)
+  const body = { jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: STATE_VIEW, data: '0xc815641c' + MAIN_PAIR.slice(2) }, 'latest'] };
+  const j = await (await fetchImpl(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: timeout(5000) })).json();
+  const sq = Number(BigInt('0x' + String(j.result).slice(2, 66))) / 2 ** 96;
+  const v = sq * sq * 1e-10;
+  if (!(v > 0) || !isFinite(v)) throw new Error('bad pool price');
+  return v;
+}
+async function antcUsd(fetchImpl) {
+  if (Date.now() - antcPx.at < 120_000 && antcPx.v) return antcPx.v;
+  const j = await (await fetchImpl(`https://api.geckoterminal.com/api/v2/simple/networks/base/token_price/${ANTC_ADDR}`, { signal: timeout(5000) })).json();
+  const v = Number(j?.data?.attributes?.token_prices?.[ANTC_ADDR.toLowerCase()]);
+  if (!(v > 0)) throw new Error('no ANTc price');
+  antcPx = { at: Date.now(), v }; return v;
+}
+export async function svagPoolUsd(fetchImpl = fetch) {
+  if (Date.now() - svagPx.at < 15_000 && svagPx.v) return svagPx.v;
+  try {
+    const [per, usd] = await Promise.all([poolSvagPerAntc(fetchImpl), antcUsd(fetchImpl)]);
+    svagPx = { at: Date.now(), v: usd / per }; return svagPx.v;
+  } catch (e) {}
+  try {
+    const j = await (await fetchImpl(`https://api.dexscreener.com/latest/dex/pairs/base/${MAIN_PAIR}`, { signal: timeout(5000) })).json();
+    const p = (j.pairs || [j.pair]).find((x) => x && eq(x.baseToken?.address, SVAG_ADDR));
+    const v = Number(p?.priceUsd);
+    if (v > 0) svagPx = { at: Date.now(), v };
+  } catch (e) {}
+  return svagPx.v;
+}
+
 /** Quotes from both aggregators, best (highest amount out) first. Failures are dropped. */
 export async function quoteAll(tin, tout, amt, slippageBps, account) {
-  const rs = await Promise.allSettled([kyberQuote(tin, tout, amt), lifiQuote(tin, tout, amt, slippageBps, account)]);
+  const [rs, px] = await Promise.all([
+    Promise.allSettled([kyberQuote(tin, tout, amt), lifiQuote(tin, tout, amt, slippageBps, account)]),
+    svagPoolUsd().catch(() => null),
+  ]);
   const ok = rs.filter((r) => r.status === 'fulfilled').map((r) => r.value).sort((a, b) => (b.out > a.out ? 1 : b.out < a.out ? -1 : 0));
   if (!ok.length) throw new Error(rs.some((r) => r.reason?.message === 'quote failed safety checks') ? 'quote failed safety checks' : 'no route');
-  const k = ok.find((q) => q.src === 'KyberSwap');      // Kyber's USD-based impact is the reference (LI.FI's USD figures include its 0.25% fee)
+  const k = ok.find((q) => q.src === 'KyberSwap');
   if (k) for (const q of ok) { q.impact = k.impact; if (q !== k) q.refOut = k.out; }   // independent reference for the LI.FI floor
+  // SVAG side valued at our pool price, the other side at the aggregator's USD (ETH/USDC/ANTc are priced well);
+  // impact = what this trade loses vs the market (pool fees included). Kyber's USD for the other side is shared by all.
+  if (px) {
+    const otherUsd = k ? (eq(tin.addr, SVAG_ADDR) ? null : k.inUsd) : null;
+    for (const q of ok) {
+      if (eq(tin.addr, SVAG_ADDR)) { q.inUsd = Number(amt) / 1e18 * px; if (k && k.outUsd && k.out > 0n) q.outUsd = k.outUsd * Number(q.out) / Number(k.out); }
+      if (eq(tout.addr, SVAG_ADDR)) { if (otherUsd) q.inUsd = otherUsd; q.outUsd = Number(q.out) / 1e18 * px; }
+      if (q.inUsd > 0 && q.outUsd > 0) q.impact = Math.max(0, 1 - q.outUsd / q.inUsd);
+    }
+  }
   return ok;
 }
 

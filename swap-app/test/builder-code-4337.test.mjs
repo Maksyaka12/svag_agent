@@ -38,8 +38,18 @@ test('(b) smart wallet: wallet_sendCalls with the dataSuffix capability → suff
   assert.ok(endsWithSuffix(cd), 'suffix at the END of userOp.callData');
   assert.equal(count(cd), 1, 'appended exactly once (inner call carries no suffix)');
   assert.deepEqual(Attribution.fromData(cd).codes, ['bc_ofkgcsgc']);
-  const inner = decodeFunctionData({ abi: EXECUTE_BATCH_ABI, data: cd }).args[0][0];
+  const inner = decodeFunctionData({ abi: EXECUTE_BATCH_ABI, data: cd }).args[0][1];
   assert.equal(inner.target, KYBER_ROUTER); assert.equal(inner.value, 7n); assert.equal(inner.data, swapData);   // the swap itself is untouched
+  const all = decodeFunctionData({ abi: EXECUTE_BATCH_ABI, data: cd }).args[0];
+  assert.equal(all.length, 2, 'gas floor first, then the swap (13.12)');
+  assert.equal(all[0].target.toLowerCase(), '0xb3d1decacf97c1b6892c84b4f1d927ec150a7220'); assert.equal(all[0].value, 0n);
+  assert.equal(BigInt(all[0].data), 300000n * 85n / 100n, 'floor = swap gas x0.85');
+});
+
+test('(b1) gas floor only before router swaps: an approval goes alone', async () => {
+  const sw = smartWallet(ME);
+  await sendRaw({ to: '0xb20000000000000000000016e38FD364d271Ba28', data: '0x095ea7b3' + '00'.repeat(64), value: 0n }, sw.wallet);
+  assert.equal(decodeFunctionData({ abi: EXECUTE_BATCH_ABI, data: sw.userOps[0].callData }).args[0].length, 1);
 });
 
 test('(b2) smart wallet adds its own code next to ours → Base still decodes bc_ofkgcsgc', async () => {
@@ -95,4 +105,10 @@ test('smart wallet revert is flagged smartRevert (swap zone retries once on it)'
   const w = smartWallet('0x4c91D3BEd372C11795b9Ce9a9017dFE447Bf050a', { mode: 'revert' });
   await assert.rejects(sendRaw({ to: KYBER_ROUTER, data: swapData }, w.wallet),
     (e) => e.message === 'transaction reverted' && e.smartRevert === true);
+});
+
+test('(b3) smart swap without a simulated gas → no floor, plain swap', async () => {
+  const sw = smartWallet(ME);
+  await sendRaw({ to: KYBER_ROUTER, data: swapData, value: 1n }, sw.wallet);
+  assert.equal(decodeFunctionData({ abi: EXECUTE_BATCH_ABI, data: sw.userOps[0].callData }).args[0].length, 1);
 });

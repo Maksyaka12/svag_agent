@@ -5,8 +5,9 @@
   "description": "Swap zone for svagbot.com — bundled into ../site/js/swap.js",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node --test test/geo.test.mjs test/builder-code.test.mjs test/builder-code-4337.test.mjs test/verify.test.mjs test/api.test.mjs",
-    "build:api": "node build-api.mjs"
+    "test": "node --test test/geo.test.mjs test/builder-code.test.mjs test/builder-code-4337.test.mjs test/verify.test.mjs test/api.test.mjs test/api-site.test.mjs test/real-impact.test.mjs",
+    "build:api": "node ../docs/build.mjs && node build-api.mjs",
+    "seed": "node build-seed.mjs"
   },
   "dependencies": {
     "@base-org/account": "2.6.0",

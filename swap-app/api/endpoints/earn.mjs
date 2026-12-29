@@ -6,12 +6,16 @@ import { TOKENS, PAYOUT_WALLET, PAYOUT_START_BLOCK, ELIGIBILITY } from '../token
 import { address } from './trade.mjs';
 import { rpc, LOG_CHUNK } from '../rpc.mjs';
 import { ApiError } from '../errors.mjs';
+import seed from '../payouts-seed.json' with { type: 'json' };
 
 const TRANSFER = parseAbiItem('event Transfer(address indexed from, address indexed to, uint256 value)');
 const SAFE = 12n;            // blocks below head treated as final (Base: 2 s blocks); the newest ones are re-read each time
 const FRESH_MS = 15_000;
 const CONC = 6;
-let idx = { to: PAYOUT_START_BLOCK - 1n, logs: [] }, tail = { at: 0, head: 0n, logs: [] }, inflight = null;
+// 25.12: payouts up to the last build come with the code (npm run seed), a cold start reads only the days after it.
+// Before: 300+ RPC calls and ~18 s on every cold start, growing by ~11 calls a day.
+const fromSeed = () => ({ to: BigInt(seed.to), logs: seed.logs.map(([w, v, block, tx, logIndex, at]) => ({ to: seed.wallets[w], value: BigInt(v), block: BigInt(block), tx, logIndex, at })) });
+let idx = fromSeed(), tail = { at: 0, head: 0n, logs: [] }, inflight = null;
 
 const view = (l) => ({ to: l.args.to, value: l.args.value, block: l.blockNumber, tx: l.transactionHash, logIndex: l.logIndex,
   at: l.blockTimestamp != null ? Number(l.blockTimestamp) : null });
@@ -57,4 +61,5 @@ export async function earned(args, opts = {}) {
     source: { payoutWallet: PAYOUT_WALLET, method: 'ANTc Transfer logs from the payout wallet', fromBlock: Number(PAYOUT_START_BLOCK), toBlock: Number(head) },
     eligibility: ELIGIBILITY };
 }
+export const _index = () => idx, _useSeed = () => { idx = fromSeed(); tail = { at: 0, head: 0n, logs: [] }; inflight = null; };
 export const _resetEarnIndex = () => { idx = { to: PAYOUT_START_BLOCK - 1n, logs: [] }; tail = { at: 0, head: 0n, logs: [] }; inflight = null; };

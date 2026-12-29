@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
 
+# agents: the whole site as an API and MCP → https://svagbot.com/llms.txt
+
 Sitemap: https://svagbot.com/sitemap.xml

@@ -79,8 +79,10 @@ export function verifyLifi(q, amt, ctx) {
   const steps = Array.isArray(sd) ? sd : [sd];
   const fn = d.functionName;
   if (ctx.native !== fn.endsWith('NativeToERC20') || !!ctx.nativeOut !== fn.endsWith('ERC20ToNative')) fail('function does not match the tokens');
-  if (integrator !== LIFI_INTEGRATOR) fail('unexpected integrator');
-  if (referrer !== '' && !eq(referrer, ZERO)) fail('unexpected referrer');
+  // 22.12.2026: LI.FI now leaves this label empty in the calldata. It is an event tag only (moves no funds; the fee check
+  // below still rejects any integrator fee), so empty is fine; someone else's name is not.
+  if (integrator !== LIFI_INTEGRATOR && integrator !== '') fail('unexpected integrator');
+  if (referrer !== '' && referrer !== '0x' && !eq(referrer, ZERO)) fail('unexpected referrer');   // '0x' = LI.FI's empty value since 12.2026
   if (!ctx.account || !eq(receiver, ctx.account)) fail('recipient is not your wallet');
   if (!steps.length) fail('empty route');
   const tin = lifiAsset(ctx.tokenIn, ctx.native), tout = lifiAsset(ctx.tokenOut, ctx.nativeOut);

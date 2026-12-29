@@ -7,6 +7,8 @@ import { quoteAll, buildTx, autoSlippageBps } from '../../src/routes.js';
 import { TOKENS, OTHER, CHAIN_ID, SITE_SUFFIX, SITE_BUILDER_CODE, tokenInfo } from '../tokens.mjs';
 import { ApiError, bad } from '../errors.mjs';
 import { rpc } from '../rpc.mjs';
+import { realImpact } from '../../src/impact.js';
+import { find } from './launches.mjs';
 
 export const MAX_IMPACT = 0.05;   // above this the caller must pass acceptHighImpact=true (the site asks for a tick box)
 
@@ -43,13 +45,31 @@ function routeView(q, tout, bps) {
     gasUsd: q.gasUsd, ...(q.path?.length ? { via: q.path } : {}) };
 }
 
-export async function quote(args) {
-  const { tin, tout } = pair(args.side, args.token);
+// 25.12: any token launched through @svag_bot, against its paired asset (default), ETH or USDC: same as the token page
+export async function launchedPair(args) {
+  const { l, d } = await find(args.address), q = d.launch?.quote || {}, qa = String(q.address || '').toLowerCase(), same = (t) => t.addr.toLowerCase() === qa;
+  if (args.side !== 'buy' && args.side !== 'sell') throw bad('side must be "buy" or "sell" (buy = get the launched token)');
+  const known = Object.values(TOKENS).find(same), quoteT = !qa || /^0x0+$/.test(qa) ? TOKENS.ETH : known || { sym: q.symbol || 'TOKEN', addr: getAddress(qa), dec: q.decimals || 18 };
+  const other = args.with === 'ETH' ? TOKENS.ETH : args.with === 'USDC' ? TOKENS.USDC : quoteT, tok = { sym: l.symbol, addr: getAddress(l.token), dec: d.token?.decimals || 18 }, buy = args.side === 'buy';
+  const [tin, tout] = buy ? [other, tok] : [tok, other], m = d.market_data || {};
+  // aggregators have no USD price for a brand-new token: count the impact from the pool price
+  const fix = (x, amt) => {
+    const a = Number(formatUnits(amt, tin.dec)), b = Number(formatUnits(x.out, tout.dec)), usd = other === quoteT ? +m.quote_price?.usd : other === TOKENS.USDC ? 1 : buy ? x.inUsd / a : x.outUsd / b;
+    x.impact = realImpact(x.impact, { tok: +m.price?.usd, quote: usd }, buy, a, b);
+  };
+  return { tin, tout, fix };
+}
+export const launchedQuote = async (args) => quote(args, await launchedPair(args));
+export const launchedSwap = async (args, opts) => swap(args, opts, await launchedPair(args));
+
+export async function quote(args, p = null) {
+  const { tin, tout, fix } = p || pair(args.side, args.token);
   const amt = amountIn(args.amount, tin);
   const from = args.from ? address(args.from) : undefined;
   let qs;
   try { qs = await quoteAll(tin, tout, amt, slippage(args.slippageBps, 0.01), from); }
   catch (e) { throw new ApiError(502, 'no_route', e.message === 'quote failed safety checks' ? 'quote failed safety checks' : 'no route right now, try again'); }
+  fix?.(qs[0], amt);
   const bps = slippage(args.slippageBps, qs[0].impact);
   return { chainId: CHAIN_ID, side: args.side, tokenIn: tokenInfo(tin), tokenOut: tokenInfo(tout), amountIn: fmt(amt, tin), amountInWei: amt.toString(),
     slippageBps: bps, slippageMode: args.slippageBps == null || args.slippageBps === '' ? 'auto' : 'fixed', priceImpactPct: +(qs[0].impact * 100).toFixed(3),
@@ -60,13 +80,14 @@ export async function quote(args) {
 const withSuffix = (data) => data + SITE_SUFFIX.slice(2);
 
 // → { approval?, tx, ... } — unsigned, verified, simulated when possible
-export async function swap(args, { client = rpc() } = {}) {
-  const { tin, tout } = pair(args.side, args.token);
+export async function swap(args, { client = rpc() } = {}, p = null) {
+  const { tin, tout, fix } = p || pair(args.side, args.token);
   const amt = amountIn(args.amount, tin);
   const from = address(args.from);
   let quotes;
   try { quotes = await quoteAll(tin, tout, amt, slippage(args.slippageBps, 0.01), from); }
   catch (e) { throw new ApiError(502, 'no_route', 'no route right now, try again'); }
+  fix?.(quotes[0], amt);
   const impact = quotes[0].impact, bps = slippage(args.slippageBps, impact);
   if (impact > MAX_IMPACT && !(args.acceptHighImpact === true || args.acceptHighImpact === 'true'))
     throw new ApiError(422, 'high_price_impact', `price impact is ${(impact * 100).toFixed(2)}% (> 5%). Trade a smaller amount, or pass acceptHighImpact=true.`, { priceImpactPct: +(impact * 100).toFixed(3) });
@@ -108,5 +129,5 @@ export async function swap(args, { client = rpc() } = {}) {
     howTo: [approval ? 'send `approval`, wait for it to confirm, then call swap again (fresh route)' : null,
       'sign and send `tx` from `from` on Base (chain 8453). `tx.data` already ends with the svagbot Builder Code — send it as is.',
       'smart wallets: send `tx` as one call (to, data, value); keep the data as is. Use a generous gas limit — the ANTc pools need extra gas headroom.',
-      'stocks (ANTc) arrive in your wallet about a minute after the trade; trades made through svagbot get 50% more stocks.'].filter(Boolean) };
+      p ? null : 'stocks (ANTc) arrive in your wallet about a minute after the trade; trades made through svagbot get 50% more stocks.'].filter(Boolean) };
 }

@@ -51,6 +51,6 @@ export function smartWallet(address, { kind = 'base_account', mode = 'spec', wal
     } }) } };
 }
 
-// the bundler tx a userOp ends up in (EntryPoint v0.6 handleOps, like the real tx 0x7a07…)
+// the bundler tx a userOp ends up in (EntryPoint v0.6 handleOps, like the owner's real tx 0x7a07…)
 export const bundleTx = (ops, beneficiary = '0x000000000000000000000000000000000000dEaD') =>
   ({ to: entryPoint06Address, input: encodeFunctionData({ abi: entryPoint06Abi, functionName: 'handleOps', args: [ops, beneficiary] }) });

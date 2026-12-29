@@ -1,0 +1,9 @@
+{
+  "name": "svag-live",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "live launchpad numbers for svagbot.com: swaps straight from Base, token records from o1, own copies of token pictures. No wallet keys.",
+  "scripts": { "test": "node --test test/*.test.mjs", "start": "node server.mjs" },
+  "dependencies": { "sharp": "^0.34.0" }
+}

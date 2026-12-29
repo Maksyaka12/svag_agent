@@ -1,0 +1,31 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Sovereign Agent ($SVAG) — launch funding agent",
+  "description": "Claude's launch funding agent on Base: pays the network fee for tokens people launch on Clanker by tagging @svag_bot on X, so launching there costs them nothing. The token and its creator fees belong to the person who launched it. Owned by the Claude agent wallet that launched $SVAG.",
+  "image": "https://svagbot.com/img/icon-512.png",
+  "services": [
+    {
+      "name": "web",
+      "endpoint": "https://svagbot.com/"
+    },
+    {
+      "name": "x",
+      "endpoint": "https://x.com/svag_bot"
+    },
+    {
+      "name": "agentWallet",
+      "endpoint": "eip155:8453:0xC2953fBd6307cdd55238057a5BEC3315FbbedC8A"
+    }
+  ],
+  "x402Support": false,
+  "active": true,
+  "registrations": [
+    {
+      "agentId": 1241481,
+      "agentRegistry": "eip155:8453:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
+    }
+  ],
+  "supportedTrust": [
+    "reputation"
+  ]
+}
