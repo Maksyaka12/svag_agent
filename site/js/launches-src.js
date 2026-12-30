@@ -102,8 +102,16 @@
 
   // coin logo next to an amount (21.12): ETH / ANTc / USDC files we host; any other asset → its o1 logo if given, else none
   var COIN = { ETH: '/img/tok/eth.svg', WETH: '/img/tok/eth.svg', USDC: '/img/tok/usdc.svg', ANTc: '/img/antc.webp', ANT: '/img/antc.webp' };
+  // 31.12: logos of every pair (stocks and coins) by contract address, never by name: a fake "NVDA" must not get the real logo.
+  // data/pair-logos.json is built by apps/tools/build-pairs.mjs. Resolves to { address: 'img/pairs/….webp' }, {} when it does not load.
+  var plP = null;
+  window.svagPairLogos = function () {
+    return plP = plP || fetch('/data/pair-logos.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      var o = {}; Object.keys(j.logos).forEach(function (a) { o[a] = '/img/pairs/' + j.logos[a] + '.webp'; }); return o;
+    }).catch(function () { plP = null; return {}; });
+  };
   window.svagCoin = function (sym, url) {
-    var src = COIN[sym] || (/^https:\/\//.test(url || '') ? url : '');
+    var src = COIN[sym] || (/^(https:\/\/|\/img\/)/.test(url || '') ? url : '');
     return src ? '<img class="coin-i" src="' + src + '" alt="" width="18" height="18">' : '';
   };
   // claim in progress (21.12: a long silent wait looked frozen): spinner in the button + changing status lines

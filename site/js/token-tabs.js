@@ -42,6 +42,8 @@
 
     // header chips + links
     set('pairsym', qsym); $('[data-pair-logo]').src = LOGO[qsym] || t.img; $('[data-pair-logo]').hidden = !LOGO[qsym];
+    var pairLg = '';
+    if (!LOGO[qsym]) window.svagPairLogos().then(function (l) { if (l[qa]) { pairLg = l[qa]; $('[data-pair-logo]').src = l[qa]; $('[data-pair-logo]').hidden = false; } });
     $('[data-chip="tax"]').textContent = tx ? 'Tax' : 'Standard'; $('[data-chip="tax"]').classList.toggle('std', !tx);
     var imm = !(L.features && L.features.editable_metadata); $('[data-chip="imm"]').textContent = imm ? 'Immutable' : 'Editable';
 
@@ -295,7 +297,7 @@
       fetch('https://mainnet.base.org', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: escrow, data: '0x28079e4a' + pad(who) + pad(cur) }, 'latest'] }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           var owed = Number(BigInt(j.result || '0x0')) / Math.pow(10, qdec);
-          $('[data-creator-owed]').innerHTML = (window.svagCoin ? window.svagCoin(qsym) : '') + amt(owed) + ' ' + qsym; go.disabled = !(owed > 0);
+          $('[data-creator-owed]').innerHTML = (window.svagCoin ? window.svagCoin(qsym, pairLg) : '') + amt(owed) + ' ' + qsym; go.disabled = !(owed > 0);
           go.onclick = function () {
             if (me === 'own' && ck) return sendTx(escrow, '0xb4ba9e11' + pad(who) + pad(cur), msg, creatorCheck);   // same escrow code as o1: claimFor(recipient, currency) pays only the recipient
             if (me === 'own') return runPlan(fetch(O1 + '/claims/fees/prepare', { method: 'POST', headers: { 'content-type': 'application/json' },

@@ -28,8 +28,9 @@ export async function launchpadToken(ca) {
   const ours = eq(d?.launch?.tax?.integrator_fee_recipient, AGENT) || (eq(ca, SVAG) && eq(d?.launch?.creator_address, AGENT));
   if (!d || !ours || !eq(d.token?.address, ca)) return null;
   const q = d.launch?.quote || {}, qa = String(q.address || '').toLowerCase();
+  const logos = LOGOS[qa] || !window.svagPairLogos ? LOGOS : await window.svagPairLogos();
   const quote = !qa || /^0x0+$/.test(qa) || eq(qa, NATIVE) ? ETH : eq(qa, USDC.addr) ? USDC
-    : { sym: q.symbol === 'ANT' ? 'ANTc' : (q.symbol || 'TOKEN'), addr: getAddress(qa), dec: q.decimals || 18, logo: LOGOS[qa] || '' };
+    : { sym: q.symbol === 'ANT' ? 'ANTc' : (q.symbol || 'TOKEN'), addr: getAddress(qa), dec: q.decimals || 18, logo: logos[qa] || '' };
   const bases = [quote].concat([ETH, USDC].filter((b) => !eq(b.addr, quote.addr)));   // paired asset first = default
   const cfg = d.launch?.tax?.configuration || {}, taxed = !!(d.launch?.tax && +cfg.buy_tax_rate);
   return { sym: d.token.symbol, addr: getAddress(d.token.address), dec: d.token.decimals || 18, bases,

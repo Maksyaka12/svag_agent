@@ -68,8 +68,8 @@
       });
   }
   function holdings(me) {   // → [{ ref, sym, name, ca, dec, img, raw, n, usd }], ETH always first, then by value
-    return window.svagLaunches().then(function (all) {
-      var live = (window.svagLive && window.svagLive.tokens) || {}, by = {}, list = [];
+    return Promise.all([window.svagLaunches(), window.svagPairLogos()]).then(function (r) {
+      var all = r[0], logos = r[1], live = (window.svagLive && window.svagLive.tokens) || {}, by = {}, list = [];
       var add = function (t) { var k = (t.ca || 'eth').toLowerCase(); if (by[k]) { by[k].px = by[k].px || t.px || 0; by[k].img = by[k].img || t.img; return; } by[k] = t; list.push(t); };
       add({ ref: 'ETH', sym: 'ETH', name: 'Ether', ca: null, dec: 18, img: 'img/tok/eth.svg' });
       add({ ref: 'USDC', sym: 'USDC', name: 'USD Coin', ca: '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', dec: 6, img: 'img/tok/usdc.svg', px: 1 });
@@ -80,7 +80,7 @@
         var d = live[ca], m = d.market_data || {}, q = (d.launch && d.launch.quote) || {}, qa = String(q.address || '').toLowerCase(), qp = m.quote_price ? +m.quote_price.usd : 0;
         if (by[ca]) { by[ca].px = by[ca].px || (m.price && +m.price.usd) || 0; by[ca].img = by[ca].img || (d.token && d.token.image_url) || ''; if (d.token && d.token.decimals != null) by[ca].dec = +d.token.decimals; }
         if (/^0x0{40}$/.test(qa)) by.eth.px = by.eth.px || qp;
-        else if (/^0x[0-9a-f]{40}$/.test(qa)) add({ ref: q.address, sym: q.symbol === 'ANT' ? 'ANTc' : q.symbol, name: '', ca: q.address, dec: q.decimals == null ? 18 : +q.decimals, img: q.logo_url || q.image_url || '', px: qp });
+        else if (/^0x[0-9a-f]{40}$/.test(qa)) add({ ref: q.address, sym: q.symbol === 'ANT' ? 'ANTc' : q.symbol, name: '', ca: q.address, dec: q.decimals == null ? 18 : +q.decimals, img: logos[qa] || q.logo_url || q.image_url || '', px: qp });
       });
       return balancesOf(me.wallet, list.map(function (t) { return t.ca; })).then(function (v) {
         if (v[0] == null) throw new Error('Base did not answer');
@@ -133,10 +133,10 @@
     var ZERO = '0x0000000000000000000000000000000000000000';
     var owedOf = function (cur) { return Promise.all(ESCROWS.map(function (e) { return rpc('eth_call', [{ to: e, data: '0x28079e4a' + pad(me.wallet) + pad(cur) }, 'latest']); })).then(function (v) { return v[0] + v[1]; }); };
     var toks = me.tokens.concat(me.shared || []);
-    Promise.all([null,
+    Promise.all([window.svagPairLogos(),
       Promise.all(toks.map(function (t) { return (window.o1Token ? window.o1Token(t.ca) : fetch(O1 + t.ca).then(function (r) { return r.json(); })).then(function (j) { return j && j.data; }).catch(function () { return null; }); }))])
       .then(function (v) {
-        var ds = v[1];
+        var logos = v[0], ds = v[1];
         // fee currencies = the pair asset of each own token (ETH, NVDA, ANTc…); o1 pays creator fees in it
         var curs = { }; curs[ZERO] = { addr: ZERO, sym: 'ETH', dec: 18, usd: 0 };
         ds.forEach(function (d) {
@@ -150,7 +150,7 @@
           list.forEach(function (c, i) {
             var n = Number(amts[i]) / Math.pow(10, c.dec); if (!(n > 0) && c.addr !== ZERO) return;
             if (n > 0) any = true; sum += n * (c.usd || 0);
-            rows.push('<li><span class="cd-cur-s mono">' + (window.svagCoin ? window.svagCoin(c.sym) : '') + esc(c.sym === 'ANT' ? 'ANTc' : c.sym) + '</span><b>' + (n >= 1 ? n.toFixed(4) : n.toFixed(6)).replace(/\.?0+$/, '') + '</b><em class="mono">' + (c.usd ? '≈ ' + usd(n * c.usd) : '') + '</em><button class="cd-cl mono" type="button" data-cur="' + c.addr + '"' + (n > 0 && !me.preview ? '' : ' disabled') + '>claim</button></li>');
+            rows.push('<li><span class="cd-cur-s mono">' + (window.svagCoin ? window.svagCoin(c.sym, logos[c.addr]) : '') + esc(c.sym === 'ANT' ? 'ANTc' : c.sym) + '</span><b>' + (n >= 1 ? n.toFixed(4) : n.toFixed(6)).replace(/\.?0+$/, '') + '</b><em class="mono">' + (c.usd ? '≈ ' + usd(n * c.usd) : '') + '</em><button class="cd-cl mono" type="button" data-cur="' + c.addr + '"' + (n > 0 && !me.preview ? '' : ' disabled') + '>claim</button></li>');
           });
           $('[data-cab-owed]').innerHTML = rows.join('');
           $('[data-cab-owedusd]').textContent = usd(sum);
