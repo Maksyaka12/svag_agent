@@ -428,7 +428,7 @@
       var w = wallet(); if (!w) { msg.textContent = 'wallet is loading…'; return; }
       if (!w.address()) { w.connect(); return; }
       msg.className = 'tks-msg mono'; msg.textContent = 'confirm in wallet…';
-      return w.send(to, data).then(function (hash) { msg.className = 'tks-msg mono ok'; msg.innerHTML = 'done ✓ · <a href="https://basescan.org/tx/' + esc(hash) + '" target="_blank" rel="noopener noreferrer">view on basescan ↗</a>'; if (after) setTimeout(after, 2500); })
+      return w.send(to, data).then(function (hash) { msg.className = 'tks-msg mono ok done'; msg.innerHTML = '<span>✓ confirmed</span><a href="https://basescan.org/tx/' + esc(hash) + '" target="_blank" rel="noopener noreferrer">view on BaseScan ↗</a>'; if (after) setTimeout(after, 2500); })
         .catch(function (e) { msg.className = 'tks-msg mono bad'; msg.textContent = /reject|denied|cancel/i.test(e.message || '') ? 'cancelled in wallet' : (e.shortMessage || e.message || 'failed'); });
     }
     function runPlan(planP, msg, after) {   // o1 prepare → one or more unsigned txs, sent one by one; only to o1's own contracts

@@ -33,7 +33,7 @@ export async function tokenStats({ now = Date.now() } = {}) {
   catch (e) { try { s = fromDex(await getJson(DS)); } catch (e2) { if (cache) return { ...cache.data, stale: true }; throw new ApiError(502, 'upstream', 'price sources unavailable, try again shortly'); } }
   const data = { token: { ...tokenInfo(TOKENS.SVAG), name: 'Sovereign Agent', maxSupply: '1000000000', totalSupply: sup?.totalSupply ?? null, circulatingSupply: sup?.circulatingSupply ?? null }, chainId: 8453,
     pool: { id: POOL_ID, pair: 'SVAG/ANTc', type: 'Uniswap v4 (o1 hook)' }, ...s, updatedAt: new Date(now).toISOString(),
-    links: { site: 'https://svagbot.com', dexscreener: `https://dexscreener.com/base/${POOL_ID}`, o1: `https://launch.o1.exchange/token/${SVAG.toLowerCase()}?chain=8453`, basescan: `https://basescan.org/token/${SVAG}` } };
+    links: { site: 'https://svagbot.com', coingecko: 'https://www.coingecko.com/en/coins/sovereign-agent', dexscreener: `https://dexscreener.com/base/${POOL_ID}`, o1: `https://launch.o1.exchange/token/${SVAG.toLowerCase()}?chain=8453`, basescan: `https://basescan.org/token/${SVAG}` } };
   cache = { at: now, data };
   return data;
 }

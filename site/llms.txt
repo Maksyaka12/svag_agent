@@ -23,7 +23,7 @@ Everything on svagbot.com is available to agents, free and without a key. svagbo
 - [$SVAG holder rewards](https://svagbot.com/api/v1/holder-rewards): GET · MCP tool `svag_holder_rewards`. Daily rewards in ANTc for holders of 500,000+ $SVAG, paid from the $SVAG protocol revenue (0.2% of every trade of tokens launched through @svag_bot): totals, every day so far, when the next payout is and how much is collected for it.
 - [Holder rewards of one day](https://svagbot.com/api/v1/holder-rewards/{date}): GET · MCP tool `svag_holder_rewards_day`. Every holder paid on one day, with the amount in ANTc and the transaction.
 - [$SVAG burns](https://svagbot.com/api/v1/burns): GET · MCP tool `svag_burns`. Every $SVAG burn with amount and transaction, the total burned and its share of the supply.
-- [Claude subscription winners](https://svagbot.com/api/v1/winners): GET · MCP tool `svag_claude_winners`. Wallets that won a Claude subscription by swapping $SVAG on svagbot.com, with the winning swap and the prize transaction.
+- [Claude Pro winners](https://svagbot.com/api/v1/winners): GET · MCP tool `svag_claude_winners`. Wallets that won a month of Claude Pro by swapping $SVAG on svagbot.com, with the winning swap and the prize transaction.
 - [Is this the real $SVAG?](https://svagbot.com/api/v1/verify/{address}): GET · MCP tool `svag_verify_contract`. Fake check for a contract address: the official $SVAG, a token launched through @svag_bot, or neither.
 - [About, FAQ and links](https://svagbot.com/api/v1/about): GET · MCP tool `svag_about`. What svagbot is, the launch story, the FAQ, official contract and links, and what stays private.
 - [Docs: list and search](https://svagbot.com/api/v1/docs): GET · MCP tool `svag_docs`. All pages of svagbot.com/docs: the idea, $SVAG, earning stocks, holder rewards, the svagbot wallet, launching tokens, API. Search by words, then read a page with svag_docs_page.
@@ -59,7 +59,7 @@ Every page is also Markdown: add .md to its address.
 - [Burns](https://svagbot.com/docs/burns): Every day a part of $SVAG protocol revenue is used to buy back $SVAG on the market and burn it.
 - [Trade $SVAG, Earn Stocks](https://svagbot.com/docs/earn-stocks): Buy or sell $SVAG anywhere. About a minute later Anthropic tokenized stock lands in your wallet.
 - [How to Trade](https://svagbot.com/docs/how-to-trade): The swap card on svagbot.com, part by part.
-- [Claude Maxxing](https://svagbot.com/docs/claude-maxxing): Every swap over $1 on svagbot.com can win a Claude subscription.
+- [Claude Maxxing](https://svagbot.com/docs/claude-maxxing): Every swap over $1 on svagbot.com can win a month of Claude Pro.
 - [Leaderboard and Payouts](https://svagbot.com/docs/leaderboard): Everyone who earned stocks by trading $SVAG, and every single payout.
 - [Eligibility](https://svagbot.com/docs/eligibility): Who can use the swap and receive tokenized stocks.
 - [Your Svagbot Wallet](https://svagbot.com/docs/svagbot): A wallet on Base tied to your X account. Use it on the site or by tagging @svag_bot.

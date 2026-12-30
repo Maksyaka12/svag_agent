@@ -32,8 +32,8 @@ It grows with the size of your trade and is always smaller than the fee you paid
 # Do sells count?
 Yes, the same as buys.
 # Do I have to trade on svagbot.com?
-No. Any venue earns: o1, Uniswap or an aggregator. Trades on svagbot.com earn 50% more and enter the [Claude subscription draw](claude-maxxing).
-# How do I win a Claude subscription?
+No. Any venue earns: o1, Uniswap or an aggregator. Trades on svagbot.com earn 50% more and enter the [Claude Pro draw](claude-maxxing).
+# How do I win a month of Claude Pro?
 Swap $1 or more on svagbot.com. Every such swap enters a random draw, and you learn at once if you won. The prize is paid as $20 in $ANTc. Claim it within 7 days. See [Claude Maxxing](claude-maxxing).
 # My swap failed. What now?
 Try again: the price may have moved while you were signing. Check that you have ETH for gas, and raise the slippage a little if it fails again. A failed swap does not take your coins, only the gas.

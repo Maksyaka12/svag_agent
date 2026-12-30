@@ -635,7 +635,7 @@
     setTimeout(load, atBoard ? 0 : 1200);
     document.addEventListener('visibilitychange', function () { if (!document.hidden && sbOn) load(); });
 
-    // claude winners (22.12): wallets that won a Claude subscription, with the winning swap and the prize transfer
+    // claude winners (22.12): wallets that won a month of Claude Pro, with the winning swap and the prize transfer
     var winAt = 0, winDay = function (iso) { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
     var txUrl = function (h) { return 'https://basescan.org/tx/' + h; };
     var loadWinners = function () {

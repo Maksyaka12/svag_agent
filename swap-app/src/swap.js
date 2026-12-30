@@ -187,6 +187,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !dm.moda
 async function go() {
   if (!st.acct) return openConnect();
   const amt = parseIn(); if (!amt) return;
+  say('');   // the last swap's result must not stay next to a new one
   const w = await loadWallet();
   const tin = tIn(), tout = tOut();
   if (!(eq(tin.addr, SVAG) || eq(tout.addr, SVAG))) return say('not an official $SVAG swap — aborted', 'bad');
@@ -230,7 +231,7 @@ async function go() {
         await new Promise((r) => setTimeout(r, 1500)); continue;
       }
       st.busy = false; el.amtIn.value = ''; el.out.value = ''; st.route = null; clearDetails();
-      say('', ''); el.msg.innerHTML = `done ✓ via ${best.src} · <a href="https://basescan.org/tx/${hash}" target="_blank" rel="noopener noreferrer">view on basescan ↗</a>`; el.msg.className = 'sw-msg ok';
+      say('', ''); el.msg.innerHTML = `<span>✓ swap complete</span><a href="https://basescan.org/tx/${hash}" target="_blank" rel="noopener noreferrer">view on BaseScan ↗</a>`; el.msg.className = 'sw-msg ok done';
       root.classList.add('success'); setTimeout(() => root.classList.remove('success'), 2400);
       refreshWalletData(); watchPrize(hash).catch(() => {}); return;
     }
@@ -243,7 +244,7 @@ async function go() {
 }
 
 /* ---------- wiring ---------- */
-el.amtIn.addEventListener('input', () => { scheduleQuote(); refreshWalletData(); });
+el.amtIn.addEventListener('input', () => { say(''); scheduleQuote(); refreshWalletData(); });
 el.side.addEventListener('change', () => { st.other = el.side.value; el.amtIn.value = ''; el.out.value = ''; st.route = null; clearDetails(); refreshWalletData(); });
 const menuOpen = (on) => { el.menu.hidden = !on; el.pick.setAttribute('aria-expanded', String(on)); if (on) (el.menu.querySelector('[aria-selected="true"]') || el.menu.querySelector('button')).focus(); };
 el.pick.addEventListener('click', (e) => { e.stopPropagation(); menuOpen(el.menu.hidden); });

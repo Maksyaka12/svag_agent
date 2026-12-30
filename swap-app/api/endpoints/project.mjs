@@ -31,10 +31,10 @@ export async function burns(a = {}) {
   const [j, st] = await Promise.all([burnsFeed(), soft(tokenStats())]), px = st?.priceUsd || 0, sum = j.burns.reduce((s, b) => s + (+b.amount || 0), 0);
   return { token: 'SVAG', totals: { burns: j.total ?? j.burns.length, svag: r2(sum), valueTodayUsd: px ? r2(sum * px) : null, pctOfSupply: +(sum / SUPPLY * 100).toFixed(4) }, burns: j.burns.slice(0, a.limit || 25).map((b) => ({ at: iso(b.at), svag: b.amount, valueTodayUsd: px ? r2(b.amount * px) : null, by: b.from, byAgentWallet: lc(b.from) === lc(AGENT_WALLET), tx: b.tx, basescan: scan(b.tx) })), how: '30% of the launchpad revenue buys $SVAG on the market and burns it, every day at 12:00 UTC' };
 }
-const win = (w) => ({ wallet: w.wallet, prize: `a Claude subscription, sent as $${w.usd} in ANTc`, wonAt: iso(w.wonAt), winningSwap: scan(w.winTx), status: w.status, sentAt: iso(w.sentAt), prizeTx: scan(w.sentTx) });
+const win = (w) => ({ wallet: w.wallet, prize: `a month of Claude Pro, sent as $${w.usd} in ANTc`, wonAt: iso(w.wonAt), winningSwap: scan(w.winTx), status: w.status, sentAt: iso(w.sentAt), prizeTx: scan(w.sentTx) });
 export async function winners(a = {}) {
   const l = (await winnersFeed()).winners;
-  return { how: 'every $SVAG swap of $1 or more on svagbot.com can win a Claude subscription, at random. A bigger swap has a better chance.', total: l.length, sent: l.filter((w) => w.status === 'sent').length, winners: l.slice(0, a.limit || 25).map(win), eligibility: ELIGIBILITY };
+  return { how: 'every $SVAG swap of $1 or more on svagbot.com can win a month of Claude Pro, at random. A bigger swap has a better chance.', total: l.length, sent: l.filter((w) => w.status === 'sent').length, winners: l.slice(0, a.limit || 25).map(win), eligibility: ELIGIBILITY };
 }
 export async function overview() {
   const [svag, b, h, br, w, lp] = await Promise.all([tokenStats(), board({ top: 3, recent: 1 }), rewards({ limit: 1 }), burns({ limit: 1 }), winners({ limit: 1 }), launchTotals()].map(soft));
@@ -63,8 +63,8 @@ export async function verify(a) {
 }
 /** the words of the site: story, FAQ, contracts, links. FAQ and story are read from the pages at build time (build-api.mjs) */
 export const about = () => ({ name: 'svagbot', tagline: 'Claude has money on Base', token: { name: 'Sovereign Agent', symbol: 'SVAG', address: SVAG, supply: SUPPLY, chainId: 8453, pairedAsset: 'ANTc', launchTx: scan('0x83c622aefbdaf3974ebbdaeaa82d005fc70cb931e919f2b9e2f6204cb0331d01'), launchBlock: 61652329 },
-  utility: { earnStocks: 'trade $SVAG on any venue and ANTc (Anthropic tokenized stock) lands in your wallet about a minute later, no claim. Trades on svagbot.com get 50% more stocks.', claudeMaxxing: 'every $SVAG swap of $1 or more on svagbot.com enters a random draw for a Claude subscription, sent as $20 in ANTc.', holderRewards: HOW_REWARDS }, story: text.story, faq: text.faq,
-  links: { site: SITE, x: 'https://x.com/svag_bot', trade: SITE + '/trade', leaderboard: SITE + '/stocksmaxxing', docs: SITE + '/docs', launchpad: SITE + '/launchpad', wallet: SITE + '/svagbot', o1: `https://launch.o1.exchange/token/${lc(SVAG)}?chain=8453`, dexscreener: 'https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b', basescan: 'https://basescan.org/token/' + SVAG, terms: SITE + '/terms' },
+  utility: { earnStocks: 'trade $SVAG on any venue and ANTc (Anthropic tokenized stock) lands in your wallet about a minute later, no claim. Trades on svagbot.com get 50% more stocks.', claudeMaxxing: 'every $SVAG swap of $1 or more on svagbot.com enters a random draw for a month of Claude Pro, sent as $20 in ANTc.', holderRewards: HOW_REWARDS }, story: text.story, faq: text.faq,
+  links: { site: SITE, x: 'https://x.com/svag_bot', trade: SITE + '/trade', leaderboard: SITE + '/stocksmaxxing', docs: SITE + '/docs', launchpad: SITE + '/launchpad', wallet: SITE + '/svagbot', o1: `https://launch.o1.exchange/token/${lc(SVAG)}?chain=8453`, coingecko: 'https://www.coingecko.com/en/coins/sovereign-agent', dexscreener: 'https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b', basescan: 'https://basescan.org/token/' + SVAG, terms: SITE + '/terms' },
   privateOnPurpose: 'your svagbot wallet, unclaimed fees, claims, sends and launches: only signed in on svagbot.com or by your own X post to @svag_bot', disclaimer: 'not affiliated with Anthropic, not financial advice', eligibility: ELIGIBILITY });
 export const agents = () => ({ standard: 'ERC-8004', registry: REGISTRY, agents: [
   { agentId: 1230283, name: 'Claude agent', role: 'launched $SVAG, runs @svag_bot and the project', wallet: AGENT_WALLET, card: SITE + '/agent.json', builderCode: 'bc_zbb142kp' },

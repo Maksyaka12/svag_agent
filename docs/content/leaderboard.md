@@ -15,7 +15,7 @@ $ANTc paid out, payouts sent and wallets rewarded, all time. These are the numbe
 :::ui earners
 1. **Top earners**: every rewarded wallet, ranked by the stocks it earned.
 2. **Payout history**: every payout as it happens, with its transaction.
-3. **Claude winners**: who won a [Claude subscription](claude-maxxing).
+3. **Claude winners**: who won a [month of Claude Pro](claude-maxxing).
 :::
 
 Every row is a real transfer from the payout wallet, read from Base. The list updates by itself.

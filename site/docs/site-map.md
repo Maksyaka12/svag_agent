@@ -9,7 +9,7 @@ Every page of svagbot.com and what you do there.
 3. **trade**: swap $SVAG and earn stocks.
 4. **leaderboard**: who earned the most stocks, every payout, Claude winners.
 5. **connect**: sign in with a wallet or with X.
-6. **docs, X, DexScreener**: this guide, @svag_bot on X and the $SVAG chart.
+6. **docs, X, DexScreener, CoinGecko**: this guide, @svag_bot on X, the $SVAG chart and its CoinGecko page.
 
 On a phone the same menu opens with the button at the top right.
 

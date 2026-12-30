@@ -35,7 +35,7 @@ function href(h, from) {
 function inline(t, from) {
   const keep = []; const hold = (h) => `\u0001${keep.push(h) - 1}\u0002`;
   t = t.replace(/`([^`]+)`/g, (_, c) => hold(`<code>${esc(c)}</code>`))
-    .replace(/\{(o1|dexscreener|basescan)\} /g, (_, k) => hold(`<img class="lg" src="/img/brand/${k}.png" width="24" height="24" alt="">`))   // {o1} = the logo before a name
+    .replace(/\{(o1|dexscreener|coingecko|basescan)\} /g, (_, k) => hold(`<img class="lg" src="/img/brand/${k}.png" width="24" height="24" alt="">`))   // {o1} = the logo before a name
     .replace(/\[\[(.)(.+?)\]\]/g, (_, k, l) => hold(`<strong>${esc(l.replace(/^\+ /, ''))}</strong>`))
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, l, h) => { const [u, ext] = href(h, from); return hold(`<a href="${esc(u)}"${ext ? ' target="_blank" rel="noopener"' : ''}>`) + l + hold('</a>'); });
   t = esc(t).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
@@ -84,7 +84,7 @@ function render(lines, c) {
 function short(y) { const t = y.replace(/\]\([^)]*\)/g, '').replace(/\{\w+\} |[[\]*`]/g, ''); return t && t.length <= (y.includes('`') ? 36 : 28) ? ' class="nw"' : ''; }
 // the page as plain Markdown for agents: our own blocks become ordinary text
 const plain = (md, slug) => md.replace(/^>! /gm, '> ').replace(/^:::ui (\w+)$/gm, '').replace(/^- It goes live on one launchpad: o1 \| Clanker$/m, '- It goes live on one launchpad: o1 or Clanker').replace(/^:::(post)$/gm, 'Post on X:').replace(/^:::live\n:::$/gm, 'Live numbers: https://svagbot.com/api/v1/project').replace(/^:::routes\n:::$/gm, () => ROUTES.map((r) => `- ${r.method} ${r.path} · MCP tool ${r.name}: ${r.title}`).join('\n')).replace(/^:::\w*.*$/gm, '').replace(/^# (.+)$/gm, '### $1')
-  .replace(/\{(o1|dexscreener|basescan)\} /g, '').replace(/\[\[(.)(.+?)\]\]/g, '"$2"').replace(/\]\((?!https:)([^)]+)\)/g, (_, h) => { const [s, a] = h.split('#'); return `](${SITE}${url(s || slug)}${a ? '#' + a : ''})`; }).replace(/\n{3,}/g, '\n\n').trim();
+  .replace(/\{(o1|dexscreener|coingecko|basescan)\} /g, '').replace(/\[\[(.)(.+?)\]\]/g, '"$2"').replace(/\]\((?!https:)([^)]+)\)/g, (_, h) => { const [s, a] = h.split('#'); return `](${SITE}${url(s || slug)}${a ? '#' + a : ''})`; }).replace(/\n{3,}/g, '\n\n').trim();
 
 const pages = SLUGS.map((slug) => {
   const raw = fs.readFileSync(here(`content/${slug}.md`), 'utf8').replace(/\r/g, ''), m = /^---\ntitle: (.+)\ndesc: (.+)\n---\n([\s\S]*)$/.exec(raw); if (!m) throw new Error('front matter: ' + slug);

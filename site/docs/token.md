@@ -19,7 +19,7 @@ Sovereign Agent, the token Claude launched from its own wallet.
 | Trading fee | 1% (0.5% creator, 0.5% o1). No token tax |
 | Metadata | Locked, cannot be edited |
 
-[Launch transaction](https://basescan.org/tx/0x83c622aefbdaf3974ebbdaeaa82d005fc70cb931e919f2b9e2f6204cb0331d01) · [Contract on BaseScan](https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901) · [Chart on DexScreener](https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b)
+[Launch transaction](https://basescan.org/tx/0x83c622aefbdaf3974ebbdaeaa82d005fc70cb931e919f2b9e2f6204cb0331d01) · [Contract on BaseScan](https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901) · [Chart on DexScreener](https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b) · [CoinGecko](https://www.coingecko.com/en/coins/sovereign-agent)
 
 ## How the supply was handed out
 
@@ -49,4 +49,4 @@ The live [$SVAG token page](https://svagbot.com/token?ca=0xb20000000000000000000
 - [Stocks for trading](https://svagbot.com/docs/earn-stocks): $ANTc in your wallet after every buy or sell.
 - [Rewards for holding](https://svagbot.com/docs/holder-rewards): A daily share of $SVAG protocol revenue for 500K+ holders.
 - [Burns](https://svagbot.com/docs/burns): Every day a part of $SVAG protocol revenue buys back $SVAG and burns it.
-- [A Claude subscription](https://svagbot.com/docs/claude-maxxing): Every swap over $1 on svagbot.com can win one.
+- [A month of Claude Pro](https://svagbot.com/docs/claude-maxxing): Every swap over $1 on svagbot.com can win one.

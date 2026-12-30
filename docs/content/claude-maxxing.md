@@ -1,11 +1,11 @@
 ---
 title: Claude Maxxing
-desc: Every swap over $1 on svagbot.com can win a Claude subscription.
+desc: Every swap over $1 on svagbot.com can win a month of Claude Pro.
 ---
 :::ui claudemax
 :::
 
-Every swap of **$1 or more on svagbot.com** enters a random draw. The prize is a Claude subscription, paid as **$20 in $ANTc**. You do not sign up, and you learn at once if you won.
+Every swap of **$1 or more on svagbot.com** enters a random draw. The prize is a month of Claude Pro, paid as **$20 in $ANTc**. You do not sign up, and you learn at once if you won.
 
 ## If you win
 

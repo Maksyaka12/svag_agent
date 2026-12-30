@@ -35,7 +35,7 @@ Each endpoint is also an MCP tool with the name next to it.
 - GET /holder-rewards · MCP tool svag_holder_rewards: $SVAG holder rewards
 - GET /holder-rewards/{date} · MCP tool svag_holder_rewards_day: Holder rewards of one day
 - GET /burns · MCP tool svag_burns: $SVAG burns
-- GET /winners · MCP tool svag_claude_winners: Claude subscription winners
+- GET /winners · MCP tool svag_claude_winners: Claude Pro winners
 - GET /launches · MCP tool launchpad_tokens: Tokens launched through @svag_bot
 - GET /launches/{token} · MCP tool launchpad_token: One launched token in detail
 - GET /launches/{token}/trades · MCP tool launchpad_token_trades: Latest trades of a launched token

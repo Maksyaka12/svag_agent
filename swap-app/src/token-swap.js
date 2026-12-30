@@ -165,6 +165,7 @@ export function mount(card, tok) {
   async function go() {
     if (!st.acct) return connect();
     const amt = parseIn(); if (!amt || st.busy) return;
+    say('');   // the last swap's result must not stay next to a new one
     const w = await loadWallet();
     const a = tin(), b = tout();
     if (!(eq(a.addr, tok.addr) || eq(b.addr, tok.addr))) return say('wrong token — aborted', 'bad');
@@ -197,7 +198,7 @@ export function mount(card, tok) {
         st.busy = 'confirm in wallet…'; render();
         const hash = await w.sendSwap(best.to, best.data, best.value, best.sim.gas);
         st.busy = false; el.inp.value = ''; el.out.textContent = '0.0'; el.usd.textContent = '';
-        el.msg.innerHTML = `done ✓ · <a href="https://basescan.org/tx/${hash}" target="_blank" rel="noopener noreferrer">view on basescan ↗</a>`; el.msg.className = 'tks-msg mono ok';
+        el.msg.innerHTML = `<span>✓ swap complete</span><a href="https://basescan.org/tx/${hash}" target="_blank" rel="noopener noreferrer">view on BaseScan ↗</a>`; el.msg.className = 'tks-msg mono ok done';
         refresh(); return;
       }
       st.busy = false; say(`this swap would fail right now${reason ? ' (' + String(reason).slice(0, 80) + ')' : ''}. nothing was sent, try again in a moment.`, 'bad');
@@ -219,7 +220,7 @@ export function mount(card, tok) {
     getQuote();
   });
   let tmr = null;
-  el.inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(getQuote, 350); render(); });
+  el.inp.addEventListener('input', () => { clearTimeout(tmr); tmr = setTimeout(getQuote, 350); say(''); render(); });
   el.go.addEventListener('click', go);
   window.svagWallet = {
     address: () => st.acct,

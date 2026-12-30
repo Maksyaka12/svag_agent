@@ -15,6 +15,7 @@ Everything that is ours. If it is not here, be careful.
 | --- | --- |
 | o1 | [launch.o1.exchange](https://launch.o1.exchange/token/0xb200000000000000000000c6bfaaf26aad50f901?chain=8453) |
 | DexScreener | [dexscreener.com](https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b) |
+| CoinGecko | [coingecko.com](https://www.coingecko.com/en/coins/sovereign-agent) |
 | BaseScan | [basescan.org](https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901) |
 
 ## Wallets

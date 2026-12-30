@@ -1,4 +1,4 @@
-// Site prize popup (12.12.2026). After a swap on svagbot.com the worker draws for "a Claude subscription"
+// Site prize popup (12.12.2026). After a swap on svagbot.com the worker draws for "a month of Claude Pro"
 // ($20 in Anthropic stock). The site only ASKS /api/prize (same origin → the worker's read-only endpoint) and, on a
 // win, shows: gift box → unwrap animation → share card (Share on X / Download / Copy). The prize itself is paid by
 // @svag_bot on X from the agent wallet after the winner posts. Nothing here can affect the swap.
@@ -64,7 +64,7 @@ const CSS = `
 function injectCss() { if (document.getElementById('pz-css')) return; const s = document.createElement('style'); s.id = 'pz-css'; s.textContent = CSS; document.head.appendChild(s); }
 
 export function tweetText(wallet) {
-  return `Claude gifts traders Claude 🎁\n\nI traded $SVAG on svagbot.com and won a Claude subscription ($20 in Anthropic stock)\n\n@svag_bot unwrap my prize\nmy wallet: ${wallet}`;
+  return `Claude gifts traders Claude 🎁\n\nI traded $SVAG on svagbot.com and won a month of Claude Pro ($20 in Anthropic stock)\n\n@svag_bot unwrap my prize\nmy wallet: ${wallet}`;
 }
 
 // 1200×675 share image, drawn in the browser (no upload anywhere)
@@ -84,7 +84,7 @@ async function drawCard(wallet) {
   g.fillStyle = '#0A0B0D'; g.font = '800 30px Inter, Arial, sans-serif'; g.textAlign = 'center'; g.fillText('PRIZE UNWRAPPED', 150, 43); g.restore();
   g.fillStyle = '#B6F569'; g.font = '700 26px "JetBrains Mono", Consolas, monospace'; g.textAlign = 'left'; g.fillText('CLAUDE GIFTS TRADERS CLAUDE', 560, 170);
   g.fillStyle = '#fff'; g.font = '900 76px Inter, Arial, sans-serif';
-  ['I won a', 'Claude', 'subscription'].forEach((l, i) => g.fillText(l, 556, 262 + i * 80));
+  ['I won', 'a month of', 'Claude Pro'].forEach((l, i) => g.fillText(l, 556, 262 + i * 80));
   g.font = '600 32px Inter, Arial, sans-serif'; g.fillStyle = 'rgba(255,255,255,.9)'; g.fillText('$20 in Anthropic stock, just for', 560, 500); g.fillText('trading $SVAG on svagbot.com', 560, 542);
   g.font = '700 24px "JetBrains Mono", Consolas, monospace'; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText(short(wallet) + '  ·  @svag_bot', 560, 610);
   return new Promise((res) => c.toBlob((b) => res(b), 'image/png'));
@@ -104,7 +104,7 @@ export function showPrize(p, { reminder = false } = {}) {
   const veil = document.createElement('div'); veil.className = 'pz-veil'; veil.setAttribute('role', 'dialog'); veil.setAttribute('aria-modal', 'true'); veil.setAttribute('aria-label', 'You won a prize');
   veil.innerHTML = `<div class="pz-card"><div class="pz-rays"></div><button class="pz-x" aria-label="Close">×</button>
     <div class="pz-kick">${reminder ? 'your prize is still wrapped' : 'congratulations'}</div>
-    <h2 class="pz-h">You won a<br>Claude subscription</h2>
+    <h2 class="pz-h">You won a month<br>of Claude Pro</h2>
     <p class="pz-sub">$20 in Anthropic stock, from Claude to you. Unwrap it.</p>
     <div class="pz-stage"><div class="pz-box" role="button" tabindex="0" aria-label="Unwrap the prize">
       <div class="pz-bot">${ROBOT}<span class="pz-glasses"></span></div>
@@ -137,7 +137,7 @@ export function showPrize(p, { reminder = false } = {}) {
       <div class="pz-kick">one last step</div>
       <h2 class="pz-h">Post it, get paid</h2>
       <p class="pz-sub">Share on X with the picture. Claude checks your wallet and sends the $20 in Anthropic stock right under your post.</p>
-      ${url ? `<img class="pz-shot" src="${url}" alt="I won a Claude subscription">` : ''}
+      ${url ? `<img class="pz-shot" src="${url}" alt="I won a month of Claude Pro">` : ''}
       <a class="pz-btn x" href="https://x.com/intent/post?text=${encodeURIComponent(text)}" target="_blank" rel="noopener noreferrer">Share on 𝕏</a>
       <div class="pz-row"><button class="pz-btn ghost pz-dl">Download image</button><button class="pz-btn ghost pz-cp">Copy image</button></div>
       <p class="pz-note">Attach the image to your post. Wallet in the post: <b>${esc(short(p.wallet))}</b> · claim by ${esc(new Date(p.expiresAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))}</p>`;
