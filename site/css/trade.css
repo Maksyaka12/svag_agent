@@ -1,0 +1,104 @@
+/* Trade section and "How it works" (31.12.2026). The swap card's own parts stay in site.css. */
+@font-face { font-family: "Inter Book"; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+.tz { color: #fff; position: relative; isolation: isolate; overflow: hidden; padding: 104px 0 48px;
+  background: radial-gradient(900px 620px at 34% 74%, #4F8DFF 0, rgba(45,104,255,.7) 38%, transparent 74%), linear-gradient(180deg, #0523B4 0, #0A3BF0 58%, #0A35DC 100%); }
+.tz-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.tz.is-3d .tz-cv { opacity: 1; }
+.tz-grid { display: grid; gap: 28px; }
+.tz-copy, .tz-side { min-width: 0; }
+.tz-copy { display: flex; flex-direction: column; }
+.tz-h { font-size: clamp(50px, 14.4vw, 112px); font-weight: 500; line-height: .92; letter-spacing: -.045em; }
+.tz-h em { font-style: normal; color: var(--lime); }
+.tz-sub { margin: 20px 0 0; max-width: 31em; font-size: clamp(16px, 1.45vw, 20px); line-height: 1.5; font-weight: 500; color: #E3EBFF; text-wrap: pretty; }
+.tz-chip { display: inline-flex; align-items: center; gap: 6px; vertical-align: -5px; padding: 3px 10px 3px 3px; border-radius: 99px; background: #fff; color: var(--ink); font-weight: 700; font-size: .86em; line-height: 1.4; }
+.tz-chip img { width: 22px; height: 22px; border-radius: 50%; }
+.tz-live { margin: 16px 0 0; display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: #CFDBFF; }
+.tz-live[hidden] { display: none; }
+.tz-live b, .tz-live i { font-style: normal; font-weight: 700; color: #fff; }
+.tz-live s { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); animation: tzPulse 2s ease-out infinite; }
+@keyframes tzPulse { from { box-shadow: 0 0 0 0 rgba(182,245,105,.6); } 70%, to { box-shadow: 0 0 0 9px rgba(182,245,105,0); } }
+.tz-stage { flex: 1; min-height: 236px; margin-top: 18px; position: relative; cursor: pointer; }
+.tz-flat { display: none; } .tz-stage.is-flat .tz-flat { display: flex; align-items: flex-end; height: 100%; gap: 10px; }
+.tz-flat .bot { width: 190px; } .tz-flat img { width: 110px; height: 110px; border-radius: 50%; }
+
+/* card */
+.tz-side { display: flex; flex-direction: column; justify-content: center; gap: 12px; width: 100%; max-width: 500px; justify-self: center; }
+.tz .swap-card { max-width: none; padding: 18px; border-radius: 28px; background: #07124A; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: 0 34px 80px rgba(0,8,70,.5), 0 2px 0 rgba(255,255,255,.12) inset; }
+.tz .swap-card.success { box-shadow: 0 0 0 3px var(--lime), 0 34px 80px rgba(0,8,70,.5); }
+.tz .sw-box { background: #101E66; border-color: transparent; padding: 14px 16px 10px; border-radius: 20px; }
+.tz .sw-box:focus-within { border-color: var(--lime); }
+.tz .sw-amt { font-family: var(--sans); font-weight: 500; font-size: 34px; letter-spacing: -.035em; }
+.tz .sw-amt::placeholder { color: rgba(255,255,255,.36); }
+.tz .sw-box-top, .tz .sw-slip > .mono { color: #A9B8F2; }
+.tz .sw-flip { border-color: #07124A; margin: -14px auto; border-width: 4px; width: 44px; height: 44px; border-radius: 14px; }
+.tz-gets { margin-top: 16px; display: grid; gap: 12px; }
+.tz-gets-h { margin: 0; font-size: 10px; letter-spacing: .08em; color: #A9B8F2; }
+.tz-get { display: grid; grid-template-columns: 38px 1fr auto; gap: 12px; align-items: center; }
+.tz-get[hidden], .tz-tag[hidden] { display: none; }
+.tz-get > img { width: 38px; height: 38px; border-radius: 50%; }
+.tz-get p { margin: 0; min-width: 0; } .tz-get b { display: block; font-size: 15.5px; line-height: 1.25; letter-spacing: -.015em; } .tz-get small { display: block; margin-top: 2px; font-size: 13px; color: #B5C2F3; line-height: 1.3; }
+.tz-get > .tz-cl { border-radius: 11px; }
+.tz-tag { padding: 7px 11px; border-radius: 99px; background: var(--lime); color: var(--ink); font-size: 12.5px; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; }
+.tz-tag2 { background: rgba(255,255,255,.13); color: #fff; transition: background .25s, color .25s; }
+.tz-win.on .tz-tag2 { background: var(--lime); color: var(--ink); }
+.tz .sw-check { margin: 16px 0 10px; color: #DCE4FF; }
+.tz .sw-btn { margin-top: 0; padding: 19px; font: 700 17px/1 var(--sans); letter-spacing: -.015em; text-transform: none; border-radius: 18px; }
+.tz .sw-btn::first-letter { text-transform: uppercase; }
+.tz .sw-msg:empty { min-height: 0; margin: 0; }
+.tz .sw-slip { margin: 14px 0 0; } .tz .sw-details { display: none; margin: 12px 0 0; } .tz .has-quote .sw-details { display: grid; }
+.tz .elig-line { text-align: center; color: #D2DDFF; font-size: 12.5px; }
+.tz .sw-blocked, .tz .sw-loading { background: rgba(7,18,74,.96); border-radius: 28px; }
+
+/* how it works */
+.tzh { color: #fff; background: #06103F; padding: 92px 0 104px; }
+.tzh-h { font-size: clamp(40px, 6vw, 76px); font-weight: 500; letter-spacing: -.045em; }
+.tzh h3 { font-size: clamp(22px, 2.1vw, 27px); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; }
+.tzh p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; color: #BECBF8; text-wrap: pretty; }
+.tzh-flow { list-style: none; margin: 40px 0 0; padding: 0; display: grid; gap: 36px; }
+.tzh-flow li { position: relative; }
+.tzh-pic { position: relative; height: 176px; margin-bottom: 20px; border-radius: 26px; background: #0D1D66; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; align-items: center; gap: 10px; padding: 0 18px; }
+.tzh-apps img { display: block; } .tzh-apps .me { width: 84px; height: 84px; border-radius: 24px; box-shadow: 0 0 0 6px rgba(182,245,105,.95), 0 18px 40px rgba(0,6,50,.5); }
+.tzh-apps span { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); border-radius: 28%; overflow: hidden; box-shadow: 0 10px 24px rgba(0,6,50,.45); transform: rotate(var(--r)); animation: tzFloat 6s ease-in-out var(--d) infinite; } .tzh-apps span img { width: 100%; height: 100%; }
+.tzh-apps .w { background: #fff; padding: 7px; } .tzh-apps .d { background: #10231D; padding: 9px; }
+@keyframes tzFloat { 50% { transform: translateY(-6px) rotate(calc(var(--r) * -.4)); } }
+.tzh-pic .bot { width: 104px; }
+.tzh-seen { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; border-radius: 14px 14px 14px 3px; background: #1C46FF; font-size: 14px; font-weight: 700; } .tzh-seen i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); } .tzh-seen img { width: 52px; height: auto; }
+.tzh-pay { display: flex; align-items: center; gap: 13px; padding: 13px 18px 13px 13px; border-radius: 20px; background: #fff; color: var(--ink); text-decoration: none; transition: transform .25s var(--ease); } .tzh-pay:hover { transform: translateY(-3px); }
+.tzh-pay img { width: 52px; height: 52px; border-radius: 50%; } .tzh-pay b { display: block; font-size: 18px; letter-spacing: -.03em; color: #13803A; } .tzh-pay small { font-size: 13px; color: var(--g60); } .tzh-pay em { font-style: normal; color: var(--g50); }
+.tzh-two { margin-top: 56px; display: grid; gap: 20px; }
+.tzh-two article { border-radius: 32px; padding: 30px 26px; display: grid; gap: 28px; align-items: center; overflow: hidden; }
+.tzh-two h3 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.tzh-more { background: var(--lime); color: var(--ink); } .tzh-more p { color: #2B4111; }
+.tzh-win { background: #1C46FF; } .tzh-win p { color: #E6EDFF; font-family: "Inter Book", var(--sans); font-weight: 400; }
+.tzh-btn { display: inline-block; margin-top: 22px; padding: 14px 20px; border-radius: 16px; background: var(--ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; transition: transform .2s var(--ease); } .tzh-btn:hover { transform: translateY(-2px); }
+.tzh-win .tzh-btn { background: #fff; color: var(--ink); }
+.tzh-piles { display: flex; gap: 22px; align-items: flex-end; justify-content: center; }
+.tzh-pile p { margin: 12px 0 0; text-align: center; font-size: 13.5px; font-weight: 700; color: #3C5718; } .tzh-pile p.on { color: var(--ink); font-weight: 700; }
+.tzh-pile svg { width: 132px; height: auto; overflow: visible; }
+.tzh-pile .x { animation: tzStack 4.5s var(--ease) infinite; animation-delay: calc(var(--i) * .16s); }
+@keyframes tzStack { 0% { transform: translateY(-46px); opacity: 0; } 12%, 94% { transform: none; opacity: 1; } 100% { transform: none; opacity: 0; } }
+.tzh-ticket { justify-self: center; display: flex; align-items: center; gap: 20px; padding: 24px 22px 24px 26px; border-radius: 22px; background: #fff; color: var(--ink); transform: rotate(-4deg); box-shadow: 0 24px 50px rgba(0,10,90,.35);
+  -webkit-mask: radial-gradient(circle 11px at 62% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 62% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; mask: radial-gradient(circle 11px at 62% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle 11px at 62% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat; }
+.tzh-ticket b { display: block; font-size: 29px; font-weight: 500; letter-spacing: -.04em; line-height: 1.15; white-space: nowrap; } .tzh-ticket small { font-size: 13.5px; font-weight: 600; color: var(--g60); } .tzh-ticket .bot { width: 84px; }
+
+@media (min-width: 760px) {
+  .tzh-flow { grid-template-columns: repeat(3, 1fr); gap: 28px; }
+  .tzh-flow li + li::before { content: ""; position: absolute; z-index: 2; left: -40px; top: 62px; width: 52px; height: 52px; border-radius: 50%; border: 6px solid #06103F; background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0B0D' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 20px no-repeat; }
+}
+@media (min-width: 960px) {
+  .tz { min-height: max(100svh, 780px); display: grid; align-items: stretch; padding: 112px 0 34px; }
+  .tz .wrap { width: 100%; max-width: 1280px; }
+  .tz-grid { grid-template-columns: minmax(0, 1fr) minmax(420px, 480px); gap: clamp(32px, 5vw, 84px); }
+  .tz-copy { padding-top: 22px; } .tz-side { justify-content: flex-start; padding-top: 8px; }
+  .tz-h { font-size: 6.8vw; white-space: nowrap; }
+  .tz-stage { min-height: 300px; margin: 10px 0 14px; }
+  .tzh .wrap { max-width: 1280px; }
+  .tzh-two { grid-template-columns: 1fr 1fr; } .tzh-two article { grid-template-columns: 1fr auto; padding: 40px 36px; min-height: 340px; } .tzh-two article > div:first-child { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; } .tzh-two .tzh-btn { margin-top: auto; } .tzh-two p { margin-bottom: 24px; } .tzh-pile p { margin-bottom: 0; }
+}
+@media (min-width: 1240px) { .tz-h { font-size: min(7.4vw, 108px); } }
+@media (min-width: 1600px) { .tz .wrap, .tzh .wrap { max-width: 1400px; } .tz-h { font-size: 124px; } .tz-side { padding-top: 14px; } }
+@media (min-width: 760px) and (max-width: 1180px) { .tzh-apps .me { width: 60px; height: 60px; border-radius: 18px; } .tzh-apps span { scale: .78; } .tzh-pay { padding: 11px 14px 11px 11px; gap: 10px; } .tzh-pay em { display: none; } .tzh-pay img { width: 40px; height: 40px; } .tzh-pay b { font-size: 15px; white-space: nowrap; } .tzh-pay small { font-size: 11.5px; white-space: nowrap; } .tzh-pic { padding: 0 10px; } }
+@media (min-width: 960px) and (max-width: 1180px) { .tzh-pile svg { width: 88px; } .tzh-ticket { padding: 18px 16px; gap: 10px; } .tzh-ticket b { font-size: 21px; } .tzh-ticket .bot { width: 56px; } }
+@media (max-width: 420px) { .tz .sw-amt { font-size: 27px; } .tz .sw-slip { gap: 5px; } .tz .sw-slip button { padding: 7px 8px; } .tz .sw-slip input { width: 68px; flex: 1; min-width: 0; padding: 7px 8px; font-size: 10px; } .tz .sw-slip > .mono { font-size: 0; margin: 0; } .tz .sw-slip > .mono::after { content: "SLIP"; font-size: 9.5px; } .tz-get { gap: 10px; } .tz-get b { font-size: 14.5px; } .tz-get small { font-size: 12px; } .tz-tag { padding: 6px 9px; font-size: 11.5px; } }
+@media (prefers-reduced-motion: reduce) { .tz-live s, .tzh-pile .x, .tzh-apps span { animation: none; } }
+@media (max-width: 480px) { .tz-tag2 { white-space: normal; max-width: 104px; text-align: center; line-height: 1.25; border-radius: 14px; } }

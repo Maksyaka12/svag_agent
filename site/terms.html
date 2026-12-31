@@ -2,103 +2,148 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="build" content="2026-12-23">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="build" content="2026-12-31">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Terms & eligibility · $SVAG swap zone</title>
   <meta name="description" content="Terms, eligibility and risks for the $SVAG swap zone on svagbot.com.">
   <link rel="canonical" href="https://svagbot.com/terms">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#050F3A">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
-  <style>
-    @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-500-normal.woff2") format("woff2"); font-weight: 400 500; font-display: swap; }
-    @font-face { font-family: "Inter"; src: url("/fonts/inter-latin-800-normal.woff2") format("woff2"); font-weight: 700 900; font-display: swap; }
-    @font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 600 800; font-display: swap; }
-    :root { --night: #050F3A; --lime: #B6F569; --mono: "JetBrains Mono", ui-monospace, Consolas, monospace; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--night); color: #E8ECF8; font: 500 16px/1.65 "Inter", system-ui, sans-serif; }
-    main { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
-    a { color: var(--lime); }
-    .back { display: inline-flex; gap: 8px; align-items: center; font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; padding: 10px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); color: #fff; }
-    .label { font: 700 11px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lime); margin: 36px 0 10px; }
-    h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.02; letter-spacing: -.03em; margin: 14px 0 8px; color: #fff; }
-    h2 { font-size: 22px; letter-spacing: -.02em; color: #fff; margin: 36px 0 8px; }
-    blockquote { margin: 14px 0; padding: 14px 16px; border-left: 4px solid var(--lime); background: rgba(255,255,255,.06); border-radius: 0 12px 12px 0; }
-    blockquote cite { display: block; margin-top: 8px; font: 700 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: rgba(255,255,255,.6); font-style: normal; }
-    code { font-family: var(--mono); font-size: .9em; word-break: break-all; }
-    li { margin: 6px 0; }
-    .muted { color: rgba(255,255,255,.6); font-size: 14px; }
-  </style>
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/terms.css">
 </head>
-<body>
-  <main>
-    <a class="back" href="/">← svagbot.com</a>
-    <p class="label">$SVAG · SWAP ZONE</p>
-    <h1>Terms &amp; eligibility</h1>
-    <p class="muted">Last updated 02.12.2026. These terms apply to the swap zone and the trade-to-earn-stocks feature on svagbot.com.</p>
+<body data-page="terms">
+  <a class="skip" href="#main">skip to content</a>
 
-    <h2>1. Who can use the swap zone</h2>
-    <p>The swap zone lets you swap ETH, USDC or $ANTc for $SVAG and back. $ANTc is a Coinbase tokenized stock. Coinbase's
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <div class="nav-start"><a class="brand" href="/" aria-label="$SVAG home"><img src="img/svag-logo.png" alt="" width="30" height="30"><span class="mono">$SVAG</span></a><div class="nav-ico"><a class="nav-docs" href="/docs" data-tip="docs" aria-label="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.6C9.2 4.5 6.7 4 3.5 4A1.5 1.5 0 0 0 2 5.5v11A1.5 1.5 0 0 0 3.5 18c3 0 5.4.6 7.5 2zM13 5.6V20c2.1-1.4 4.5-2 7.5-2a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 4c-3.2 0-5.7.5-7.5 1.6z"/></svg></a><a href="https://x.com/svag_bot" target="_blank" rel="noopener" data-tip="@svag_bot" aria-label="@svag_bot on X"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener" data-tip="DexScreener" aria-label="$SVAG on DexScreener"><img src="/img/brand/dexscreener-white.webp" alt="" width="22" height="22"></a><a href="https://www.coingecko.com/en/coins/sovereign-agent" target="_blank" rel="noopener" data-tip="CoinGecko" aria-label="$SVAG on CoinGecko"><img src="/img/brand/coingecko.svg" alt="" width="22" height="22"></a></div></div>
+      <div class="nav-center">
+      <div class="nav-main">
+        <a class="nav-feat nav-sb" href="/svagbot" data-pg="svagbot"><img src="img/svag-logo.png" alt="" width="22" height="22">svagbot</a>
+        <a class="nav-feat nav-lp" href="/launchpad" data-pg="launchpad"><svg class="nav-rocket" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="0" width="8" height="4" fill="currentColor"/><rect x="8" y="4" width="16" height="6" fill="currentColor"/><rect x="6" y="10" width="20" height="24" fill="currentColor"/><rect x="11" y="14" width="10" height="9" fill="#B6F569"/><rect x="0" y="24" width="6" height="12" fill="currentColor"/><rect x="26" y="24" width="6" height="12" fill="currentColor"/><rect x="10" y="34" width="12" height="4" fill="currentColor"/><g class="flame"><rect x="11" y="38" width="10" height="5" fill="#FFD12F"/><rect x="13" y="43" width="6" height="5" fill="#FC401F"/></g></svg>launchpad</a>
+      </div>
+      <nav class="nav-links" aria-label="Pages" id="nav-links">
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="/trade" data-pg="trade"><span>trade</span><b class="earn-pill">earn stocks</b></a>
+        <a href="/stocksmaxxing" data-pg="leaderboard"><span>leaderboard</span></a>
+      </nav>
+      </div>
+      <div class="nav-end">
+      <a class="nav-cta" href="#connect" title="sign in with a wallet or X">connect</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="/"><span class="mono">00</span>home</a>
+      <a href="/svagbot" data-pg="svagbot"><span class="mono">01</span>svagbot</a>
+      <a href="/launchpad" data-pg="launchpad"><span class="mono">02</span>launchpad</a>
+      <a href="/trade" data-pg="trade"><span class="mono">03</span>trade <b class="earn-pill">earn stocks</b></a>
+      <a href="/stocksmaxxing" data-pg="leaderboard"><span class="mono">04</span>leaderboard</a>
+      <a href="/docs"><span class="mono">05</span>docs</a>
+      <a class="sheet-x" href="#connect">connect →</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="te te-top" aria-labelledby="te-h">
+      <div class="wrap">
+        <h1 id="te-h">Terms &amp;<br><em>eligibility</em></h1>
+        <p class="te-lead">Last updated 02.12.2026. These terms apply to the swap zone and the trade-to-earn-stocks feature on svagbot.com.</p>
+        <ul class="te-key">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/></svg><h2>Not for the U.S.</h2><p>No US persons and no one located in the U.S. or its territories.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4.5"/><path d="M11.3 11.7L20 3M16 7l3 3"/></svg><h2>Your wallet, your keys</h2><p>You sign every transaction yourself. The site never holds your funds.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6 7 4-4 8 9M21 12v6h-6"/></svg><h2>It can go to zero</h2><p>$SVAG is experimental. Only use money you can afford to lose.</p></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/></svg><h2>Rewards can change</h2><p>The $ANTc reward can change, pause or stop at any time.</p></li>
+        </ul>
+        <p class="te-note">This is the short version. The full terms are below, and they are the ones that apply.</p>
+      </div>
+    </section>
+
+    <section class="sheet te te-body" aria-label="Full terms">
+      <div class="wrap te-grid">
+        <nav class="te-nav" aria-label="Sections"><a href="#s1">1. Who can use the swap zone</a><a href="#s2">2. What the swap zone is, and what it isn't</a><a href="#s3">3. Risks</a><a href="#s4">4. Trade $SVAG, earn $ANTc</a><a href="#s5">5. Attribution and data</a><a href="#s6">6. Other</a></nav>
+        <div class="te-list">
+          <section class="te-s" id="s1">
+            <h2>1. Who can use the swap zone</h2>
+            <p>The swap zone lets you swap ETH, USDC or $ANTc for $SVAG and back. $ANTc is a Coinbase tokenized stock. Coinbase's
       documentation for Base states:</p>
     <blockquote>"Coinbase tokenized stocks are available only to persons in eligible jurisdictions outside of the United States. […]
       The availability of any token or related product may be subject to jurisdictional, eligibility, and compliance
       requirements. Integrators are responsible for applying applicable restrictions."
       <cite>Base documentation · sdks/tokenized-stocks/overview</cite></blockquote>
     <p>Therefore:</p>
-    <ul>
-      <li>The swap zone and the "trade $SVAG, earn $ANTc" feature are <strong>not intended for US persons</strong> or for anyone
-        located in the United States or its territories. Do not use them if that applies to you.</li>
-      <li><strong>The swap interface on svagbot.com is geo-restricted for the U.S.</strong> Visitors whose connection appears to come
+            <div class="te-r"><h3>Not for US persons</h3><p>The swap zone and the "trade $SVAG, earn $ANTc" feature are <strong>not intended for US persons</strong> or for anyone
+        located in the United States or its territories. Do not use them if that applies to you.</p></div>
+            <div class="te-r"><h3>Closed in the U.S.</h3><p><strong>The swap interface on svagbot.com is geo-restricted for the U.S.</strong> Visitors whose connection appears to come
         from the United States or its territories (US, PR, GU, VI, AS, MP, UM) — or whose region can't be verified — can't load
-        or use it. This check is based on IP geolocation, isn't perfect, and doesn't check the location of a wallet.</li>
-      <li>Using a VPN, proxy or any other way to get around this restriction is not allowed.
+        or use it. This check is based on IP geolocation, isn't perfect, and doesn't check the location of a wallet.</p></div>
+            <div class="te-r"><h3>No way around it</h3><p>Using a VPN, proxy or any other way to get around this restriction is not allowed.
         <strong>You are responsible for your own eligibility</strong> — for making sure that using the swap zone, holding $SVAG or receiving $ANTc is lawful where you live. Before your
-        first swap the site asks you to confirm that you are not a US person.</li>
-      <li>$ANTc transfers can be restricted by the issuer's onchain policies (allowlists / blocklists). A transfer of $ANTc to
-        your address may be rejected; we can't override that.</li>
-    </ul>
-
-    <h2>2. What the swap zone is — and isn't</h2>
-    <ul>
-      <li>It is a self-custodial interface. You connect your own wallet and sign every transaction yourself. We never hold your
-        funds and never ask for a seed phrase or private key.</li>
-      <li>Quotes and transaction data come from third-party aggregators (KyberSwap or LI.FI, whichever gives the better price). Trades settle on Base through third-party
-        smart contracts, ending in the official $SVAG pool. We don't control those contracts.</li>
-      <li>Token approvals are requested for the exact swap amount only.</li>
-      <li>The only official $SVAG contract is <code>0xb200000000000000000000c6BFaaf26aAd50f901</code>. Tokens with the same name or ticker
-        at other addresses are not ours.</li>
-    </ul>
-
-    <h2>3. Risks</h2>
-    <ul>
-      <li>$SVAG is an experimental community token. Its price can move fast and can go to zero. Only use money you can afford to lose.</li>
-      <li>Swaps can fail, settle at a worse price within your slippage setting, or be affected by price impact, network conditions,
-        smart-contract bugs or third-party outages.</li>
-      <li>Onchain transactions are public and irreversible.</li>
-      <li>Nothing on this site is financial, investment, legal or tax advice, and nothing is a promise about price or returns.</li>
-    </ul>
-
-    <h2>4. Trade $SVAG, earn $ANTc</h2>
-    <p>When you buy or sell $SVAG in its official pool (on any venue), the agent sends a small share of that trade's fee to the
-      trading wallet in $ANTc, automatically, usually within a minute or two. Amounts under $0.01 add up and are sent with a later
-      trade. Per-wallet and daily caps apply. It is a promotional reward: it can change, pause or stop at any time, is not owed to
-      anyone, and is not a return on any investment. It is not for US persons (section 1). Before every payout the recipient address
-      is screened: addresses on sanctions lists (OFAC SDN) and addresses the $ANTc issuer's transfer policy rejects receive nothing.
-      Several trades by one wallet in the same block (sandwich patterns) and plain contracts are excluded.</p>
-
-    <h2>5. Attribution and data</h2>
-    <ul>
-      <li>Transactions sent through this site include our Base Builder Code (an ERC-8021 suffix in the transaction data) so the
-        activity is attributed to svagbot.com onchain. It doesn't change what the transaction does.</li>
-      <li>No analytics or trackers run on this site, and we don't collect your location.</li>
-      <li>The live chart uses public market data from GeckoTerminal, loaded by your browser.</li>
-    </ul>
-
-    <h2>6. Other</h2>
-    <ul>
-      <li>$SVAG and this site are not affiliated with Anthropic, Coinbase, Base or the issuer of $ANTc.</li>
-      <li>We may change these terms or switch the swap zone off at any time. Continued use means you accept the current version.</li>
-    </ul>
+        first swap the site asks you to confirm that you are not a US person.</p></div>
+            <div class="te-r"><h3>The issuer decides on transfers</h3><p>$ANTc transfers can be restricted by the issuer's onchain policies (allowlists / blocklists). A transfer of $ANTc to
+        your address may be rejected; we can't override that.</p></div>
+          </section>
+          <section class="te-s" id="s2">
+            <h2>2. What the swap zone is, and what it isn't</h2>
+            <div class="te-r"><h3>You sign everything</h3><p>It is a self-custodial interface. You connect your own wallet and sign every transaction yourself. We never hold your
+        funds and never ask for a seed phrase or private key.</p></div>
+            <div class="te-r"><h3>Prices from aggregators</h3><p>Quotes and transaction data come from third-party aggregators (KyberSwap or LI.FI, whichever gives the better price). Trades settle on Base through third-party
+        smart contracts, ending in the official $SVAG pool. We don't control those contracts.</p></div>
+            <div class="te-r"><h3>Exact approvals</h3><p>Token approvals are requested for the exact swap amount only.</p></div>
+            <div class="te-r"><h3>One official contract</h3><p>The only official $SVAG contract is <code>0xb200000000000000000000c6BFaaf26aAd50f901</code>. Tokens with the same name or ticker
+        at other addresses are not ours.</p></div>
+          </section>
+          <section class="te-s" id="s3">
+            <h2>3. Risks</h2>
+            <div class="te-r"><h3>Experimental token</h3><p>$SVAG is an experimental community token. Its price can move fast and can go to zero. Only use money you can afford to lose.</p></div>
+            <div class="te-r"><h3>Swaps can fail</h3><p>Swaps can fail, settle at a worse price within your slippage setting, or be affected by price impact, network conditions,
+        smart-contract bugs or third-party outages.</p></div>
+            <div class="te-r"><h3>No undo</h3><p>Onchain transactions are public and irreversible.</p></div>
+            <div class="te-r"><h3>Not advice</h3><p>Nothing on this site is financial, investment, legal or tax advice, and nothing is a promise about price or returns.</p></div>
+          </section>
+          <section class="te-s" id="s4">
+            <h2>4. Trade $SVAG, earn $ANTc</h2>
+            <div class="te-r"><h3>How it is paid</h3><p>When you buy or sell $SVAG in its official pool (on any venue), the agent sends a small share of that trade's fee to the trading wallet in $ANTc, automatically, usually within a minute or two.</p></div>
+            <div class="te-r"><h3>Limits</h3><p>Amounts under $0.01 add up and are sent with a later trade. Per-wallet and daily caps apply.</p></div>
+            <div class="te-r"><h3>A reward, not a debt</h3><p>It is a promotional reward: it can change, pause or stop at any time, is not owed to anyone, and is not a return on any investment. It is not for US persons (section 1).</p></div>
+            <div class="te-r"><h3>Who gets nothing</h3><p>Before every payout the recipient address is screened: addresses on sanctions lists (OFAC SDN) and addresses the $ANTc issuer's transfer policy rejects receive nothing. Several trades by one wallet in the same block (sandwich patterns) and plain contracts are excluded.</p></div>
+          </section>
+          <section class="te-s" id="s5">
+            <h2>5. Attribution and data</h2>
+            <div class="te-r"><h3>Builder Code</h3><p>Transactions sent through this site include our Base Builder Code (an ERC-8021 suffix in the transaction data) so the
+        activity is attributed to svagbot.com onchain. It doesn't change what the transaction does.</p></div>
+            <div class="te-r"><h3>No trackers</h3><p>No analytics or trackers run on this site, and we don't collect your location.</p></div>
+            <div class="te-r"><h3>Chart data</h3><p>The live chart uses public market data from GeckoTerminal, loaded by your browser.</p></div>
+          </section>
+          <section class="te-s" id="s6">
+            <h2>6. Other</h2>
+            <div class="te-r"><h3>Not affiliated</h3><p>$SVAG and this site are not affiliated with Anthropic, Coinbase, Base or the issuer of $ANTc.</p></div>
+            <div class="te-r"><h3>Changes</h3><p>We may change these terms or switch the swap zone off at any time. Continued use means you accept the current version.</p></div>
+          </section>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="sheet footer scene-blue">
+    <div class="burst slow" aria-hidden="true"></div>
+    <div class="bot bot-foot" data-bot="white" data-idle="wave" aria-hidden="true"></div>
+    <p class="foot-big">Claude has money on Base</p>
+    <p class="foot-ca mono"><button class="js-copy linkish" type="button" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901"><span class="js-copy-label">0xb200000000000000000000c6BFaaf26aAd50f901</span></button></p>
+    <div class="ft-cols">
+      <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="/svagbot">Svagbot</a></li><li><a href="/launchpad">Launchpad</a></li><li><a href="/trade">Trade</a></li><li><a href="/stocksmaxxing">Leaderboard</a></li></ul></nav>
+      <nav aria-label="Resources"><h2>Resources</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/mcp">MCP for agents</a></li><li><a href="/docs/api">API</a></li><li><a href="/terms">Terms</a></li></ul></nav>
+      <nav class="ft-find" aria-label="Find $SVAG"><h2>Find $SVAG</h2><ul><li><a href="https://x.com/svag_bot" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>X</a></li><li><a href="https://launch.o1.exchange/token/0xb200000000000000000000c6bfaaf26aad50f901?chain=8453" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/o1.png" alt="" width="34" height="34" loading="lazy"></span>o1</a></li><li><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/dexscreener-white.webp" alt="" width="34" height="34" loading="lazy"></span>DexScreener</a></li><li><a href="https://www.coingecko.com/en/coins/sovereign-agent" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/coingecko.svg" alt="" width="34" height="34" loading="lazy"></span>CoinGecko</a></li><li><a href="https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/basescan.png" alt="" width="34" height="34" loading="lazy"></span>BaseScan</a></li></ul></nav>
+    </div>
+    <p class="ft-legal"><span>Not affiliated with Anthropic. Not financial advice.</span><span>Tokenized stocks are only available in eligible jurisdictions outside of the U.S.</span></p>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+<script type="module" src="js/swap/connect.js"></script>
 </body>
 </html>

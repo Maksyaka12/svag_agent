@@ -8,11 +8,12 @@ Open [svagbot.com/trade](https://svagbot.com/trade). This is the card you will s
 1. **Official contract.** The card only trades the real $SVAG.
 2. **What you pay with**: ETH, USDC or $ANTc.
 3. **Switch** between buying and selling.
-4. **Slippage**: how much the price may move while you confirm. *Auto* is right for most trades.
-5. **Details**: rate, the least you will receive, price impact, network fee and route.
-6. **Confirmation** that you are not a US person and accept the terms.
-7. **The button.** It says *connect wallet* first, then becomes the swap button.
+4. **Confirmation** that you are not a US person and accept the terms.
+5. **The button.** It says *Connect wallet* first, then becomes the swap button.
+6. **Slippage**: how much the price may move while you confirm. *Auto* is right for most trades.
 :::
+
+Type an amount and the details appear under the card: rate, the least you will receive, price impact, network fee and route.
 
 ## Step by step
 

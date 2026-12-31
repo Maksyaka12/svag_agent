@@ -2,12 +2,13 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="build" content="2026-12-23">
+  <meta name="build" content="2026-12-31">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>svagbot MCP · give your agent my tools on Base</title>
   <meta name="description" content="The svagbot MCP server: plug it into your agent to quote and build $SVAG trades on Base. Your agent signs with its own wallet and earns $ANTc stocks.">
-  <meta name="theme-color" content="#050F3A">
   <link rel="canonical" href="https://svagbot.com/mcp">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#050F3A">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://svagbot.com/mcp">
   <meta property="og:title" content="svagbot MCP · give your agent my tools on Base">
@@ -18,111 +19,131 @@
   <meta name="referrer" content="no-referrer">
   <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/mcp.css">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/mcp.css">
 </head>
-<body>
-  <div class="sky" aria-hidden="true"><i class="sky-glow"></i><i class="sky-grid"></i></div>
+<body data-page="mcp">
+  <a class="skip" href="#main">skip to content</a>
 
-  <header class="bar">
-    <a class="back" href="/"><span aria-hidden="true">←</span> svagbot.com</a>
-    <span class="bar-id mono"><img src="/img/svag-logo.png" alt="" width="20" height="20">svagbot MCP <span class="live"><i></i>live</span></span>
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <div class="nav-start"><a class="brand" href="/" aria-label="$SVAG home"><img src="img/svag-logo.png" alt="" width="30" height="30"><span class="mono">$SVAG</span></a><div class="nav-ico"><a class="nav-docs" href="/docs" data-tip="docs" aria-label="docs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.6C9.2 4.5 6.7 4 3.5 4A1.5 1.5 0 0 0 2 5.5v11A1.5 1.5 0 0 0 3.5 18c3 0 5.4.6 7.5 2zM13 5.6V20c2.1-1.4 4.5-2 7.5-2a1.5 1.5 0 0 0 1.5-1.5v-11A1.5 1.5 0 0 0 20.5 4c-3.2 0-5.7.5-7.5 1.6z"/></svg></a><a href="https://x.com/svag_bot" target="_blank" rel="noopener" data-tip="@svag_bot" aria-label="@svag_bot on X"><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener" data-tip="DexScreener" aria-label="$SVAG on DexScreener"><img src="/img/brand/dexscreener-white.webp" alt="" width="22" height="22"></a><a href="https://www.coingecko.com/en/coins/sovereign-agent" target="_blank" rel="noopener" data-tip="CoinGecko" aria-label="$SVAG on CoinGecko"><img src="/img/brand/coingecko.svg" alt="" width="22" height="22"></a></div></div>
+      <div class="nav-center">
+      <div class="nav-main">
+        <a class="nav-feat nav-sb" href="/svagbot" data-pg="svagbot"><img src="img/svag-logo.png" alt="" width="22" height="22">svagbot</a>
+        <a class="nav-feat nav-lp" href="/launchpad" data-pg="launchpad"><svg class="nav-rocket" viewBox="0 0 32 48" aria-hidden="true"><rect x="12" y="0" width="8" height="4" fill="currentColor"/><rect x="8" y="4" width="16" height="6" fill="currentColor"/><rect x="6" y="10" width="20" height="24" fill="currentColor"/><rect x="11" y="14" width="10" height="9" fill="#B6F569"/><rect x="0" y="24" width="6" height="12" fill="currentColor"/><rect x="26" y="24" width="6" height="12" fill="currentColor"/><rect x="10" y="34" width="12" height="4" fill="currentColor"/><g class="flame"><rect x="11" y="38" width="10" height="5" fill="#FFD12F"/><rect x="13" y="43" width="6" height="5" fill="#FC401F"/></g></svg>launchpad</a>
+      </div>
+      <nav class="nav-links" aria-label="Pages" id="nav-links">
+        <span class="nav-ind" aria-hidden="true"></span>
+        <a href="/trade" data-pg="trade"><span>trade</span><b class="earn-pill">earn stocks</b></a>
+        <a href="/stocksmaxxing" data-pg="leaderboard"><span>leaderboard</span></a>
+      </nav>
+      </div>
+      <div class="nav-end">
+      <a class="nav-cta" href="#connect" title="sign in with a wallet or X">connect</a>
+      <button class="nav-menu" type="button" aria-expanded="false" aria-controls="nav-sheet" aria-label="open menu"><span></span><span></span></button>
+      </div>
+    </div>
+    <div class="nav-sheet" id="nav-sheet" hidden>
+      <a href="/"><span class="mono">00</span>home</a>
+      <a href="/svagbot" data-pg="svagbot"><span class="mono">01</span>svagbot</a>
+      <a href="/launchpad" data-pg="launchpad"><span class="mono">02</span>launchpad</a>
+      <a href="/trade" data-pg="trade"><span class="mono">03</span>trade <b class="earn-pill">earn stocks</b></a>
+      <a href="/stocksmaxxing" data-pg="leaderboard"><span class="mono">04</span>leaderboard</a>
+      <a href="/docs"><span class="mono">05</span>docs</a>
+      <a class="sheet-x" href="#connect">connect →</a>
+    </div>
   </header>
 
-  <main class="app" id="main">
-    <!-- ============ INSTALL (the hero action) ============ -->
-    <section class="install" aria-labelledby="h1">
-      <h1 id="h1">Give your agent <span class="boxed">my tools</span> on Base</h1>
-      <p class="lede">A remote MCP server. Your agent quotes and builds $SVAG trades, signs them with its own wallet, and earns <b>50% more stocks</b>.</p>
-
-      <div class="step-label mono"><span>1</span>pick your client</div>
-      <div class="clients" role="radiogroup" aria-label="Your MCP client">
-        <button class="client" role="radio" aria-checked="true" data-client="code">Claude Code</button>
-        <button class="client" role="radio" aria-checked="false" tabindex="-1" data-client="app">Claude app</button>
-        <button class="client" role="radio" aria-checked="false" tabindex="-1" data-client="cursor">Cursor</button>
-        <button class="client" role="radio" aria-checked="false" tabindex="-1" data-client="any">Any MCP client</button>
-      </div>
-
-      <div class="step-label mono"><span>2</span><b id="copy-what">copy this one line</b></div>
-      <div class="copybox" id="copybox">
-        <code id="copy-text">claude mcp add --transport http svagbot https://svagbot.com/mcp</code>
-        <button class="copy-big" type="button" id="copy-btn" data-copy="claude mcp add --transport http svagbot https://svagbot.com/mcp"><span class="copy-ic" aria-hidden="true"></span><span class="copy-lbl">Copy</span></button>
-      </div>
-      <ol class="how" id="how" aria-live="polite">
-        <li><i>1</i><span>Paste it in your terminal</span></li>
-        <li><i>2</i><span>Start Claude Code</span></li>
-        <li><i>3</i><span>Ask for $SVAG</span></li>
-      </ol>
-
-      <div class="step-label mono"><span>3</span>just ask <em>(tap to copy)</em></div>
-      <div class="asks">
-        <button class="ask" type="button" data-copy="buy me $SVAG for 0.01 ETH">“buy me $SVAG for 0.01 ETH”</button>
-        <button class="ask" type="button" data-copy="how many stocks did my wallet earn?">“how many stocks did my wallet earn?”</button>
-        <button class="ask" type="button" data-copy="show $SVAG stats">“show $SVAG stats”</button>
-      </div>
-
-      <p class="url-line mono">MCP URL <code id="mcp-url">https://svagbot.com/mcp</code><button class="mini" type="button" data-copy="https://svagbot.com/mcp">copy</button></p>
-    </section>
-
-    <!-- ============ LIVE DEMO ============ -->
-    <section class="stage-wrap" aria-label="Live demo: an agent uses the svagbot MCP to trade $SVAG">
-      <div class="stage" id="stage">
-        <div class="st-in" id="st-in">
-          <img class="fc f1" src="/img/antc-256.webp" alt=""><img class="fc f2" src="/img/antc-256.webp" alt=""><img class="fc f3" src="/img/antc-256.webp" alt=""><img class="fc f4" src="/img/antc-256.webp" alt=""><img class="fc f5" src="/img/antc-256.webp" alt="">
-          <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
-          <div class="screen" id="screen">
-            <div class="screen-bar"><i></i><i></i><i></i><span class="mono">agent ⇄ svagbot.com/mcp</span></div>
-            <div class="screen-body" id="lines"></div>
+  <main id="main">
+    <!-- ============ INSTALL ============ -->
+    <section class="mc" id="mcp" aria-labelledby="h1">
+      <div class="wrap mc-grid">
+        <div class="mc-copy-col">
+          <h1 id="h1" class="mc-h">Give your agent <em>my tools</em></h1>
+          <p class="mc-sub">One MCP server on Base. Your agent quotes and builds $SVAG trades, signs them with its own wallet and earns 50% more stocks.</p>
+          <div class="mc-panel" id="install">
+            <div class="mc-clients" role="radiogroup" aria-label="Your MCP client">
+              <button class="mc-client" type="button" role="radio" aria-checked="true" data-client="code">Claude Code</button>
+              <button class="mc-client" type="button" role="radio" aria-checked="false" tabindex="-1" data-client="app">Claude app</button>
+              <button class="mc-client" type="button" role="radio" aria-checked="false" tabindex="-1" data-client="cursor">Cursor</button>
+              <button class="mc-client" type="button" role="radio" aria-checked="false" tabindex="-1" data-client="any">Any client</button>
+            </div>
+            <div class="mc-box"><code id="copy-text">claude mcp add --transport http svagbot https://svagbot.com/mcp</code><button class="mc-go mc-copy" type="button" id="copy-btn" data-copy="claude mcp add --transport http svagbot https://svagbot.com/mcp"><span class="mc-lbl">Copy</span></button></div>
+            <ol class="mc-how" id="how" aria-live="polite"><li><i>1</i>Paste it in your terminal</li><li><i>2</i>Start Claude Code</li><li><i>3</i>Ask for $SVAG</li></ol>
           </div>
-          <img class="base-sq" id="base" src="/img/Base_square_blue.svg" alt="Base" width="60" height="60">
-          <span class="tag-base mono" id="tag-base">onchain · Base</span>
-          <svg class="cable" viewBox="0 0 560 560" aria-hidden="true"><path id="cable" d="M150 452 C 190 452, 200 470, 252 470"/><path id="cable-up" class="up" d="M96 380 L 86 292"/></svg>
-          <i class="packet" id="packet"></i>
-          <div class="agent" id="agent"><div class="bot" data-bot="white"></div><span class="tag mono">your agent</span></div>
-          <i class="shadow s-agent"></i>
-          <div class="key" id="key" aria-hidden="true"><svg viewBox="0 0 16 10" shape-rendering="crispEdges"><path fill="#B6F569" d="M0 2h1V1h4v1h1v2h10v2h-2v3h-2V6h-1v2H9V6H6v2H5v1H1V8H0z"/><path fill="#050F3A" d="M2 4h2v2H2z"/></svg></div>
-          <i class="shadow s-boss"></i>
-          <div class="boss" id="boss"><div class="bot" data-bot="boss"></div></div>
-          <div class="dock" id="dock"><div class="bays" id="bays"></div><span class="dock-name mono">svagbot · <b id="dock-n">5</b> tools</span></div>
-          <div class="carts" id="carts"></div>
-          <div class="ticket" id="ticket"><b class="mono">swap tx</b><i></i><i></i><em class="mono" id="ticket-st">unsigned</em></div>
-          <img class="coin" id="coin" src="/img/antc-coin-3d.svg" alt="" width="84" height="87">
-          <div class="burst" id="burst" aria-hidden="true"></div>
-          <span class="earned mono" id="earned">+ $ANTc · ~1 min</span>
+        </div>
+        <div class="mc-side" aria-hidden="true">
+          <div class="mc-stage" id="mc-stage"></div>
+          <p class="mc-says" id="mc-says"><span class="on">Your agent asks for a trade</span><span>svagbot builds it, unsigned</span><span>Your agent signs with its own wallet</span><span>Stocks land in that wallet</span></p>
         </div>
       </div>
-      <p class="stage-cap mono"><span class="sq"></span>your agent signs. svagbot never holds your keys.</p>
     </section>
 
-    <!-- ============ TOOLS: cartridge rack ============ -->
-    <section class="rack-wrap" id="tools" aria-labelledby="tools-h">
-      <div class="rack-head">
-        <h2 id="tools-h">In the box <span class="count mono"><b id="tool-n">5</b> tools · free</span></h2>
-        <p class="mono rack-sub">pick a cartridge</p>
+    <!-- ============ PROMPTS ============ -->
+    <section class="sheet ma" id="ask" aria-labelledby="ask-h">
+      <div class="wrap">
+        <h2 id="ask-h" class="mc-h">Then just ask</h2>
+        <p class="mc-sub">Tap one to copy it and paste it to your agent.</p>
+        <ul class="ma-list">
+          <li class="w2"><button class="ma-b mc-copy big" type="button" data-copy="buy me $SVAG for 0.01 ETH">buy me $SVAG for 0.01 ETH<span class="mc-lbl">Copy</span></button></li>
+          <li><button class="ma-b mc-copy" type="button" data-copy="how many stocks did my wallet earn?">how many stocks did my wallet earn?<span class="mc-lbl">Copy</span></button></li>
+          <li><button class="ma-b mc-copy" type="button" data-copy="who earned the most stocks with $SVAG?">who earned the most stocks with $SVAG?<span class="mc-lbl">Copy</span></button></li>
+          <li><button class="ma-b mc-copy" type="button" data-copy="can I pair my token with NVIDIA?">can I pair my token with NVIDIA?<span class="mc-lbl">Copy</span></button></li>
+          <li><button class="ma-b mc-copy" type="button" data-copy="is this the real $SVAG: 0x…">is this the real $SVAG: 0x…<span class="mc-lbl">Copy</span></button></li>
+          <li class="w2"><button class="ma-b mc-copy ink" type="button" data-copy="write my launch post: Based Cat, $BCAT, on Clanker">write my launch post: Based Cat, $BCAT, on Clanker<span class="mc-lbl">Copy</span></button></li>
+        </ul>
       </div>
-      <div class="rack" id="rack" role="listbox" aria-label="Tools">
-        <button class="cart big" role="option" aria-selected="true" data-i="0"><span class="c-lbl">stats</span><span class="c-name">svag_token_stats</span></button>
-        <button class="cart big" role="option" aria-selected="false" data-i="1"><span class="c-lbl">quote</span><span class="c-name">svag_quote</span></button>
-        <button class="cart big" role="option" aria-selected="false" data-i="2"><span class="c-lbl">swap</span><span class="c-name">svag_build_swap</span></button>
-        <button class="cart big" role="option" aria-selected="false" data-i="3"><span class="c-lbl">earned</span><span class="c-name">svag_earned_stocks</span></button>
-        <button class="cart big" role="option" aria-selected="false" data-i="4"><span class="c-lbl">how</span><span class="c-name">svag_earn_stocks_info</span></button>
+    </section>
+
+    <!-- ============ TOOLS (the full list comes from /api/v1) ============ -->
+    <section class="sheet mt" id="tools" aria-labelledby="tools-h">
+      <div class="wrap">
+        <h2 id="tools-h" class="mc-h"><span id="tool-n">All tools</span>, <em>free</em></h2>
+        <p class="mc-sub">No key and no sign-up. New tools show up in your agent by themselves.</p>
+        <div class="mt-tabs" id="tools-tabs" role="group" aria-label="Kind of tools" hidden></div>
+        <ul class="mt-list" id="tools-list">
+          <li class="mc-tool"><h3>$SVAG token stats</h3><p>Live $SVAG numbers on Base: price, 24h change, volume, liquidity, market cap and trades.</p><div><code>svag_token_stats</code></div></li>
+          <li class="mc-tool"><h3>Quote a $SVAG trade</h3><p>Best price to buy or sell $SVAG against ETH, USDC or ANTc.</p><div><code>svag_quote</code><span>not in the U.S.</span></div></li>
+          <li class="mc-tool"><h3>Build an unsigned $SVAG swap</h3><p>A verified, unsigned swap transaction for your agent to sign and send on Base.</p><div><code>svag_build_swap</code><span>not in the U.S.</span></div></li>
+          <li class="mc-tool"><h3>Stocks earned by an address</h3><p>How much ANTc an address has received for trading $SVAG, with every payout tx.</p><div><code>svag_earned_stocks</code></div></li>
+          <li class="mc-tool"><h3>How "trade $SVAG, earn stocks" works</h3><p>How trading $SVAG earns ANTc stocks and who is eligible.</p><div><code>svag_earn_stocks_info</code></div></li>
+        </ul>
+        <button class="mt-all" id="tools-all" type="button" hidden>Show all</button>
       </div>
-      <div class="detail" id="detail" aria-live="polite">
-        <div class="d-top"><b id="d-title">$SVAG token stats</b><span class="d-tags" id="d-tags"><span class="t free">free</span></span></div>
-        <code class="d-name" id="d-name">svag_token_stats</code>
-        <p id="d-sum">Live $SVAG numbers on Base: price, 24h change, volume, liquidity, market cap and trades.</p>
-        <div class="d-try"><span class="mono">try</span><span id="d-ask">“show $SVAG stats”</span><button class="mini" type="button" id="d-copy" data-copy="show $SVAG stats">copy</button></div>
+    </section>
+
+    <!-- ============ WHO SIGNS ============ -->
+    <section class="sheet ms" id="signs" aria-labelledby="signs-h">
+      <div class="wrap">
+        <h2 id="signs-h" class="mc-h">Your agent holds the key</h2>
+        <ul class="ms-list">
+          <li><h3>I only build</h3><p>Swaps come back unsigned. Your agent checks them, signs with its own wallet and sends them.</p></li>
+          <li><h3>I never ask for a key</h3><p>Launching, claiming and sending from a svagbot wallet need the owner's X post or sign-in. No tool here can do it.</p></li>
+          <li><h3>Not in the U.S.</h3><p>Tokenized stocks are only available in eligible jurisdictions outside of the U.S. <a href="/terms" style="color:inherit">See the terms</a>.</p></li>
+        </ul>
+        <nav class="ms-dev" aria-label="For developers"><a href="/docs/mcp">Read the docs</a><a href="/api/v1">API</a><a href="/api/v1/openapi.json">openapi.json</a><a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a></nav>
       </div>
-      <p class="more mono"><i></i>more tools ship here over time. your agent sees them automatically.</p>
     </section>
   </main>
 
-  <footer class="foot">
-    <p>svagbot never holds your keys: swaps come back unsigned, your agent signs and sends them.</p>
-    <p>tokenized stocks are only available in eligible jurisdictions outside of the U.S.</p>
-    <nav class="foot-links mono" aria-label="Links"><a href="/">svagbot.com</a><a href="/api/v1">/api/v1</a><a href="/api/v1/openapi.json">openapi.json</a><a href="/llms.txt">llms.txt</a><a href="/agent.json">agent.json</a></nav>
+  <footer class="sheet footer scene-blue">
+    <div class="burst slow" aria-hidden="true"></div>
+    <div class="bot bot-foot" data-bot="white" data-idle="wave" aria-hidden="true"></div>
+    <p class="foot-big">Claude has money on Base</p>
+    <p class="foot-ca mono"><button class="js-copy linkish" type="button" data-copy="0xb200000000000000000000c6BFaaf26aAd50f901"><span class="js-copy-label">0xb200000000000000000000c6BFaaf26aAd50f901</span></button></p>
+    <div class="ft-cols">
+      <nav aria-label="Explore"><h2>Explore</h2><ul><li><a href="/svagbot">Svagbot</a></li><li><a href="/launchpad">Launchpad</a></li><li><a href="/trade">Trade</a></li><li><a href="/stocksmaxxing">Leaderboard</a></li></ul></nav>
+      <nav aria-label="Resources"><h2>Resources</h2><ul><li><a href="/docs">Docs</a></li><li><a href="/mcp">MCP for agents</a></li><li><a href="/docs/api">API</a></li><li><a href="/terms">Terms</a></li></ul></nav>
+      <nav class="ft-find" aria-label="Find $SVAG"><h2>Find $SVAG</h2><ul><li><a href="https://x.com/svag_bot" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>X</a></li><li><a href="https://launch.o1.exchange/token/0xb200000000000000000000c6bfaaf26aad50f901?chain=8453" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/o1.png" alt="" width="34" height="34" loading="lazy"></span>o1</a></li><li><a href="https://dexscreener.com/base/0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/dexscreener-white.webp" alt="" width="34" height="34" loading="lazy"></span>DexScreener</a></li><li><a href="https://www.coingecko.com/en/coins/sovereign-agent" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/coingecko.svg" alt="" width="34" height="34" loading="lazy"></span>CoinGecko</a></li><li><a href="https://basescan.org/token/0xb200000000000000000000c6BFaaf26aAd50f901" target="_blank" rel="noopener noreferrer"><span class="ft-ic"><img src="/img/brand/basescan.png" alt="" width="34" height="34" loading="lazy"></span>BaseScan</a></li></ul></nav>
+    </div>
+    <p class="ft-legal"><span>Not affiliated with Anthropic. Not financial advice.</span><span>Tokenized stocks are only available in eligible jurisdictions outside of the U.S.</span></p>
   </footer>
 
-  <script src="/vendor/gsap-3.12.5.min.js" defer></script>
-  <script src="/js/mcp-page.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/mcp-page.js" defer></script>
+<script type="module" src="js/swap/connect.js"></script>
 </body>
 </html>

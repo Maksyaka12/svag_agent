@@ -1,0 +1,45 @@
+/* Leaderboard, new look (31.12.2026): on /stocksmaxxing, / and /trade. Structure and lists stay in site.css, this file only restyles them. */
+.sboard-sec { color: #fff; padding: 104px 0 100px; background: radial-gradient(860px 620px at 30% 66%, #2A5CFF 0, rgba(28,70,255,.55) 42%, transparent 76%), linear-gradient(180deg, #0A1C7E 0, #0A1A74 100%); }
+body[data-page="leaderboard"] .sboard-sec { padding-top: 124px; }
+.sboard-sec .tz-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s; }
+.sboard-sec.is-3d .tz-cv { opacity: 1; }
+
+@media (min-width: 1024px) { .sboard-sec .wrap.sboard { max-width: 1280px; } }
+@media (min-width: 1600px) { .sboard-sec .wrap.sboard { max-width: 1400px; } }
+
+/* title + totals */
+.lb-head .lb-title { line-height: .94; letter-spacing: -.045em; }
+.lb-head .lb-t1, .lb-head .lb-t2 { font-size: clamp(42px, 11.6vw, 92px); text-shadow: none; animation: none; }
+.lb-head .lb-t2 { background: none; -webkit-text-fill-color: currentColor; color: var(--lime); }
+.lb-head .lb-strip { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+.lb-head .lb-strip::before, .lb-head .lb-strip::after { display: none; }
+.lb-head .lb-s + .lb-s { border-left: 1px solid rgba(255,255,255,.18); }
+.lb-head .lb-s b { color: #fff; font-size: clamp(25px, 3vw, 42px); letter-spacing: -.045em; }
+.lb-head .lb-s .mono { font: 500 clamp(12.5px, 1.05vw, 15px)/1.3 var(--sans); letter-spacing: -.005em; text-transform: none; color: #C6D3FF; white-space: nowrap; }
+.lb-head .lb-ico { display: none; }
+
+/* podium: open 3D scene, the flat one only when there is no WebGL */
+.lb-stage { border: 0; background: none; border-radius: 0; overflow: visible; min-height: 330px; cursor: pointer; }
+.lb-stage::before, .lb-stage::after { display: none; }
+.sboard-sec:not(.is-flat) .lb-stage .podium { visibility: hidden; }
+
+/* board */
+.lb-board-h { margin-bottom: 12px; }
+.lb-board .sb-tabs { background: rgba(5,14,66,.55); border: 0; padding: 5px; gap: 2px; }
+.lb-board .sb-tabs button { font: 600 14px/1 var(--sans); letter-spacing: -.01em; text-transform: none; padding: 11px 15px; color: #D3DDFF; }
+.lb-board .sb-tabs button::first-letter { text-transform: uppercase; }
+.lb-board .sb-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); }
+.lb-board-h .sb-live { background: none; border: 0; padding: 0; font: 600 14px/1 var(--sans); letter-spacing: -.01em; text-transform: none; color: #fff; }
+.lb-board-h .sb-live.is-tick { background: none; }
+.lb-board .sb-panel, #sb-top { border: 0; border-radius: 28px; padding: 18px 10px 12px 18px; background: #07124A; box-shadow: 0 34px 80px rgba(0,8,70,.45), 0 2px 0 rgba(255,255,255,.1) inset; }
+.sb-cap { font: 500 13px/1.2 var(--sans); letter-spacing: 0; text-transform: none; color: #A9B8F2; }
+.sb-cap span::first-letter { text-transform: uppercase; }
+.sb-list li { border: 0; border-radius: 18px; background: #0E1C62; padding: 11px 14px 11px 11px; }
+#sb-top-list li:nth-child(-n+3) { background: #13258A; box-shadow: none; padding: 12px 14px 12px 11px; }
+.sb-who a { font: 600 15px/1.25 var(--sans); letter-spacing: -.01em; } .sb-who small { font-size: 12.5px; color: #A9B8F2; }
+.sb-amt, #sb-top-list li:nth-child(1) .sb-amt { font: 600 17px/1.1 var(--sans); letter-spacing: -.025em; color: var(--lime); font-variant-numeric: tabular-nums; }
+.sb-amt small { font: 500 12px/1 var(--sans); letter-spacing: 0; color: #A9B8F2; }
+.sb-src { font-size: 13px; color: #C6D3FF; }
+@media (min-width: 1024px) { .lb-head { align-items: flex-end; } .lb-main { margin-top: 26px; gap: 28px; } .lb-stage { min-height: 520px; } }
+@media (max-width: 1023px) { .lb-stage { min-height: min(88vw, 480px); } }
+@media (max-width: 520px) { .lb-board .sb-tabs button { font-size: 13px; padding: 10px 11px; } .lb-board-h .sb-live { display: none; } .lb-board .sb-tabs { width: 100%; justify-content: space-between; } }

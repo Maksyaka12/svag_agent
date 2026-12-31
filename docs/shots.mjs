@@ -23,11 +23,11 @@ const form = (o) => `(()=>{const v=${JSON.stringify(o)};for(const k in v){const 
 export const SHOTS = {
   menu: { url: '/', wait: 4000, dpr: 2, el: '.nav-pill', nav: 1, pins: ['.nav-sb', '.nav-lp', '.nav-center [data-pg="trade"]', '.nav-center [data-pg="leaderboard"]', '.nav-cta', '.nav-docs'] },
   hero: { url: '/', wait: 5000, w: 1280, h: 640, vp: 1, el: '#top', max: 640 },
-  check: { url: '/', wait: 5000, el: '.check-grid', pad: 24 },
+  check: { url: '/', wait: 5000, el: '.fk-grid', prep: "document.querySelector('#check').scrollIntoView({behavior:'instant'})", after: 5000 },
   born: { url: SVAG, wait: 8000, el: '.tk-born' },
-  bonus: { url: '/trade', wait: 7000, h: 1500, vp: 1, el: '.swapz-side > :first-child' },
-  claudemax: { url: '/trade', wait: 7000, h: 1500, vp: 1, el: '.cm-ticket', pad: 14 },
-  swap: { url: '/trade', wait: 7000, h: 1500, vp: 1, el: '#swap-card', pins: ['.sw-ca', '.sw-pick', '.sw-flip', '#sw-slip-auto', '.sw-details>', '#sw-ack', '#sw-btn>'] },
+  bonus: { url: '/trade', wait: 6000, el: '.tzh-more', after: 3000, prep: "document.querySelector('.tzh-two').scrollIntoView({behavior:'instant'})" },
+  claudemax: { url: '/trade', wait: 6000, el: '.tzh-win' },
+  swap: { url: '/trade', wait: 7000, h: 1500, vp: 1, el: '#swap-card', pins: ['.sw-ca', '.sw-pick', '.sw-flip', '#sw-ack', '#sw-btn>', '#sw-slip-auto'] },
   totals: { url: '/stocksmaxxing', wait: 8000, el: '.lb-strip' },
   earners: { pad: 14, url: '/stocksmaxxing', wait: 8000, el: '.lb-board', pins: ['#sb-tab-top', '#sb-tab-feed', '#sb-tab-win'] },
   payouts: { pad: 14, url: '/stocksmaxxing', wait: 8000, prep: "document.querySelector('#sb-tab-feed').click()", el: '.lb-board' },
@@ -52,7 +52,7 @@ export const SHOTS = {
   economy: { url: SVAG + '#economy', wait: 8000, el: '.eco-pie' },
   burns: { url: SVAG + '#burn', wait: 9000, el: '[data-pane="burn"]', max: 430, pad: 14 },
   dividends: { url: SVAG + '#dividends', wait: 9000, el: '[data-pane="div"]', max: 470, pad: 14 },
-  mcp: { url: '/mcp-page.html', wait: 5000, el: '.install', pad: 28, prep: "(()=>{const k=[...document.querySelector('.install').children],l=k.filter(e=>e.matches('.step-label'));k.forEach((e,i)=>{if(i<k.indexOf(l[0])||i>=k.indexOf(l[2]))e.style.display='none'});l[0].style.marginTop=0})()" },
+  mcp: { url: '/mcp-page.html', wait: 5000, el: '#install' },
 };
 const want = process.argv.slice(2), names = Object.keys(SHOTS).filter((n) => !want.length || want.includes(n));
 let bad = 0;   // one browser per lane: a tab in the background never paints, its screenshot would hang

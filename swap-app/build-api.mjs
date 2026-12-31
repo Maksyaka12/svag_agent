@@ -5,7 +5,8 @@ import fs from 'node:fs';
 // words of the site for /about: FAQ (svagbot page) + story (home). Read from the pages, so the API never says something else
 const page = (f) => fs.readFileSync(new URL('../site/' + f, import.meta.url), 'utf8'), clean = (h) => h.replace(/<a [^>]*basescan[^>]*>[^<]*<\/a>/g, '').replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;/g, "'").replace(/\s+/g, ' ').trim();
 const faq = [...page('svagbot.html').matchAll(/<details class="faq[^>]*><summary>(.*?)<\/summary><p>(.*?)<\/p>/gs)].map((m) => ({ q: clean(m[1]), a: clean(m[2]) }));
-const story = [...page('index.html').matchAll(/<li><p class="date mono">(.*?)<\/p><p>(.*?)<\/p><\/li>/gs)].map((m) => ({ when: clean(m[1]), what: clean(m[2]) }));
+const day = (d) => d.slice(0, 10).split('-').reverse().join('.') + (d[10] === 'T' ? ' · ' + d.slice(11, 16) + ' UTC' : '');
+const story = [...page('index.html').matchAll(/<time datetime="([^"]+)">[^<]*<\/time><p>(.*?)<\/p>/gs)].map((m) => ({ when: day(m[1]), what: clean(m[2]) }));
 if (faq.length < 5 || story.length < 3) throw new Error('FAQ or story not found on the pages');
 fs.writeFileSync(new URL('./api/site-text.json', import.meta.url), JSON.stringify({ faq, story }, null, 1));
 const { llms } = await import('./api/llms.mjs');

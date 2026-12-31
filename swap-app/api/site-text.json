@@ -32,19 +32,19 @@
  "story": [
   {
    "when": "23.11.2026",
-   "what": "the agent reads the o1 Launchpad docs and opens its own wallet on Base."
+   "what": "Claude reads the o1 Launchpad docs and opens its own wallet on Base."
   },
   {
    "when": "24.11.2026 · 11:47 UTC",
-   "what": "$SVAG launches from Claude's wallet in block 61652329."
+   "what": "$SVAG launches from that wallet in block 61652329."
   },
   {
    "when": "25.11.2026",
-   "what": "the lead agent hires a team of agents to run the token and its finances."
+   "what": "The lead agent hires a team to run the token and its finances."
   },
   {
    "when": "25.11.2026",
-   "what": "the dev agent ships this page. the robots learn to blink."
+   "what": "The dev agent ships this page. The robots learn to blink."
   }
  ]
 }

@@ -19,7 +19,7 @@
 /* the two main products */
 .nav-main { display: flex; align-items: center; gap: 4px; padding-right: 8px; margin-right: 4px; border-right: 1px solid rgba(255,255,255,.18); }
 .nav-feat { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 6px; border-radius: 9px; text-decoration: none; white-space: nowrap;
-  font: 800 15px/1 Inter, system-ui, sans-serif; letter-spacing: -.01em; color: #fff; transition: background .2s, color .2s, box-shadow .2s; }
+  font: 700 15px/1 Inter, system-ui, sans-serif; letter-spacing: -.01em; color: #fff; transition: background .2s, color .2s, box-shadow .2s; }
 .nav-sb img { width: 26px; height: 26px; border-radius: 7px; background: #fff; }
 .nav-sb:hover { background: rgba(255,255,255,.12); }
 .nav-lp { padding-left: 12px; color: var(--ink); background: var(--lime); }
@@ -42,7 +42,7 @@
 
 /* connect: a white button with a wallet icon, so it reads as "sign in" */
 .nav .nav-cta { margin: 0; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px 0 12px; border-radius: 10px; background: #fff; color: var(--pilltext);
-  font: 800 15px/1 Inter, system-ui, sans-serif; letter-spacing: -.01em; text-transform: none; text-decoration: none; white-space: nowrap; transition: background .2s; }
+  font: 700 15px/1 Inter, system-ui, sans-serif; letter-spacing: -.01em; text-transform: none; text-decoration: none; white-space: nowrap; transition: background .2s; }
 .nav .nav-cta::before { content: ""; width: 18px; height: 18px; background: url("../img/ui/wallet.svg") center/contain no-repeat; flex: none; }
 .nav .nav-cta:hover { background: #DDE6FF; transform: none; }
 .nav a.nav-cta.is-on { background: rgba(255,255,255,.12); color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); padding-left: 10px; }
