@@ -100,7 +100,7 @@
     group('.lpf-tabs', 'kind', 'data-kind'); group('.lpf-sort', 'sort', 'data-sort');
     $$('.lpf-view button').forEach(function (b) { b.addEventListener('click', function () {
       $$('.lpf-view button').forEach(function (x) { x.classList.toggle('on', x === b); }); grid.setAttribute('data-view', b.getAttribute('data-view')); }); });
-    // own dropdowns (the browser's <select> list ignored our design): button + list, mouse, touch and keyboard
+    // own dropdowns (the browser's <select> list cannot be styled): button + list, mouse, touch and keyboard
     var dds = [], dropdown = function (key, first, change) {
       var root = $('[data-dd="' + key + '"]'), name = root.getAttribute('data-dd-label'), items = [], val = '', sig = '';
       root.innerHTML = '<button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false"></button><ul class="dd-l" role="listbox" hidden></ul>';

@@ -1,4 +1,4 @@
-// $SVAG holder dividends: the LIVE run as a resumable list of steps ("it must always finish").
+// $SVAG holder dividends: the LIVE run as a resumable list of steps.
 // claim every currency → swap to ANTc → 30% buy + burn $SVAG · 50% payout wallet → holders · 20% infrastructure.
 //
 // Why it cannot lose money or pay twice:

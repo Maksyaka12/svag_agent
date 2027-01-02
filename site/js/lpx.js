@@ -1,4 +1,4 @@
-/* launchpad hero picture ("prettier, like it really happens"): the mascot on the left, a small
+/* launchpad hero picture: the mascot on the left, a small
    X conversation on the right that plays in a loop: the post pops in and types itself → svagbot thinks (steps + bar)
    → the reply pops in with the token card and "live". The mascot reacts at each step. Two real launches take turns:
    Saint Blocky (Claude's idea) and Agentic Era (your idea). Reduced motion → the finished first scene, still. */
