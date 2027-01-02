@@ -1,4 +1,4 @@
-// Swap card on a launchpad token page (svagbot.com/token.html, 19.12.2026): buy / sell any token launched through
+// Swap card on a launchpad token page (svagbot.com/token.html): buy / sell any token launched through
 // @svag_bot against ETH. Same safety path as the $SVAG swap zone: KyberSwap + LI.FI best route, S1-verified calldata,
 // eth_simulateV1 from the user's wallet before the prompt, exact approvals, site Builder Code on every tx (wallet.js).
 // Which token = the page's token, checked here against o1: it must be an o1 launch whose integrator (our cut) is the
@@ -19,7 +19,7 @@ const eq = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 
 /** is this an o1 launch made through @svag_bot? → { sym, addr, dec } or null */
 export async function launchpadToken(ca) {
-  // shared helper (js/launches-src.js): public o1 API, our keyed proxy on 429 (20.12)
+  // shared helper (js/launches-src.js): public o1 API, our keyed proxy on 429
   let j = null;
   if (window.o1Token) j = await window.o1Token(ca);
   else { const r = await fetch('https://api.launch.o1.exchange/v1/tokens/8453/' + ca, { signal: AbortSignal.timeout(8000) }); j = r.ok ? await r.json() : null; }
@@ -239,7 +239,7 @@ export function mount(card, tok) {
 async function boot(ca) {
   const card = $('[data-tswap]'); if (!card || card.dataset.live) return;
   const tok = await launchpadToken(ca).catch(() => null);
-  // 21.12: o1 busy (429) is not 'not live': try again a few times before saying so
+  // o1 busy (429) is not 'not live': try again a few times before saying so
   if (!tok) { const m = $('[data-tks-msg]', card); const n = +(card.dataset.tries || 0); if (n < 3) { card.dataset.tries = n + 1; if (m) m.textContent = 'loading the pool…'; setTimeout(() => boot(ca), 4000 * (n + 1)); return; } if (m) m.textContent = 'swap opens once this token is live on o1'; return; }
   card.dataset.live = '1'; mount(card, tok);
 }

@@ -1,4 +1,4 @@
-/* Home, fake check (31.12.2026): one real robot with the shield, four blue copies behind. set('ok' | 'bad' | '') plays the result. */
+/* Home, fake check: one real robot with the shield, four blue copies behind. set('ok' | 'bad' | '') plays the result. */
 import { THREE, PI, RM, cl, robot, stage } from './scene-kit.js';
 function shield() {
   const s = new THREE.Shape(); s.moveTo(0, 30); s.lineTo(23, 21); s.quadraticCurveTo(24, -14, 0, -30); s.quadraticCurveTo(-24, -14, -23, 21); s.closePath();

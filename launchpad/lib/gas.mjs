@@ -1,4 +1,4 @@
-// 24.12.2026: the launch funding wallet. It pays the gas of Clanker launches made through @svag_bot, so a launch there is
+// the launch funding wallet. It pays the gas of Clanker launches made through @svag_bot, so a launch there is
 // free for the person: this wallet sends the launch transaction, the person's svagbot wallet is written in the token as creator and
 // fee recipient. It can do nothing else: one target (Clanker's factory), value 0, a gas cost cap. Key only in CLANKER_GAS_PRIVATE_KEY.
 import { keccak256 } from 'viem';

@@ -273,7 +273,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 @keyframes hlpIn { from { opacity: 0; transform: translateY(14px) scale(.96); } }
 .hlp-grid .tile:nth-child(n+5) { display: none; }
 
-/* ---------- svagbot page v2: one blue flow ---------- */
+/* ---------- svagbot page: one blue flow ---------- */
 .xlogo { width: 1em; height: 1em; fill: currentColor; display: inline-block; vertical-align: -.12em; }
 .sb { position: relative; padding: 120px 0 90px; }
 .sb .wrap { position: relative; z-index: 2; }
@@ -331,7 +331,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .rp-foot { margin: auto 2px 0; padding-top: 12px; display: flex; justify-content: space-between; font-size: 10px; color: #71767B; }
 .rp-foot b { color: var(--lime); } .rp-foot a { color: #1D9BF0; text-decoration: none; }
 
-/* ---- launchpad v2 (19.12): title + $SVAG burn card + 4 stats ---- */
+/* ---- launchpad: title + $SVAG burn card + 4 stats ---- */
 .lp-hero { padding: 130px 0 60px; }
 .lp-head { align-items: center; gap: 40px; }
 @media (min-width: 960px) { .lp-head { grid-template-columns: 1.1fr .9fr; } }
@@ -365,7 +365,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .lp-note:empty { display: none; }
 .tile-o1 { font-size: 10px; color: var(--base); text-decoration: none; margin-left: auto; }
 
-/* ---- token page v2 (19.12): o1-like ---- */
+/* ---- token page: o1-like ---- */
 @media (min-width: 1000px) { .tk-grid { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
 .tk-id { flex-wrap: wrap; }
 .tk-idtxt { flex: 1; min-width: 220px; }
@@ -441,7 +441,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
   .tks-quick { flex-wrap: wrap; } .tks-quick button { flex: 1 1 40%; }
 }
 
-/* ---- svag bot v3 (19.12 evening): top-up step, launch options, my wallet ---- */
+/* ---- svag bot v3 : top-up step, launch options, my wallet ---- */
 .step-topup { font: 800 22px/1 var(--mono); color: #fff; background: rgba(182,245,105,.14); border: 1px dashed rgba(182,245,105,.6); padding: 14px 18px; border-radius: 16px; animation: topup 2.4s ease-in-out infinite; }
 .step-topup b { color: var(--lime); }
 @keyframes topup { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
@@ -525,7 +525,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .ch-soon p { margin: 0 0 8px; color: rgba(0,0,0,.65); }
 .ch-soon p a { color: var(--blue, #0052FF); font-weight: 700; }
 .ch { position: relative; }
-/* svag bot v4: one screen, setup steps left, X thread right */
+/* svag bot: one screen, setup steps left, X thread right */
 .sb-one { display: grid; gap: 40px; align-items: start; padding-top: 140px; padding-bottom: 40px; }
 @media (min-width: 980px) { .sb-one { grid-template-columns: 1.05fr .95fr; gap: 56px; } }
 .sb-one .pg-h1 { margin-bottom: 14px; }
@@ -642,7 +642,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 @keyframes orbPulse { 0%, 100% { transform: scale(.85); opacity: .7; } 50% { transform: scale(1.1); opacity: 1; } }
 @keyframes orbEat { 0%, 100% { transform: translateY(0) scale(1); } 45% { transform: translateY(-8px) scale(1.04); } 55% { transform: translateY(0) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .orb-c, .orb-bot, .orb-glow, .orb-ring { animation: none !important; } .orb-c { opacity: 1; transform: rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a))); } }
-/* token page v3: full width, compact header */
+/* token page: full width, compact header */
 @media (min-width: 980px) { .tk-grid { grid-template-columns: minmax(0, 1fr) 400px; } }
 .tk-id { flex-wrap: nowrap; gap: 14px; align-items: center; }
 .tk-id img { width: 56px; height: 56px; border-radius: 16px; }
@@ -658,7 +658,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .lp-grid .tile-name b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lp-grid .tile-name span { display: block; margin-top: 2px; }
 .lp-grid .tile-nums { gap: 6px; }
-/* launchpad v4: title in house style, o1 link, agent panel with lines out to new tokens */
+/* launchpad: title in house style, o1 link, agent panel with lines out to new tokens */
 .lp2-h1 { white-space: normal; font-size: clamp(44px, 5.6vw, 88px); text-transform: none; letter-spacing: -.03em; margin-bottom: 16px; }
 .o1-link { display: inline-flex; align-items: center; gap: 6px; color: #fff; font-weight: 700; text-decoration: underline; text-decoration-color: rgba(255,255,255,.35); text-underline-offset: 4px; white-space: nowrap; }
 .o1-link:hover { text-decoration-color: var(--lime); }
@@ -692,7 +692,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 @keyframes lpvRing { from { transform: scale(.9); opacity: .9; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes lpvLive { 70% { box-shadow: 0 0 0 7px rgba(182,245,105,0); } 100% { box-shadow: 0 0 0 0 rgba(182,245,105,0); } }
 @media (prefers-reduced-motion: reduce) { .lpv-l { animation: none; stroke-dashoffset: 0; opacity: .5; } .lpv-c { animation: none; transform: none; } .lpv-t em { animation: none; opacity: 1; } .lpv-dot, .lpv-ring { display: none; } .lpv-core { animation: none; } }
-/* launchpad v4: o1-like filter bar, views, pinned $SVAG */
+/* launchpad: o1-like filter bar, views, pinned $SVAG */
 .lpf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 22px; position: sticky; top: 74px; z-index: 6; padding: 10px 12px; border-radius: 20px; background: rgba(7,12,32,.82); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.08); }
 .lpf-tabs { display: flex; gap: 18px; padding-left: 6px; }
 .lpf-tabs button { background: none; border: 0; color: rgba(255,255,255,.45); font: 500 22px var(--sans); letter-spacing: -.02em; cursor: pointer; padding: 0; transition: color .2s; }
@@ -733,7 +733,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 @media (min-width: 1200px) { .lpf .lp-search { flex: 0 1 190px; } .lpf { flex-wrap: nowrap; } .lpf-right { flex-wrap: nowrap; } }
 .lpf-sort button { white-space: nowrap; } @media (max-width: 760px) { .lpf-sort { overflow-x: auto; max-width: 100%; } }
 .lpf-sort button { flex-shrink: 0; }
-/* token page v4 (19.12): o1-style header, KPIs, tabs (transactions / holders / fees / burn / dividends / staking) */
+/* token page: o1-style header, KPIs, tabs (transactions / holders / fees / burn / dividends / staking) */
 .tk-id { flex-wrap: wrap; row-gap: 12px; }
 .tk-idtxt { flex: 1; min-width: 0; }
 .tk-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; align-items: center; }
@@ -801,7 +801,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .tk-claimbox[hidden], .tk-pane[hidden] { display: none; }
 @media (max-width: 600px) { .tk-links { width: auto; } }
 .tk-split tr.zero td { color: rgba(255,255,255,.4); } .tk-split td.mono { font-size: 10px; color: rgba(255,255,255,.5); } .tk-split tr.total td { font-weight: 700; border-top: 1px solid rgba(255,255,255,.18); }
-/* token chart v2 (19.12): interactive, timeframes, axes, hover */
+/* token chart: interactive, timeframes, axes, hover */
 .tk-chart { padding: 14px 0 0 14px; }
 .tk-chart svg { display: block; width: 100%; height: 280px; cursor: crosshair; touch-action: pan-y; }
 .tk-chart svg .ax { fill: rgba(255,255,255,.45); font-size: 10px; font-family: var(--mono); }
@@ -828,7 +828,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .lp2-stat-p .tk-pop { top: calc(100% + 10px); bottom: auto; right: 0; text-transform: none; letter-spacing: 0; font-family: Inter, sans-serif; }
 .lp2-stat-p .tk-pop:not([hidden]) { display: block; }
 .lp2-stat-p .tk-pop { top: auto; bottom: calc(100% + 10px); }
-/* scrollbars in house style (19.12): thin, rounded, no arrows */
+/* scrollbars in house style: thin, rounded, no arrows */
 @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.22) transparent; } }
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
@@ -838,7 +838,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 ::-webkit-scrollbar-corner { background: transparent; }
 .tk-swap ::-webkit-scrollbar-thumb { background: rgba(10,11,13,.2); background-clip: padding-box; }
 .tk-more[hidden] { display: none; }
-/* launchpad: hero melts into the token list, one continuous page (19.12) */
+/* launchpad: hero melts into the token list, one continuous page */
 .lp2 { position: relative; padding-bottom: 150px; }
 .lp2 > .wrap { position: relative; z-index: 3; }
 .lp2-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 460px; z-index: 2; pointer-events: none;
@@ -847,7 +847,7 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .lp2-stat-p:first-child .tk-pop { right: auto; left: 0; }
 .lp2-stat-p > span { justify-content: space-between; }
 .lp2-stat-p > span { white-space: nowrap; gap: 8px; } .lp2-stat-p > span .tk-i { flex: none; }
-/* header link pills: smaller (19.12) */
+/* header link pills: smaller */
 .tk-links { gap: 5px; align-self: flex-start; }
 .tk-lnk { font-size: 11px; padding: 4px 9px 4px 4px; gap: 6px; font-weight: 700; }
 .tk-lnk svg, .tk-lnk img { width: 16px; height: 16px; border-radius: 4px; flex: none; }
@@ -859,22 +859,22 @@ body[data-page="leaderboard"] .sboard-sec { padding-top: 130px; }
 .tk-links .tk-lnk { flex: none; padding: 3px 9px 3px 3px; gap: 6px; font-size: 11px; line-height: 1; border: 1px solid rgba(255,255,255,.1); text-align: left; height: 26px; }
 .tk-links .tk-lnk img, .tk-links .tk-lnk svg { width: 18px; height: 18px; border-radius: 5px; }
 @media (max-width: 600px) { .tk-links .tk-lnk { padding: 3px; } }
-/* brand logos: same rounded square for o1, DexScreener, BaseScan (19.12) */
+/* brand logos: same rounded square for o1, DexScreener, BaseScan */
 .lg { display: inline-grid; place-items: center; flex: none; width: 18px; height: 18px; border-radius: 5px; overflow: hidden; background: #000; vertical-align: middle; }
 .lg img { width: 100% !important; height: 100% !important; object-fit: cover; border-radius: 0 !important; }
 .lg-o1 { background: #1b1b1b; } .lg-o1 img { transform: scale(1.4); }
 .lg-scan { background: #fff; } .lg-scan img { transform: scale(.82); }
 .o1logo.lg { width: 20px; height: 20px; vertical-align: -4px; }
 .lg { border-radius: 50%; }
-/* header chips: one size, same as the copy-contract chip (19.12) */
+/* header chips: one size, same as the copy-contract chip */
 .tk-chips > * { box-sizing: border-box; height: 26px; display: inline-flex; align-items: center; padding: 0 10px; line-height: 1; border: 1px solid transparent; font-size: 11px; }
 .tk-chips > .tk-ca { border-color: rgba(255,255,255,.2); font-size: 10px; }
 .tk-chips .tk-chip img { width: 15px; height: 15px; }
 .tk-chip[data-chip="pair"]::before { font-size: 11px; }
-/* external-link arrow on o1 / DexScreener / BaseScan pills (19.12) */
+/* external-link arrow on o1 / DexScreener / BaseScan pills */
 .tk-links .tk-lnk::after { content: "↗"; font-size: 11px; opacity: .55; margin-left: -1px; transition: opacity .15s, transform .15s; }
 .tk-links .tk-lnk:hover::after { opacity: 1; transform: translate(1px, -1px); }
-/* site-wide connect wallet (wallet or X login, 19.12) */
+/* site-wide connect wallet (wallet or X login) */
 a.nav-cta.is-on { display: inline-flex; align-items: center; gap: 7px; background: rgba(255,255,255,.1); color: #fff; box-shadow: inset 0 0 0 1px rgba(182,245,105,.6); }
 a.nav-cta.is-on::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 3px rgba(182,245,105,.25); }
 a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
@@ -884,7 +884,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .nav-menu-i { all: unset; cursor: pointer; padding: 9px 10px; border-radius: 10px; font: 700 13px/1.2 inherit; font-family: inherit; color: #fff; }
 .nav-menu-i:hover { background: rgba(255,255,255,.08); }
 .nav-menu-i.bad { color: #FF8A73; }
-/* swap card: max slippage + trade details, like o1 (19.12) */
+/* swap card: max slippage + trade details, like o1 */
 .tks-set { margin: 10px 0 12px; border-radius: 16px; background: #F1F3F7; padding: 10px 12px; }
 .tks-slip { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; font-weight: 700; color: var(--ink); }
 .tks-i { display: inline-grid; place-items: center; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(10,11,13,.35); font: 700 9px/1 inherit; font-style: normal; color: rgba(10,11,13,.55); cursor: help; margin-left: 4px; vertical-align: 1px; }
@@ -902,7 +902,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .tks-det div { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
 .tks-det dt { color: rgba(10,11,13,.55); } .tks-det dd { margin: 0; font-weight: 700; color: var(--ink); text-align: right; }
 
-/* ===== launchpad hero v5 (20.12.2026): compact and calm like o1, in our colours; right = live "launching from X" panel ===== */
+/* ===== launchpad hero: compact and calm like o1, in our colours; right = live "launching from X" panel ===== */
 .lp5 { position: relative; padding: 112px 0 28px; color: #fff; overflow: hidden; }
 .lp5-glow { position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(700px 420px at 78% 30%, rgba(0,82,255,.38), transparent 70%), radial-gradient(600px 360px at 10% 0%, rgba(0,82,255,.22), transparent 70%); }
@@ -958,7 +958,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 }
 @media (max-width: 760px) { .lpf-right { min-width: 0; max-width: 100%; flex: 1 1 100%; } .lpf .lp-search { min-width: 0; } }
 
-/* launchpad hero, right side (20.12.2026, site style): a little film of the real launch from X (18.12.2026).
+/* launchpad hero, right side (site style): a little film of the real launch from X.
    The full robot stands on a stage, looks around; the post flies in, the robot eats it and cooks, a rocket takes off,
    @svag_bot's reply with Saint Blocky pops out. Fixed stage height, so the page never moves. js/lp-visual.js */
 .lps { position: relative; height: 520px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #0B2BA8 0%, #0A1F7A 55%, #08175C 100%); border: 1px solid rgba(255,255,255,.14); }
@@ -1026,14 +1026,14 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
   .lps-fx { bottom: 180px; }
 }
 @media (max-width: 560px) { .lps-rocket { margin-left: 70px; } }
-/* no top label; bigger robot (20.12) */
+/* no top label; bigger robot */
 .lps-card { top: 22px; }
 .lps-stand { width: 250px; margin-left: -125px; } .lps-bot { width: 250px; }
 .lps-fx { bottom: 230px; } .lps-rocket { margin-left: 120px; }
 @media (max-width: 560px) { .lps-card { top: 14px; } .lps-stand { width: 210px; margin-left: -105px; } .lps-bot { width: 210px; } .lps-fx { bottom: 210px; } .lps-rocket { margin-left: 86px; } }
 /* desktop: the stage is exactly as tall as the text column (title → stats) */
 @media (min-width: 1000px) { .lps { height: auto; min-height: 460px; align-self: stretch; } }
-/* svagbot page, right side (20.12.2026): the setup as a little film on the same stage as the launchpad.
+/* svagbot page, right side: the setup as a little film on the same stage as the launchpad.
    connect X → wallet appears → top up → all set, then a rocket. js/sb-scene.js */
 .sbs { height: 580px; }
 @media (min-width: 980px) { .sb-one .sbs { position: sticky; top: 110px; } }
@@ -1059,7 +1059,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .sbs .lps-stand { width: 220px; margin-left: -110px; } .sbs .lps-bot { width: 220px; }
 .sbs.done .lps-bot .r-all { animation: hop .8s var(--ease) 2; }
 @media (max-width: 560px) { .sbs { height: 600px; } .sbs-card { width: calc(100% - 24px); top: 14px; } .sbs .lps-stand { width: 190px; margin-left: -95px; } .sbs .lps-bot { width: 190px; } }
-/* launchpad hero, right side (20.12.2026): a static picture. Posts on X → the robot → tokens with our logo.
+/* launchpad hero, right side: a static picture. Posts on X → the robot → tokens with our logo.
    No tickers, no animation; same stage look as the rest of the site. */
 .lpi { position: relative; width: 100%; height: 460px; border-radius: 24px; overflow: hidden; background: linear-gradient(180deg, #0B2BA8 0%, #0A1F7A 55%, #08175C 100%); border: 1px solid rgba(255,255,255,.14); }
 @media (min-width: 1000px) { .lpi { height: auto; min-height: 440px; align-self: stretch; } }
@@ -1096,14 +1096,14 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
   .lpi-flow { display: none; }
   .lpi-coin.c1 { --s: 50px; left: 52%; } .lpi-coin.c2 { --s: 64px; left: 72%; } .lpi-coin.c3 { --s: 40px; left: 84%; top: 30%; } .lpi-coin.c4 { display: none; } .lpi-coin.c5 { --s: 30px; left: 88%; top: 50%; }
 }
-/* bigger robot, one-line posts (20.12) */
+/* bigger robot, one-line posts */
 .lpi-post { width: auto; white-space: nowrap; }
 .lpi-stand { left: 67%; width: 290px; margin-left: -145px; }
 .lpi-glow { left: 67%; }
 .lpi-coin.c4 { left: 44%; top: 27%; }
 @media (max-width: 560px) { .lpi-post { white-space: normal; width: 44%; } .lpi-stand { left: 68%; width: 200px; margin-left: -100px; } .lpi-glow { left: 68%; } }
 
-/* svagbot page (20.12.2026): what it is + the cabinet window. Site style: blue scene, white cards, lime accents,
+/* svagbot page: what it is + the cabinet window. Site style: blue scene, white cards, lime accents,
    the pixel robot. Steps stay readable all the time; step 1 is marked "start here" until it's done. js/cabinet.js */
 .cbh { display: grid; gap: 40px; align-items: stretch; padding-top: 112px; padding-bottom: 20px; }
 @media (min-width: 1000px) { .cbh { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; } }
@@ -1166,7 +1166,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .cb-ghost .bot { width: 64px; flex: none; }
 .cb-ghost b { font-size: 17px; } .cb-ghost p { margin: 4px 0 0; font-size: 14px; color: rgba(255,255,255,.72); line-height: 1.45; }
 @media (max-width: 560px) { .cbh-art { min-height: 300px; } .cbh-stand { width: 180px; margin-left: -90px; bottom: 40px; } .cbh .lpi-floor { height: 60px; } }
-/* svagbot page = one terminal (20.12): intro + mascot + setup + tokens all inside .cb */
+/* svagbot page = one terminal: intro + mascot + setup + tokens all inside .cb */
 .cb-top { padding-top: 104px; }
 .cb-intro { display: grid; gap: 24px; align-items: stretch; margin-bottom: 26px; }
 @media (min-width: 980px) { .cb-intro { grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 28px; } }
@@ -1180,7 +1180,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 @media (max-width: 979px) { .cb-intro .cbh-art { min-height: 300px; } }
 @media (max-width: 560px) { .cb { padding: 0 12px 12px; } .cb-bar { margin: 0 -12px 14px; padding: 12px; } .cb-intro .cbh-stand { width: 180px; margin-left: -90px; } }
 .cb-intro .cbh-chip.c-x { left: 6%; top: 6%; } .cb-intro .cbh-chip.c-w { right: 6%; left: auto; top: 13%; } .cb-intro .cbh-chip.c-t { left: 8%; top: 21%; }
-/* svagbot terminal, round 2 (20.12): livelier picture, "two ways" as terminal lines, setup as the main panel */
+/* svagbot terminal: livelier picture, "two ways" as terminal lines, setup as the main panel */
 .cba-flow { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(182,245,105,.6); stroke-width: 2; stroke-dasharray: 6 7; vector-effect: non-scaling-stroke; z-index: 1; animation: cbaDash 1.2s linear infinite; }
 @keyframes cbaDash { to { stroke-dashoffset: -26; } }
 .cba-stand { left: 50%; bottom: 46px; width: 200px; margin-left: -100px; }
@@ -1224,7 +1224,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .cba-coins i { width: 40px; height: 40px; } .cba-coins i:nth-child(2) { width: 46px; height: 46px; }
 .cba-coins { right: 6%; bottom: 100px; }
 @media (max-width: 560px) { .cba-stand { left: 38%; } .cba-coins i { width: 34px; height: 34px; } .cba-coins i:nth-child(2) { width: 40px; height: 40px; } }
-/* svagbot terminal, round 3 (20.12): less text, more air */
+/* svagbot terminal: less text, more air */
 .cb-intro { align-items: center; margin-bottom: 22px; }
 .cb-intro .cbh-copy { padding: 18px 6px 10px; }
 .cb-sub.pg-sub { font-size: 18px; line-height: 1.45; max-width: 520px; color: rgba(255,255,255,.85); }
@@ -1242,7 +1242,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .cb-ghost p { margin: 2px 0 0; }
 @media (max-width: 560px) { .cbx-k { width: auto; } .cbx-l { gap: 6px; } .cbx-l code { font-size: 12.5px; } .cb-sub.pg-sub { font-size: 16px; } }
 .cb-sub.pg-sub { max-width: 600px; }
-/* launchpad picture v3 (20.12): no coins, mascot in the middle, launch posts around him */
+/* launchpad picture: no coins, mascot in the middle, launch posts around him */
 .lpi-ring .lpi-stand { left: 50%; width: 230px; margin-left: -115px; bottom: 50px; }
 .lpi-ring .lpi-glow { left: 50%; }
 .lpi-ring .lpi-post { width: auto; white-space: nowrap; animation: cbaFloat 4.5s ease-in-out infinite; }
@@ -1275,13 +1275,13 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
   .lpi-ring .lpi-post p { font-size: 11.5px; } .lpi-ring .lpi-post svg { display: none; }
   .lpi-ring .q1 { left: 4%; top: 5%; } .lpi-ring .q2 { right: 4%; top: 16%; } .lpi-ring .q3 { left: 4%; top: 27%; } .lpi-ring .q4 { right: 4%; top: 38%; }
 }
-/* launchpad picture v4 (20.12): back to posts on the left + dashed lines, no coins, bigger mascot */
+/* launchpad picture: back to posts on the left + dashed lines, no coins, bigger mascot */
 @media (min-width: 561px) { .lpi .lpi-stand { left: 71%; width: 330px; margin-left: -165px; bottom: 46px; } .lpi .lpi-glow { left: 71%; } }
 .lpi .lpi-bot .r-all { animation: breathe 3s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .lpi .lpi-bot .r-all { animation: none; } }
 @media (min-width: 561px) { .lpi .lpi-post { white-space: normal; width: auto; max-width: 235px; } }
 
-/* svagbot page v4 (20.12): signed out = intro + one connect block; signed in = own svagbot, Claude Code style dashboard */
+/* svagbot page: signed out = intro + one connect block; signed in = own svagbot, Claude Code style dashboard */
 .cb-out[hidden], .cd[hidden] { display: none; }
 .cd-cmd { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; color: rgba(255,255,255,.6); }
 .cd-cmd i { font-style: normal; color: var(--lime); margin-right: 6px; }
@@ -1359,7 +1359,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
   .cd-tok { grid-template-columns: 40px minmax(0, 1fr) auto; } .cd-tok-c:not(.r) { display: none; } .cd-go { display: none; }
 }
 .cd-grid { align-items: start; }
-/* svagbot dashboard v5 (20.12): equal panels, full address, fees per currency, top up window */
+/* svagbot dashboard: equal panels, full address, fees per currency, top up window */
 .cbg-p[hidden] { display: none; }
 .cd-grid { align-items: stretch; }
 .cdp.cd-wal, .cdp.cd-fees, .cdp.cd-stats { display: flex; flex-direction: column; }
@@ -1392,13 +1392,13 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .cd-tu-send .cab-msg { margin: 0; min-height: 1em; } .cd-tu-send .cab-msg a { color: var(--lime); }
 @media (max-width: 560px) { .cd-tu-top { flex-direction: column; align-items: stretch; } .cd-tu-top .cd-qr { align-self: center; } .cd-send .cd-btn { flex: 1 1 100%; } }
 .cd-modal { z-index: 1000; }
-/* terminal bar like a real window + the mascot peeking over the top edge (20.12) */
+/* terminal bar like a real window + the mascot peeking over the top edge */
 .cb { position: relative; }
 .cb-dots i:nth-child(1) { background: #FF5F57; } .cb-dots i:nth-child(2) { background: #FEBC2E; } .cb-dots i:nth-child(3) { background: #28C840; }
 .cb-dots i { width: 12px; height: 12px; }
 .cb-ttl { display: inline-flex; align-items: center; gap: 8px; }
 .cb-ttl img { width: 20px; height: 20px; border-radius: 5px; display: block; }
-/* 23.12: he stands on the page background beside the window: asleep until X is connected, then works on his laptop (js/pet.js) */
+/* he stands on the page background beside the window: asleep until X is connected, then works on his laptop (js/pet.js) */
 #me { display: flex; flex-direction: column; }
 .pet-rail { order: 2; display: flex; justify-content: flex-end; padding: 26px 12px 0; pointer-events: none; }
 .pet { --w: 132px; position: relative; width: var(--w); height: var(--w); pointer-events: none; }
@@ -1428,7 +1428,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
   .pet { --w: clamp(104px, calc(var(--g) - 34px), 220px); position: sticky; top: calc(100vh - var(--w) - 26px); margin: 0 auto; }
   .pet-say { right: auto; left: 50%; top: auto; bottom: 90%; translate: -50% 0; width: max-content; max-width: min(200px, calc(var(--g) - 26px)); white-space: normal; text-align: center; border-radius: 14px; overflow-wrap: anywhere; }
 }
-/* 23.12: the examples look like real posts on X */
+/* the examples look like real posts on X */
 .stws { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: 1fr 1fr; max-width: 660px; }
 .stw { padding: 12px 14px 13px; border-radius: 16px; background: #fff; color: #0F1419; box-shadow: 0 14px 30px -10px rgba(0,0,40,.45); }
 .stw header { display: flex; align-items: center; gap: 10px; } .stw header img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: block; }
@@ -1437,18 +1437,18 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .stw p { margin: 8px 0 0; font-size: 16px; line-height: 1.35; color: #0F1419; } .stw p i { font-style: normal; color: #006FD6; }
 @media (max-width: 560px) { .stws { grid-template-columns: 1fr; gap: 10px; } }
 @media (prefers-reduced-motion: reduce) { .pet *, .pet.hop .bot { animation: none !important; } .pet-z i:first-child { opacity: 1; } }
-/* per-currency claim (20.12) */
+/* per-currency claim */
 .cd-cur li { grid-template-columns: 52px 1fr auto auto; }
 .cd-cl { cursor: pointer; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--lime); background: none; color: var(--lime); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
 .cd-cl:hover:not(:disabled) { background: var(--lime); color: #0B1D6E; }
 .cd-cl:disabled { opacity: .4; cursor: default; }
-/* per-currency claim (20.12) */
+/* per-currency claim */
 .cd-cur li { grid-template-columns: 52px 1fr auto auto; align-items: center; }
 .cd-cl { cursor: pointer; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--lime); background: none; color: var(--lime); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
 .cd-cl:hover:not(:disabled) { background: var(--lime); color: #0B1D6E; }
 .cd-cl:disabled { opacity: .4; cursor: default; }
 .cd-cur em { white-space: nowrap; } .cd-cur li { grid-template-columns: 44px 1fr auto auto; gap: 8px; }
-/* signed-out picture v5 (20.12): no frame, the mascot with the 4 steps around it */
+/* signed-out picture: no frame, the mascot with the 4 steps around it */
 .cbm { position: relative; height: 360px; }
 .cbm-glow { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; background: radial-gradient(circle, rgba(143,179,255,.38), rgba(143,179,255,0) 68%); }
 .cbm-flow { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(182,245,105,.65); stroke-width: 2; stroke-dasharray: 6 7; vector-effect: non-scaling-stroke; animation: cbaDash 1.2s linear infinite; }
@@ -1474,11 +1474,11 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 @media (min-width: 561px) { .cbm-bot { width: 230px; margin: -120px 0 0 -115px; } .cbm-glow { width: 340px; height: 340px; margin: -170px 0 0 -170px; } }
 .cbm-bot .bot { width: 100%; height: auto; }
 @media (min-width: 561px) { .cbm { height: 420px; } .cbm-bot { width: 200px; margin: -108px 0 0 -100px; } .cbm-c.c1 { top: 4%; } .cbm-c.c2 { top: 8%; } .cbm-c.c3 { bottom: 6%; } .cbm-c.c4 { bottom: 4%; } }
-/* v6 (20.12): lime Claude, lower picture closer to the text, measured lines; chips don't float (lines stay attached) */
+/* lime Claude, lower picture closer to the text, measured lines; chips don't float (lines stay attached) */
 .cb-lime { color: var(--lime); }
 .cbm-c { animation: none; }
 @media (min-width: 561px) { .cbm { height: 330px; } .cbm-bot { width: 170px; margin: -88px 0 0 -85px; } .cbm-c.c1 { top: 2%; left: 2%; } .cbm-c.c2 { top: 6%; right: 0; } .cbm-c.c3 { bottom: 4%; left: 0; } .cbm-c.c4 { bottom: 2%; right: 2%; } .cbm-glow { width: 280px; height: 280px; margin: -140px 0 0 -140px; } }
-/* launchpad picture v5 (20.12): no frame, big mascot, the real launch on X (post → mascot → reply) */
+/* launchpad picture: no frame, big mascot, the real launch on X (post → mascot → reply) */
 .lpx { position: relative; width: 100%; min-height: 440px; align-self: stretch; }
 .lpx-glow { position: absolute; left: 68%; top: 46%; width: 360px; height: 360px; margin: -180px 0 0 -180px; border-radius: 50%; background: radial-gradient(circle, rgba(143,179,255,.4), rgba(143,179,255,0) 68%); }
 .lpx-flow { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: rgba(182,245,105,.7); stroke-width: 2; stroke-dasharray: 6 7; animation: cbaDash 1.2s linear infinite; z-index: 1; }
@@ -1507,7 +1507,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 @media (max-width: 420px) { .lpx-post { width: 92%; } .lpx-post p { font-size: 13.5px; } }
 @media (min-width: 1000px) { .lpx-re { left: 2%; bottom: 0; } .lpx-bot { left: 71%; top: 40%; } .lpx-glow { left: 71%; top: 42%; } .lpx-ask { top: 2%; } }
 .lpx-tok small { white-space: nowrap; text-transform: none; }
-/* launchpad picture v6 (20.12): big mascot in the middle, the post on its left (higher), the reply on its right (lower) */
+/* launchpad picture: big mascot in the middle, the post on its left (higher), the reply on its right (lower) */
 @media (min-width: 1000px) {
   .lpx { min-height: 430px; }
   .lpx-bot { left: 50%; top: 47%; width: 330px; margin: -175px 0 0 -165px; }
@@ -1522,7 +1522,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 @media (min-width: 1000px) and (max-width: 1250px) { .lpx-bot { width: 270px; margin: -145px 0 0 -135px; } .lpx-post { width: 230px; } }
 @media (max-width: 999px) { .lpx-bot { width: 210px; } .lpx { gap: 34px; } }
 .tkf-info { display: flex; align-items: center; gap: 8px; } .tkf-info .tk-i { flex: none; cursor: default; }
-/* launchpad picture v7 (20.12): cards move out into the free space left and right, the mascot stays big and clear */
+/* launchpad picture: cards move out into the free space left and right, the mascot stays big and clear */
 @media (min-width: 1000px) {
   .lpx-post { width: 228px; padding: 10px 12px 11px; } .lpx-post p { font-size: 13px; } .lpx-post header { margin-bottom: 6px; }
   .lpx-post header img { width: 28px; height: 28px; } .lpx-post header b { font-size: 13px; } .lpx-post header small { font-size: 11.5px; }
@@ -1545,7 +1545,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
   .lp-grid:not([data-view="list"]) .tile-img i { top: 7px; left: 7px; font-size: 7.5px; padding: 4px 6px; letter-spacing: .06em; }
   .lp-grid:not([data-view="list"]) .tile-foot { flex-wrap: wrap; gap: 4px 6px; font-size: 11px; }
 }
-/* $SVAG dividends (20.12): launchpad protocol revenue → $SVAG holders, daily */
+/* $SVAG dividends: launchpad protocol revenue → $SVAG holders, daily */
 .tkd-lead { margin: 0 0 14px; }
 .tkd-how { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
 .tkd-how li { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; background: rgba(255,255,255,.05); font-size: 14px; }
@@ -1587,7 +1587,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 }
 .eco-drop { position: absolute; left: calc(50% - 1px); top: -16px; height: 16px; border-left: 2px dashed rgba(255,255,255,.55); }
 @media (max-width: 760px) { .eco-drop { display: none; } }
-/* economy v2: donut + traders note */
+/* economy: donut + traders note */
 .eco-pie { display: grid; grid-template-columns: 240px 1fr; gap: 28px; align-items: center; }
 .eco-donut { position: relative; width: 240px; height: 240px; } .eco-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .eco-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
@@ -1599,7 +1599,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .eco-trade { display: flex; gap: 16px; align-items: center; } .eco-trade img { width: 56px; height: 56px; border-radius: 50%; flex: none; } .eco-trade .tk-p { margin: 0; }
 @media (max-width: 760px) { .eco-pie { grid-template-columns: 1fr; justify-items: center; gap: 18px; } .eco-leg { width: 100%; } .eco-donut { width: 210px; height: 210px; } .eco-trade { align-items: flex-start; } .eco-trade img { width: 44px; height: 44px; } }
 .tk-swap .tks-bonus { display: flex; flex-direction: row; text-align: left; } .tk-swap .tks-bonus[hidden] { display: none; } .tk-swap .tks-bonus span { flex: 1; min-width: 0; }
-/* 20.12 v2: bonus line on the white swap card + 2-line earn-stocks text */
+/* bonus line on the white swap card + 2-line earn-stocks text */
 .tk-swap .tks-bonus { justify-content: center; gap: 10px; margin: 12px 0 0; padding: 10px 14px; border-radius: 999px; background: #EEFBDC; border: 1px solid #B6F569; color: #0B1B4D; font-size: 13px; font-weight: 600; }
 .tk-swap .tks-bonus img { width: 24px; height: 24px; } .tk-swap .tks-bonus span { flex: 0 1 auto; } .tk-swap .tks-bonus b { color: #0B1B4D; font-weight: 700; background: #B6F569; padding: 1px 6px; border-radius: 6px; white-space: nowrap; }
 .eco-trade .tk-p { max-width: none; }
@@ -1608,7 +1608,7 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 @media (max-width: 380px) { .tk-swap .tks-bonus { white-space: nowrap; font-size: 11.5px; gap: 6px; padding: 7px 10px; } .tk-swap .tks-bonus img { width: 18px; height: 18px; } .tk-swap .tks-bonus b { padding: 1px 4px; } }
 .tkf-earned > div[hidden], .tk-info > div[hidden] { display: none; }
 
-/* 21.12: coin logos next to amounts + claim in progress */
+/* coin logos next to amounts + claim in progress */
 .coin-i { width: 18px; height: 18px; border-radius: 50%; vertical-align: -3px; margin-right: 6px; object-fit: cover; display: inline-block; }
 .is-busy { cursor: progress; opacity: .9; }
 .spin { display: inline-block; width: 12px; height: 12px; margin-right: 7px; vertical-align: -1px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: svspin .7s linear infinite; }
@@ -1617,20 +1617,20 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .cd-tok-c .cd-tok-h { font-size: 10px; margin-top: 2px; color: rgba(255,255,255,.55); text-transform: none; letter-spacing: 0; }
 
 @media (max-width: 480px) { .lp5-stats { gap: 6px; } .lp5-stats .lp5-stat b { font-size: 18px; } .lp5-stats .lp5-stat span { font-size: 9px; } }
-/* 21.12: fee rows with a coin logo: logo + symbol on one line */
+/* fee rows with a coin logo: logo + symbol on one line */
 .cd-cur li { grid-template-columns: 74px minmax(0, 1fr) auto auto; align-items: center; }
 .cd-cur-s { display: inline-flex; align-items: center; gap: 0; white-space: nowrap; }
 .cd-cur-s .coin-i { margin-right: 6px; vertical-align: 0; }
 .cd-cur em:empty { display: none; }
 
-/* 21.12: live refresh — a changed number flashes green / red */
+/* live refresh — a changed number flashes green / red */
 .tile-nums .tv { font-style: normal; }
 .tick-up { animation: tickUp 1.4s ease-out; } .tick-down { animation: tickDown 1.4s ease-out; }
 @keyframes tickUp { 0%, 35% { color: #5FE08F; text-shadow: 0 0 12px rgba(95,224,143,.6); } 100% { color: inherit; text-shadow: none; } }
 @keyframes tickDown { 0%, 35% { color: #FF6B6B; text-shadow: 0 0 12px rgba(255,107,107,.6); } 100% { color: inherit; text-shadow: none; } }
 @media (prefers-reduced-motion: reduce) { .tick-up, .tick-down { animation-duration: .01s; } }
 
-/* ---------- launchpad hero picture v2 (21.12): mascot + live X conversation ---------- */
+/* ---------- launchpad hero picture: mascot + live X conversation ---------- */
 .lpx2 { position: relative; width: 100%; min-height: 460px; align-self: stretch; display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: center; gap: 8px; }
 .lpx2-glow { position: absolute; left: 28%; top: 50%; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%; background: radial-gradient(circle, rgba(143,179,255,.38), rgba(143,179,255,0) 66%); pointer-events: none; }
 .lpx2-bot { position: relative; justify-self: center; width: min(300px, 100%); z-index: 1; }
@@ -1684,42 +1684,42 @@ a.nav-cta.is-on:has(.nav-ava)::before { display: none; }
 .lpx2-bar { width: 64px; }
 @media (min-width: 1000px) and (max-width: 1250px) { .lpx2 { grid-template-columns: minmax(0, 1fr) 290px; } .lpx2-think .mono { min-width: 120px; } }
 .lpx2-chat { min-height: 380px; justify-content: flex-start; padding-top: 10px; }
-/* 21.12: where protocol revenue goes — a small chip on its tile */
+/* where protocol revenue goes — a small chip on its tile */
 .lp5-proto { border-color: rgba(182,245,105,.28); background: linear-gradient(160deg, rgba(182,245,105,.09), rgba(255,255,255,.04) 60%); }
 .lp5-goes { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; border-radius: 999px; font-style: normal; font-size: 9.5px; font-weight: 700; letter-spacing: .04em; color: var(--ink, #0A1650); background: var(--lime); box-shadow: 0 0 0 3px rgba(182,245,105,.15); white-space: nowrap; }
 .lp5-goes span { font-size: 11px; line-height: 1; } .lp5-goes em { font-style: normal; opacity: .6; }
 @media (max-width: 480px) { .lp5-goes { position: static; align-self: flex-start; margin-bottom: 2px; font-size: 8.5px; padding: 3px 6px; } }
 .lp5-goes { position: static; align-self: flex-start; margin-top: 4px; order: 3; }
 .lp5-proto .tk-pop { order: 4; }
-/* 21.12 v2: protocol revenue destination as plain text; svag launchpad named like o1 in the lead (white, logo, no link) */
+/* protocol revenue destination as plain text; launchpad named like o1 in the lead (white, logo, no link) */
 .lp5-proto { border-color: rgba(255,255,255,.08); background: rgba(255,255,255,.045); }
 .lp5-goes, .lp5-proto .lp5-goes { position: static; display: block; align-self: auto; order: 3; margin-top: 2px; padding: 0; border-radius: 0; background: none; box-shadow: none; font-style: normal; font-size: 11.5px; font-weight: 600; letter-spacing: 0; color: rgba(182,245,105,.85); white-space: normal; }
 .lp5-svag { display: inline-flex; align-items: center; gap: 6px; vertical-align: -3px; color: #fff; font-weight: 600; white-space: nowrap; }
 .lg-svag { background: #0052FF; }
 @media (max-width: 480px) { .lp5-goes, .lp5-proto .lp5-goes { font-size: 9.5px; } }
-/* 21.12 v3: holders / burns as small soft chips */
+/* holders / burns as small soft chips */
 .lp5-goes, .lp5-proto .lp5-goes { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; margin-top: 4px; font-size: 10.5px; font-weight: 600; color: rgba(255,255,255,.5); }
 .lp5-goes s { text-decoration: none; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; color: var(--lime); background: rgba(182,245,105,.1); border: 1px solid rgba(182,245,105,.3); white-space: nowrap; }
 @media (max-width: 480px) { .lp5-goes, .lp5-proto .lp5-goes { font-size: 9px; gap: 3px; } .lp5-goes s { font-size: 8.5px; padding: 1px 5px; } }
-/* 21.12: eyebrow = svag launchpad × o1 launchpad, with both logos */
+/* eyebrow = launchpad × o1 launchpad, with both logos */
 .lp5-k .lg { width: 18px; height: 18px; }
 .lp5-kx { margin: 0 2px; font-weight: 400; font-size: 13px; letter-spacing: 0; color: var(--lime); }
-/* 21.12: launchpad hero logos = squares with soft corners */
+/* launchpad hero logos = squares with soft corners */
 .lp5-k .lg, .lp5-sub .lg { border-radius: 5px; }
-/* 21.12 v4: one lime pill, dark text */
+/* one lime pill, dark text */
 .lp5-goes, .lp5-proto .lp5-goes { display: inline-block; align-self: flex-start; margin-top: 5px; padding: 3px 9px; border-radius: 999px; background: var(--lime); color: #0A1650; font-size: 10.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
 @media (max-width: 480px) { .lp5-goes, .lp5-proto .lp5-goes { white-space: normal; font-size: 9px; padding: 2px 7px; border-radius: 8px; } }
 a.lp5-goes { text-decoration: none; cursor: pointer; transition: transform .15s, box-shadow .15s; position: relative; z-index: 2; }
 a.lp5-goes span { display: inline-block; margin-left: 2px; transition: transform .15s; }
 a.lp5-goes:hover { box-shadow: 0 0 0 3px rgba(182,245,105,.25); } a.lp5-goes:hover span { transform: translateX(3px); }
 
-/* 21.12: economy legend → Dividends / Burn tabs (lime pill, dark text, like the launchpad protocol tile) */
+/* economy legend → Dividends / Burn tabs (lime pill, dark text, like the launchpad protocol tile) */
 .eco-leg li a.eco-go { align-self: flex-start; display: inline-flex; align-items: center; gap: 5px; margin-top: 7px; padding: 3px 10px; border-radius: 999px; background: var(--lime); color: #0A1650; font-size: 11px; font-weight: 700; line-height: 1.35; text-decoration: none; white-space: nowrap; transition: box-shadow .15s; }
 .eco-leg li a.eco-go span { display: inline; font-size: 12px; font-weight: 700; color: inherit; transition: transform .15s; }
 .eco-leg li a.eco-go:hover { box-shadow: 0 0 0 3px rgba(182,245,105,.22); } .eco-leg li a.eco-go:hover span { transform: translateX(2px); }
 @media (max-width: 480px) { .eco-leg li a.eco-go { font-size: 10px; padding: 2px 8px; } }
 
-/* 21.12: svagbot wallet → send */
+/* svagbot wallet → send */
 .cd-sd { display: grid; gap: 8px; margin-top: 6px; }
 .cd-sd .cd-k { margin: 6px 0 0; }
 .cd-sel, .cd-in { width: 100%; box-sizing: border-box; padding: 11px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; font: 600 14px var(--mono); outline: none; }
@@ -1737,12 +1737,12 @@ a.lp5-goes:hover { box-shadow: 0 0 0 3px rgba(182,245,105,.25); } a.lp5-goes:hov
 .eco-leg { min-width: 0; }
 .cd-sd[hidden], .cd-sd-row [hidden], .cd-sd [hidden] { display: none !important; }
 
-/* 21.12 v2: the pill sits right next to the title, one line */
+/* the pill sits right next to the title, one line */
 .eco-leg li span.eco-tl { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .eco-leg li span.eco-tl a.eco-go { margin-top: 0; padding: 2px 8px; font-size: 10.5px; white-space: nowrap; }
 .eco-leg li span.eco-tl a.eco-go span { font-size: 11px; }
 
-/* 21.12: send token picker with logos */
+/* send token picker with logos */
 .cd-pick { position: relative; }
 .cd-pick-b { width: 100%; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); color: #fff; cursor: pointer; text-align: left; font: inherit; }
 .cd-pick-b:hover, .cd-pick-b:focus-visible { border-color: var(--lime); outline: none; }
@@ -1763,7 +1763,7 @@ a.lp5-goes:hover { box-shadow: 0 0 0 3px rgba(182,245,105,.25); } a.lp5-goes:hov
 [data-cab-sd-bal] b { color: var(--lime); font-weight: 700; }
 .cd-bal-n { opacity: .55; font-size: 12px; }
 
-/* ===== launchpad 22.12.2026: "tag the bot on X, the token goes live on o1, any pair" ===== */
+/* ===== launchpad "tag the bot on X, the token goes live on o1, any pair" ===== */
 .lp6-k { flex-wrap: wrap; gap: 8px 10px; text-transform: none; letter-spacing: 0; font-size: 12.5px; color: #fff; }
 .lp6-n { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; }
 .lp6-n .xlogo { width: 14px; height: 14px; fill: currentColor; }
@@ -1864,7 +1864,7 @@ a.lp5-goes:hover { box-shadow: 0 0 0 3px rgba(182,245,105,.25); } a.lp5-goes:hov
 @media (prefers-reduced-motion: reduce) { .lp7-ic, .lp7-ic::after { transition: none; } }
 @media (min-width: 1000px) and (max-width: 1320px) { .lp5 .lp5-goes { max-width: 100%; white-space: normal; } }
 
-/* 23.12: $SVAG dividends, one card per payout; open it = everyone who got paid, each with their own tx */
+/* $SVAG dividends, one card per payout; open it = everyone who got paid, each with their own tx */
 .svp { display: grid; gap: 10px; }
 .svp-d { border-radius: 16px; background: rgba(255,255,255,.06); overflow: hidden; transition: background .2s; }
 .svp-d:hover, .svp-d[open] { background: rgba(255,255,255,.09); }
@@ -1891,7 +1891,7 @@ a.lp5-goes:hover { box-shadow: 0 0 0 3px rgba(182,245,105,.25); } a.lp5-goes:hov
 @media (prefers-reduced-motion: reduce) { .svp-c, .svp-d { transition: none; } }
 .eco-h + .tk-p { text-wrap: balance; }
 
-/* 23.12: svagbot page, signed out: what you can post + three setup steps; signed in: the next step */
+/* svagbot page, signed out: what you can post + three setup steps; signed in: the next step */
 .sbi .cb-h1.pg-h1 { font-size: clamp(36px, 4vw, 58px); }
 .sbi-k { margin: 24px 0 10px; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.6); }
 .sbi-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; align-self: center; }
@@ -1916,7 +1916,7 @@ body[data-page="svagbot"] .cb-top { padding-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .cd-set { animation: none; } }
 .sbi-v.full { overflow: hidden; } .sbi-v.full img { width: 100%; height: 100%; }
 
-/* 23.12: wallet = total in dollars + every coin it holds; the faint fill behind a row = its share of the wallet */
+/* wallet = total in dollars + every coin it holds; the faint fill behind a row = its share of the wallet */
 .cd-hold { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 4px; }
 .cd-hold li[hidden] { display: none; }
 .cd-hold-w { padding: 8px 10px; font-size: 12px; color: rgba(255,255,255,.6); }
@@ -1929,7 +1929,7 @@ a.cd-hr:hover, a.cd-hr:focus-visible { background-color: rgba(255,255,255,.12); 
 .cd-hold-m { align-self: flex-start; margin: -4px 0 14px 8px; }
 .cd-hold-m[hidden] { display: none; }
 
-/* 23.12: $SVAG burn list (token page, Burn tab): the coin in a live flame */
+/* $SVAG burn list (token page, Burn tab): the coin in a live flame */
 [data-burn-svag] { margin-top: 18px; } [data-burn-svag] .svp { grid-template-columns: minmax(0, 1fr); }
 .brn-r { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto 48px; gap: 12px; align-items: center; padding: 10px 14px; border-radius: 16px; background: rgba(255,255,255,.06); color: #fff; text-decoration: none; transition: background .2s; }
 .brn-r:hover { background: rgba(255,255,255,.1); } .brn-r:focus-visible { outline: 2px solid var(--lime); outline-offset: -2px; }
@@ -1946,7 +1946,7 @@ a.cd-hr:hover, a.cd-hr:focus-visible { background-color: rgba(255,255,255,.12); 
 @media (max-width: 480px) { .brn-r { grid-template-columns: 46px minmax(0, 1fr) auto 28px; gap: 6px; padding: 10px 8px; } .brn-w { display: none; } .brn-tx { font-size: 11px; white-space: nowrap; } .brn-r .svp-l b, .brn-r .svp-r b { font-size: 13.5px; } .brn-r em { font-size: 11px; } }
 @media (prefers-reduced-motion: reduce) { .brn path { animation: none; } }
 
-/* ---------- 23.12: two launchpads, o1 + Clanker ---------- */
+/* ---------- two launchpads, o1 + Clanker ---------- */
 .lg-ck { background: #8A63D2; } .lg-o1, .lg-ck { border-radius: 28%; }
 /* the two launchpads in the heading: two stickers, overlapped and tilted; hover lifts one and straightens it */
 .lp8-pads { display: inline-flex; margin: 0 .12em 0 .08em; vertical-align: -.16em; }
@@ -1984,7 +1984,7 @@ button.lp8-pad { cursor: pointer; }
 .cd-cur li { grid-template-columns: 62px minmax(0, 1fr) auto auto; } .cd-cur b { font-size: 14.5px; }
 .lp5-h1 em { white-space: nowrap; }
 @media (max-width: 560px) { .lp5-h1 { font-size: clamp(26px, 8.4vw, 40px); } .lp-grid .tile-img i.tile-pin .lg { display: none; } .lp-grid .tile-img i.tile-pin { padding: 5px 8px; } .lp-grid .tile-img i.tile-pad:not(.tile-pin) { font-size: 11px; } }
-/* 24.12: small launchpad logos: square, a thin edge, no glow */
+/* small launchpad logos: square, a thin edge, no glow */
 .lp5-sub .lp5-o1 { margin-left: 3px; } .lp5-sub .lg-o1 { box-shadow: 0 0 0 1px rgba(255,255,255,.45); }
 .lp8-mini { display: inline-flex; margin: 0 3px 0 1px; } .lp5-k .lp8-mini .lg { width: 20px; height: 20px; border-radius: 6px; box-shadow: 0 0 0 1px rgba(255,255,255,.6); transform: rotate(-8deg); } .lp5-k .lp8-mini .lg + .lg { margin-left: 1px; transform: rotate(7deg); }
 .sbi-pads .lg, .cd-pad .lg, .cd-flt .lg { border-radius: 5px; } .sbi-pads .lg-o1, .cd-pad .lg-o1, .cd-flt .lg-o1, .cdn-o .lg-o1 { box-shadow: 0 0 0 1px rgba(255,255,255,.28); }

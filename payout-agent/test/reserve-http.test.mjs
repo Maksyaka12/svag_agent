@@ -1,4 +1,4 @@
-// Read-only reserve endpoint for the claimer (02.12): serves the stored guard evaluation, nothing else.
+// Read-only reserve endpoint for the claimer: serves the stored guard evaluation, nothing else.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { reservePayload, startReserveServer } from '../lib/reserve-http.mjs';

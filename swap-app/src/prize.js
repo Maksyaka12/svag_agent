@@ -1,4 +1,4 @@
-// Site prize popup (12.12.2026). After a swap on svagbot.com the worker draws for "a month of Claude Pro"
+// Site prize popup. After a swap on svagbot.com the worker draws for "a month of Claude Pro"
 // ($20 in Anthropic stock). The site only ASKS /api/prize (same origin → the worker's read-only endpoint) and, on a
 // win, shows: gift box → unwrap animation → share card (Share on X / Download / Copy). The prize itself is paid by
 // @svag_bot on X from the agent wallet after the winner posts. Nothing here can affect the swap.

@@ -1,4 +1,4 @@
-/* Shared parts of the 3D scenes (31.12.2026): the mascot, the ANTc coin and the stage (canvas behind a section, lights, camera, loop).
+/* Shared parts of the 3D scenes: the mascot, the ANTc coin and the stage (canvas behind a section, lights, camera, loop).
    Used by trade-scene.js and leader-scene.js. */
 import * as THREE from '/vendor/three.module.min.js';
 export { THREE };

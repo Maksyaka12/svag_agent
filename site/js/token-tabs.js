@@ -1,4 +1,4 @@
-/* token page panels, the same as o1's token page in our style (19.12.2026): header chips (paired asset, tax/standard,
+/* token page panels, the same as o1's token page in our style: header chips (paired asset, tax/standard,
    immutable), KPIs with buy/sell tax, info row, and tabs Transactions (all/buy/sell) · Holders · Fees · Burn ·
    Dividends · Staking. Data: o1 public token API (via launchpad.js), o1 keyed reads through our /api/o1 proxy, Base RPC.
    Wallet actions (burn, dividend claim, creator claim) use window.svagWallet from js/swap/token-swap.js; every tx is
@@ -21,10 +21,10 @@
   var pad = function (a) { return a.toLowerCase().replace(/^0x/, '').padStart(64, '0'); };
   var rpc = function (to, data) { return fetch(RPC, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'eth_call', params: [{ to: to, data: data }, 'latest'] }) }).then(function (r) { return r.json(); }).then(function (j) { return BigInt(j.result && j.result !== '0x' ? j.result : '0x0'); }); };
   var big = function (raw, dec) { return Number(BigInt(raw || 0) * 1000000n / (10n ** BigInt(dec))) / 1e6; };
-  // a Clanker launch (23.12): its trades and holders come from our live service in the same shape
+  // a Clanker launch: its trades and holders come from our live service in the same shape
   var ckCa = null, api = function (q, init) { var c = ckCa && /^__p=(trades|holders)&/.exec(q); return c ? fetch('/api/live/clanker/' + ckCa + '/' + c[1]).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }) : fetch('/api/o1?' + q, init).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.detail || j.error || r.status); return j; }); }); };
   var wallet = function () { return window.svagWallet; };
-  // last-seen trades / holders / candles per token: painted at once on the next visit, then refreshed (19.12)
+  // last-seen trades / holders / candles per token: painted at once on the next visit, then refreshed
   var stash = function (k, v) { try { localStorage.setItem('svag:tk:' + k, JSON.stringify({ at: Date.now(), v: v })); } catch (e) {} };
   var peek = function (k) { try { var j = JSON.parse(localStorage.getItem('svag:tk:' + k) || 'null'); return j && Date.now() - j.at < 3 * 864e5 ? j.v : null; } catch (e) { return null; } };
 
@@ -61,7 +61,7 @@
     var fee = (m.fee_revenue || [])[0] || {}, fdec = qdec;
     set('creatorusd', fee.creator_raw ? usd(big(fee.creator_raw, fdec) * qusd) : '–');
     set('protousd', fee.creator_raw ? usd(big(fee.creator_raw, fdec) * qusd * (tx ? (+cfg.integrator_allocation_share / Math.max(1, +cfg.creator_allocation_share)) : 0)) : '–');
-    // 21.12: who earned what, from the real split. creator share 0 → no creator row; holders share > 0 → holders row;
+    // who earned what, from the real split. creator share 0 → no creator row; holders share > 0 → holders row;
     // protocol (svag, 20% of the creator side) always
     function earnings(d) {
       var sp = window.svagSplit && window.svagSplit(d); if (!sp) return;
@@ -74,7 +74,7 @@
     if (!tx) { var pe = $('[data-t="protousd"]'); if (pe) pe.parentNode.hidden = true; }
     var lastD = t.o1d;
     window.addEventListener('tk:data', function (e) {   // fresh o1 data after a paint from the browser cache
-      // 21.12: the live refresh hands back the same token object with a new o1 record, so compare the records
+      // the live refresh hands back the same token object with a new o1 record, so compare the records
       var d2 = e.detail && e.detail.o1d; if (!d2 || d2 === lastD) return; lastD = d2;
       var m2 = d2.market_data || {}, mc2 = m2.market_cap || {}, lq2 = m2.liquidity || {}, a2 = (m2.activity || {})['24h'] || {}, l2 = (m2.activity || {}).lifetime || {}, qu2 = (m2.quote_price && +m2.quote_price.usd) || qusd;
       set('mcap', usd(mc2.usd)); set('mcapq', pq(mc2.quote)); set('price', usd((m2.price || {}).usd));
@@ -84,7 +84,7 @@
       var f2 = (m2.fee_revenue || [])[0] || {}; if (f2.creator_raw) set('creatorusd', usd(big(f2.creator_raw, qdec) * qu2)); earnings(d2);
       if (e.detail.chg == null) { var ce2 = $('[data-chg]'); if (ce2) ce2.textContent = (m2.unique_traders_24h != null ? m2.unique_traders_24h + ' traders' : '') + ' · ' + (a2.trades != null ? a2.trades + ' trades' : '') + ' 24h'; }
       qusd = qu2;
-      // 22.12 live: the last chart point follows the price; a new trade refreshes the transactions list
+      // live: the last chart point follows the price; a new trade refreshes the transactions list
       var lp = +(m2.price || {}).usd; if (lp && pts.length > 1 && (!tip || tip.hidden)) { pts[pts.length - 1] = { ts: src === 'gt' ? Date.now() : pts[pts.length - 1].ts, p: lp, v: pts[pts.length - 1].v }; draw(); }
       if (l2.trades && lastN && l2.trades > lastN) { clearTimeout(txT); txT = setTimeout(function () { if (trades.length <= 100) loadTx(false); }, 6000); clearTimeout(txT2); txT2 = setTimeout(function () { if (trades.length <= 100) loadTx(false); }, 40000); }
       lastN = l2.trades || lastN;
@@ -100,8 +100,8 @@
     }); });
     var open = { holders: holders, burn: burn, div: dividends };
     if (t.pinned) { var eb = $('[data-tab="eco"]'); if (eb) eb.hidden = false; }
-    // #economy in the URL (link from the launchpad protocol revenue tile, 21.12): open the Economy tab and scroll to it
-    // 21.12: economy legend pills (and #dividends / #burn links) open that tab and scroll to it
+    // #economy in the URL (link from the launchpad protocol revenue tile): open the Economy tab and scroll to it
+    // economy legend pills (and #dividends / #burn links) open that tab and scroll to it
     var goTab = function (name) { var b = $('.tk-tabs2 [data-tab="' + name + '"]'); if (!b) return; b.click(); setTimeout(function () { var tb = $('.tk-tabs2') || b; window.scrollTo({ top: tb.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' }); }, 120); };
     $$('[data-go-tab]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); goTab(a.getAttribute('data-go-tab')); if (history.replaceState) history.replaceState(null, '', a.getAttribute('href')); }); });
     if (t.pinned && /^#(dividends|burn)$/.test(location.hash)) setTimeout(function () { goTab(location.hash === '#burn' ? 'burn' : 'div'); }, 350);
@@ -142,7 +142,7 @@
     /* ---------- price chart: GeckoTerminal candles (1D/7D/30D/ALL), o1 trades when GT is busy; hover shows price + time ---------- */
     var TF = { '1d': ['minute', 15, 96, 864e5], '7d': ['hour', 1, 168, 6048e5], '30d': ['hour', 4, 180, 2592e6], all: ['day', 1, 365, 0] };
     var cache = {}, tf = '1d', pts = [], src = '';
-    // GeckoTerminal skips candles without trades, so "96 candles" can be 27+ hours: keep exactly the chosen period (23.12)
+    // GeckoTerminal skips candles without trades, so "96 candles" can be 27+ hours: keep exactly the chosen period
     function within(l, ms) {
       if (!ms) return l; var from = Date.now() - ms, k = 0; while (k < l.length && l[k].ts < from) k++;
       var w = l.slice(k); if (k) w.unshift({ ts: from, p: l[k - 1].p, v: 0 });   // the price the period opened with
@@ -280,14 +280,14 @@
 
     /* ---------- creator claim (keyless o1 fee-claims + prepare), shown to the creator's fee wallet only ---------- */
     function creatorCheck() {
-      // 21.12: the creator's fee wallet can be their own wallet (connected to the swap card) OR their svagbot wallet
+      // the creator's fee wallet can be their own wallet (connected to the swap card) OR their svagbot wallet
       // (signed in with X). Owed = FeeEscrow on-chain (no o1 rate limit); svagbot wallet claims through the launcher
       // (/me/claim, same as the cabinet), an own wallet signs the o1 prepare plan itself.
       var box = $('[data-creator-claim]'), msg = $('[data-creator-msg]'), go = $('[data-creator-go]');
       var rec = String((tx && tx.creator_fee_recipient) || L.creator_fee_recipient || L.creator_address || '').toLowerCase();
       var au = window.svagAuth && window.svagAuth.state && window.svagAuth.state() || {};
       var bot = String(au.embedded || '').toLowerCase(), own = String(wallet() && wallet().address() || '').toLowerCase();
-      // 25.12: the creator part can go to several people → everyone named there sees and claims their own share
+      // the creator part can go to several people → everyone named there sees and claims their own share
       var x = '@' + String((au.x && au.x.username) || '').toLowerCase(), to = (t.feesTo || []).map(function (p) { return String(p.to).toLowerCase(); });
       var me = bot && (bot === rec || to.indexOf(x) >= 0) ? 'bot' : own && (own === rec || to.indexOf(own) >= 0) ? 'own' : null;
       if (!me || !escrow) { box.hidden = true; return; }
@@ -316,7 +316,7 @@
 
     /* ---------- burn: FeeEscrow.owed(dEaD, token) → claimFor(dEaD, token) ---------- */
     function burn() {
-      if (t.pinned) {   // 21.12: $SVAG has no burn tax; svag launchpad buys it back and burns it daily (30% of protocol revenue)
+      if (t.pinned) {   // $SVAG has no burn tax; launchpad buys it back and burns it daily (30% of protocol revenue)
         $('[data-burn-text]').textContent = '30% of svag protocol revenue buys $SVAG every day at 12:00 UTC and sends it to the dead address, out of circulation for good. burned so far:';
         var rb = $('[data-burn-ready]'); if (rb) rb.parentNode.hidden = true; var bg = $('[data-burn-go]'); if (bg) bg.style.display = 'none';
         rpc(t.ca, '0x70a08231' + pad(DEAD)).then(function (v) { var n = Number(v / 10n ** 14n) / 1e4; $('[data-burn-dead]').textContent = amt(n) + ' ' + sym; var em = $('[data-burn-dead]').parentNode.querySelector('em'); if (em) em.textContent = (n / 1e9 * 100).toFixed(3) + '% of supply · 0x0000…dEaD'; }).catch(function () { $('[data-burn-dead]').textContent = '–'; });
@@ -349,7 +349,7 @@
       }).catch(function (e) { $('[data-div-amt]').textContent = '–'; msg.textContent = 'could not read dividends right now'; });
     }
 
-    // 23.12: every $SVAG burn under the total, like the payouts: the coin on fire, when, how much, its own tx
+    // every $SVAG burn under the total, like the payouts: the coin on fire, when, how much, its own tx
     var FIRE = '<span class="brn" aria-hidden="true"><svg class="brn-b" viewBox="0 0 48 56" preserveAspectRatio="none"><path class="f1" d="M24 1c2 9 12 13 16 23 5 14-3 30-16 30S3 40 8 26c1-4 4-6 5-10 3 2 4 4 5 7 4-6 7-12 6-22z"/><path class="f2" d="M25 12c1 7 9 11 11 20 2 11-4 21-12 21S10 43 13 32c1-3 3-5 4-7 2 1 3 3 4 5 3-5 5-10 4-18z"/></svg><img src="img/svag-logo.png" alt="" width="28" height="28"><svg class="brn-f" viewBox="0 0 48 18" preserveAspectRatio="none"><path class="f1" d="M4 18C3 10 7 8 8 3c4 3 5 6 6 9 2-3 3-5 3-8 4 3 6 6 7 9 1-3 3-6 6-9 0 3 1 5 3 8 1-4 3-7 6-9 1 5 5 8 5 15z"/><path class="f2" d="M9 18c0-4 2-6 3-8 3 2 4 4 5 5 1-2 2-3 3-5 2 2 3 3 4 5 1-2 2-3 4-5 1 2 2 3 3 5 1-2 2-4 5-5 1 3 3 4 3 8z"/></svg></span>';
     function burnList() {
       $('[data-burn-svag]').hidden = false;
@@ -363,7 +363,7 @@
         }).join('') || '<p class="svp-note">no burns yet.</p>';
       }).catch(function () { $('[data-burn-rows]').innerHTML = '<p class="svp-note">could not load the burns right now. open this tab again in a minute.</p>'; });
     }
-    // $SVAG (Claude's own token): no o1 dividends; svag launchpad's protocol revenue goes to $SVAG holders, daily.
+    // $SVAG (Claude's own token): no o1 dividends; launchpad's protocol revenue goes to $SVAG holders, daily.
     // Revenue = the svag protocol share of every launch (o1 public API, same math as the launchpad stats);
     // payouts = data/svag-dividends.json (written by the payout job once it runs).
     var svDone = false;
@@ -387,7 +387,7 @@
     }
     var svDay = function (s) { var d = new Date(s + 'T12:00:00Z'); return isNaN(d) ? s : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
     var svDays = {};
-    // 23.12: a payout is one transfer per holder, so a single tx link said nothing. An opened payout lists everyone with their own tx.
+    // a payout is one transfer per holder, so a single tx link said nothing. An opened payout lists everyone with their own tx.
     function svList(d) {
       var day = d.getAttribute('data-svp'), box = $('[data-svp-list]', d) || d.querySelector('[data-svp-list]');
       if (!svDays[day]) { box.innerHTML = '<p class="svp-note">loading…</p>'; svDays[day] = fetch('/api/dividends/' + day).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
@@ -400,9 +400,9 @@
       }).catch(function () { delete svDays[day]; box.innerHTML = '<p class="svp-note">could not load the list right now. close and open it to try again.</p>'; });
     }
     var svP = null;
-    function svRev() {   // holders' share = 50% of the protocol fees not yet claimed (FeeEscrow owed to our integrator wallet). each claim resets it; the 19.12 test claim is not counted
+    function svRev() {   // holders' share = 50% of the protocol fees not yet claimed (FeeEscrow owed to our integrator wallet). each claim resets it; the test claim is not counted
       if (svP) return svP;
-      var US = '0x53C689F7c1cf61b1CC2BF7124b997c0F7D3c1d73', ESC = ['0xFae34Bd1311b37d315bF412cc1a4e441F07f4517', '0x5dd237d1f716C65426CCd2FAe82B95109825FA61'];   // o1 · Clanker (25.12: one pool for both)
+      var US = '0x53C689F7c1cf61b1CC2BF7124b997c0F7D3c1d73', ESC = ['0xFae34Bd1311b37d315bF412cc1a4e441F07f4517', '0x5dd237d1f716C65426CCd2FAe82B95109825FA61'];   // o1 · Clanker (one pool for both)
       var list = window.svagLaunches ? window.svagLaunches() : fetch('data/launches.json').then(function (r) { return r.json(); }).then(function (j) { return j.tokens || []; });
       svP = Promise.resolve(list).then(function (l) {
         return Promise.all((l || []).filter(function (x) { return !x.pinned && !x.demo && x.ca; }).map(function (x) {

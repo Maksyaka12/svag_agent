@@ -61,7 +61,7 @@ const Z = '0x0000000000000000000000000000000000000000';
 const lifiTok = (x) => (x === T.ETH ? Z : x);
 // keyless li.quest is rate-limited per IP (429 "retry in 2 hours"): every live answer is cached under test/fixtures/lifi/
 // and replayed when rate-limited; with no cached answer the test is SKIPPED (never counted as passed).
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'; import { createHash } from 'node:crypto';   // 25.12: the whole query is the key (a cut name mixed up quotes that differ only in recipient or fee)
+import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs'; import { createHash } from 'node:crypto';   // the whole query is the key (a cut name mixed up quotes that differ only in recipient or fee)
 const LIFI_FX = new URL('./fixtures/lifi/', import.meta.url);
 class RateLimited extends Error {}
 async function lifi(tin, tout, amt, { to = ME, slip = 250, integrator = 'svagbot', extra = '' } = {}) {
@@ -126,7 +126,7 @@ ltest('LI.FI: an integrator fee on top of LI.FI 0.25% is rejected', async () => 
   const k = await lifi(T.USDC, T.SVAG, 5000000n);
   assert.throws(() => verifyLifi(mutate(k, (a) => { const s = a[5].map((x) => ({ ...x })); s[1].fromAmount = 5000000n * 99n / 100n; a[5] = s; }), 5000000n, lctx(T.USDC, T.SVAG, k)), /fee above/);
 });
-// ---- security review 02.12 (F1 cross-asset deposit, F2 self-set floor) ----
+// ---- hardening: cross-asset deposit, self-set floor ----
 import { buildTx } from '../src/routes.js';
 const ANTC_ADDR = T.ANTc;
 ltest('F1: a forged second deposit step (other token pulled from the user) is rejected', async () => {

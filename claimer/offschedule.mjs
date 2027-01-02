@@ -25,7 +25,7 @@ export function parseConfig(env) {
     try { return parseUnits(String(v).trim(), dec); } catch (e) { warnings.push(`${k}="${v}" invalid → ${def}`); return parseUnits(def, dec); } };
   const int = (k, def, lo, hi) => { const v = env[k]; if (v === undefined || v === '') return def; const n = Number(v);
     if (!Number.isInteger(n) || n < lo || n > hi) { warnings.push(`${k}="${v}" invalid → ${def}`); return def; } return n; };
-  const floor = (k, v, min, def, dec) => { if (v >= min) return v; warnings.push(`${k} below the floor ${formatUnits(min, dec)} → ${def}`); return parseUnits(def, dec); };   // LOW-3
+  const floor = (k, v, min, def, dec) => { if (v >= min) return v; warnings.push(`${k} below the floor ${formatUnits(min, dec)} → ${def}`); return parseUnits(def, dec); };   // 
   const r = {
     enabled: env.OFF_SCHEDULE_CLAIM !== '0',
     minReserve: amt('OFF_RESERVE_MIN_ANTC', '0.5', DEC),       // trigger: reserve below this
@@ -98,11 +98,11 @@ export function runNote({ dry, before, after, splits, code }) {
     `${after ? ` · reserve after ${fmtA(after.reserve)} ANTc [${after.src}]` : ''}`;
 }
 
-// alert text never carries URLs (an RPC URL may hold an API key) except basescan tx links, nor long hex blobs (LOW-2)
+// alert text never carries URLs (an RPC URL may hold an API key) except basescan tx links, nor long hex blobs
 export const redact = (m) => String(m)
   .replace(/https?:\/\/\S+/g, (u) => (/^https:\/\/basescan\.org\/tx\/0x[0-9a-fA-F]{64}$/.test(u) ? u : '<url>'))
   .replace(/0x[0-9a-fA-F]{80,}/g, '<hex>');
-// RESERVE_URL must point into the Railway private network (security review 02.12, Q2) — else ignored
+// RESERVE_URL must point into the Railway private network — else ignored
 export const okReserveUrl = (u) => { try { const x = new URL(u); return x.protocol === 'http:' && x.hostname.endsWith('.railway.internal'); } catch (e) { return false; } };
 
 // ---------- I/O (read-only; the claim itself is done by claim-split.mjs) ----------

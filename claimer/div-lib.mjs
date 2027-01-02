@@ -91,7 +91,7 @@ export function divDue({ now, hour, open, paidDays = [], doneDay = null, nextTry
   return d.getUTCHours() >= hour && doneDay !== day && !paidDays.includes(day);
 }
 
-/** public list of one day's payout (23.12): every holder with the amount and the tx that paid exactly them, biggest first */
+/** public list of one day's payout: every holder with the amount and the tx that paid exactly them, biggest first */
 export function payoutDay(ledger, date) {
   const p = (ledger?.payouts || []).find((x) => x.date === date); if (!p) return null;
   const rate = p.usd && Number(p.antc) ? p.usd / Number(p.antc) : 0;

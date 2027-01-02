@@ -1,4 +1,4 @@
-/* svagbot page, right side (20.12.2026): the setup as a little film. The robot waits ("connect your X to start"),
+/* svagbot page, right side: the setup as a little film. The robot waits ("connect your X to start"),
    each row runs and gets its check (X connected → your wallet → topped up), then "all set" and a rocket takes off.
    Decoration only: the real setup is the list on the left (js/cabinet.js). Loops only while on screen. */
 (function () {

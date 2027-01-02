@@ -1,4 +1,4 @@
-/* Trade section and "How it works" (31.12.2026). The swap card's own parts stay in site.css. */
+/* Trade section and "How it works". The swap card's own parts stay in site.css. */
 @font-face { font-family: "Inter Book"; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
 .tz { color: #fff; position: relative; isolation: isolate; overflow: hidden; padding: 104px 0 48px;
   background: radial-gradient(900px 620px at 34% 74%, #4F8DFF 0, rgba(45,104,255,.7) 38%, transparent 74%), linear-gradient(180deg, #0523B4 0, #0A3BF0 58%, #0A35DC 100%); }

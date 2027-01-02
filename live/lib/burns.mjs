@@ -1,5 +1,5 @@
-// $SVAG burns (23.12): every transfer of $SVAG to the dead address, straight from Base, newest first.
-// The four burns before this file are the seed (read from Base 23.12, their sum = the dead address balance to the last digit),
+// $SVAG burns: every transfer of $SVAG to the dead address, straight from Base, newest first.
+// The four burns before this file are the seed (read from Base, their sum = the dead address balance to the last digit),
 // so nobody has to scan the token's whole life; from there the list grows by itself.
 import fs from 'node:fs'; import path from 'node:path';
 import { SVAG } from './engine.mjs';

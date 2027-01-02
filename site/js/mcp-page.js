@@ -1,4 +1,4 @@
-// svagbot.com/mcp for people (new look 31.12.2026): pick a client → one thing to copy, prompts to tap, every tool from /api/v1.
+// svagbot.com/mcp for people: pick a client → one thing to copy, prompts to tap, every tool from /api/v1.
 // Separate file: the site CSP allows only same-origin scripts. Buttons with .mc-copy[data-copy] copy their text.
 (function () {
   'use strict';

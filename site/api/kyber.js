@@ -12,7 +12,7 @@ const OK = new Set([
 ]);
 const okSwapZone = (a, b) => OK.has(String(a || '').toLowerCase()) && OK.has(String(b || '').toLowerCase()) && String(a).toLowerCase() !== String(b).toLowerCase();
 
-// 19.12: launchpad token pages also swap here: ETH ↔ a token launched by @svag_bot (o1 says its integrator = agent wallet)
+// launchpad token pages also swap here: ETH ↔ a token launched by @svag_bot (o1 says its integrator = agent wallet)
 const AGENT = '0x53c689f7c1cf61b1cc2bf7124b997c0f7d3c1d73', ETH = '0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee';
 const lp = new Map();   // token → { ok, quote, at }
 const USDC = '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913';

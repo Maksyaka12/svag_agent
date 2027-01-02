@@ -217,7 +217,7 @@ test('payout agent siteCheck: API swap tx = site trade (EOA, smart wallet with/w
   assert.equal(concatHex(['0x', SITE_SUFFIX]).length > 2, true);
 });
 
-// ---------------- stocks leaderboard + live payouts (08.12) ----------------
+// ---------------- stocks leaderboard + live payouts ----------------
 test('payouts board: ranks wallets by total ANTc, newest payouts first, totals match the logs', async () => {
   const { board } = await import('../api/endpoints/board.mjs');
   const { _resetEarnIndex } = await import('../api/endpoints/earn.mjs');

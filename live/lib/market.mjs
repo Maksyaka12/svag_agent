@@ -1,5 +1,5 @@
 // Pure numbers: swaps of one pool → price, 24h / lifetime volume and trades, 24h change, in o1's own market_data shape.
-// Checked 22.12.2026 against o1 on all 16 tokens: trades and volume (|quote leg| of the v4 Swap event) match exactly.
+// Checked against o1 on all 16 tokens: trades and volume (|quote leg| of the v4 Swap event) match exactly.
 export const DAY = 86400_000;
 export const SWAP_TOPIC = '0x40e9cecb9f5f1f1c5b9c97dec2917b7ee92e57ba5563708daca94dd84ad7112f';
 const word = (h, i) => BigInt('0x' + h.slice(2 + 64 * i, 66 + 64 * i));

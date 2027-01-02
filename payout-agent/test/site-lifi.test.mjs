@@ -1,4 +1,4 @@
-// LI.FI as a site route (02.12): the swap zone now uses KyberSwap + LI.FI. A site trade through the LI.FI Diamond must be
+// LI.FI as a site route: the swap zone now uses KyberSwap + LI.FI. A site trade through the LI.FI Diamond must be
 // recognised exactly like a Kyber one (router + bc_ofkgcsgc), for EOAs and smart wallets; a LI.FI trade WITHOUT our code
 // (e.g. made on another LI.FI front-end) is not a site trade. Calldata = the GenericSwapFacetV3 shape live quotes return
 // (encoded with the site's own LIFI_ABI), sent through the site's real send path. Offline.

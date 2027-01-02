@@ -1,7 +1,7 @@
-// Site-trade detection for the 75% site bonus (pure, no I/O — unit-tested).
+// Site-trade detection for the site bonus (pure, no I/O — unit-tested).
 // A trade counts as a SITE trade only if, in the same tx as our pool's Swap log (the worker calls this per Swap log):
 //   EOA path:   tx.to is a router pinned in the site swap (apps/swap-app/src/routes.js: KyberSwap / LI.FI Diamond; OpenOcean
-//               kept for site trades made before 02.12)
+//               kept for site trades made on the earlier route)
 //               AND tx.input carries our ERC-8021 site code bc_ofkgcsgc (decoded codes, or the legacy exact suffix).
 //   4337 path:  tx.to is an ERC-4337 EntryPoint (v0.6–v0.9, bundler tx) AND one UserOperation in handleOps has
 //               sender == the trader, its callData calls a pinned router, and carries our site code — either at the end
@@ -18,7 +18,7 @@ import { Attribution } from 'ox/erc8021';
 const lc = (a) => (a || '').toLowerCase();
 export const SITE_CODE = 'bc_ofkgcsgc';
 export const SITE_SUFFIX = lc(Attribution.toDataSuffix({ codes: [SITE_CODE] })).slice(2);
-// must match apps/swap-app/src/routes.js (KYBER_ROUTER, OO_ROUTER = pre-02.12 site trades, LIFI_DIAMOND)
+// must match apps/swap-app/src/routes.js (KYBER_ROUTER, OO_ROUTER = earlier site trades, LIFI_DIAMOND)
 export const SITE_ROUTERS = ['0x6131B5fae19EA4f9D964eAc0408E4408b66337b5', '0x6352a56caadC4F1E25CD6c75970Fa768A3304e64',
   '0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE'].map(lc);
 export const ENTRYPOINTS = new Map([

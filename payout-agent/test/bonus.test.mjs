@@ -1,4 +1,4 @@
-// Site bonus (75%) tests: rate choice, site detection (router + ERC-8021 code, EntryPoint userOps), reserve guard,
+// Site bonus tests: rate choice, site detection (router + ERC-8021 code, EntryPoint userOps), reserve guard,
 // alert-on-change, default 5000 = today's payouts, DB migration on an old ledger. Offline: no network, no keys.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

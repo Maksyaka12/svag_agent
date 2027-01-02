@@ -1,4 +1,4 @@
-/* svagbot.com home (20.12.2026): the one mascot — white voxel robot, blue square eyes, no glasses.
+/* svagbot.com home: the one mascot — white voxel robot, blue square eyes, no glasses.
    window.svagVoxel(el) builds a deep voxel 3D bot into el: sways on its own, turns to the cursor, blinks, nods (flash('happy')).
    Used by the hero (with the "✻ Thinking…" status) and by the launchpad block (js/home-lp.js). */
 (function () {

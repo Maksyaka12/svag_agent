@@ -15,7 +15,7 @@ export function openDb(file) {
     CREATE INDEX IF NOT EXISTS payouts_to ON payouts(to_addr);
     -- wallets never paid again automatically: ANTc policy rejected (no retries) or sanctions hit
     CREATE TABLE IF NOT EXISTS blocked (addr TEXT PRIMARY KEY, reason TEXT, at TEXT);`);
-  // migration (site bonus, 01.12.2026): additive columns only, safe on an existing live DB. Old rows keep NULL
+  // migration (site bonus): additive columns only, safe on an existing live DB. Old rows keep NULL
   // (= indexed before the bonus, rebate at REBATE_BPS of that time); new rows store the rate actually applied.
   //   site = strict site-trade check (lib/site.mjs), site_why = reason, bps = rebate rate applied to fee_ours
   const cols = new Set(db.prepare('PRAGMA table_info(trades)').all().map((c) => c.name));

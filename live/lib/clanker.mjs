@@ -1,4 +1,4 @@
-// Clanker V5 launches in o1's own record shape (23.12.2026), so the engine, the cards, the token page and the swap card
+// Clanker V5 launches in o1's own record shape, so the engine, the cards, the token page and the swap card
 // work the same for both launchpads. Source: Clanker's public index (no key); the launch block comes from the receipt.
 export const CLANKER = 'https://www.clanker.world/api/tokens', ZERO = '0x' + '0'.repeat(40);
 const TOKENS = { [ZERO]: ['ETH', 18], '0x833589fcd6edb6e08f4c7c32d4f71b54bda02913': ['USDC', 6], '0x4200000000000000000000000000000000000006': ['WETH', 18] };
@@ -10,7 +10,7 @@ export function toRecord(row, mk, { block, quoteDec, quoteUsd }) {
   const ca = lc(row.contract_address), qa = lc(row.pool_config?.pairedToken || ZERO), p = x.admittedPolicy || {}, pf = p.protocolFeeConfiguration || {}, as = p.antiSnipeConfiguration || {}, sp = x.split || {};
   const known = TOKENS[qa], qdec = known?.[1] ?? quoteDec ?? 18, sym = known?.[0] || row.pair_asset?.symbol || row.pair || '?';
   const quote = { address: qa, symbol: sym, decimals: qdec }, m = mk?.market || {};
-  // 25.12: before the first trade there is no swap to read a price from → the launch's own start (market cap in the pair asset)
+  // before the first trade there is no swap to read a price from → the launch's own start (market cap in the pair asset)
   const cap0 = +row.starting_market_cap || (quoteUsd ? (+m.marketCap || 0) / quoteUsd : 0), px0 = cap0 / ((Number(row.supply) || 1e27) / 1e18);
   const start = cap0 > 0 ? { price: { quote: px0, usd: px0 * (quoteUsd || 0) }, market_cap: { quote: cap0, usd: cap0 * (quoteUsd || 0) } } : { price: {}, market_cap: {} };
   return {

@@ -9,7 +9,7 @@ const pad = (a) => '0x' + '0'.repeat(24) + a.slice(2).toLowerCase();
 const log = (token, from, to, amt) => ({ address: token, topics: [T, pad(from), pad(to)], data: '0x' + amt.toString(16).padStart(64, '0') });
 const PM = '0x498581ff718922c3f8e6a244956af099b2652b2b';
 
-test('counts ANTc delivered to the agent in the claim receipt (real claim 04.12: 1.65693421 ANTc)', () => {
+test('counts ANTc delivered to the agent in the claim receipt (real claim: 1.65693421 ANTc)', () => {
   const rc = { logs: [log(ANTC.toLowerCase(), PM, ME.toLowerCase(), 165693421n)] };
   assert.equal(receivedInReceipt(rc, ANTC, ME), 165693421n);
 });

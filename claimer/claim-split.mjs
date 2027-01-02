@@ -45,7 +45,7 @@ else PAYOUT = getAddress(PAYOUT_PIN);
 for (const a of [TREASURY_WALLET, PAYOUT].filter(Boolean)) if ([lc(AGENT_WALLET), lc(ANTC)].includes(lc(a))) stop('bad recipient ' + a);
 if (PAYOUT && lc(PAYOUT) === lc(TREASURY_WALLET)) stop('payout wallet must differ from the treasury wallet');
 
-// ---------- one-off: split a past claim that was claimed but never split (04.12.2026 stale-RPC case) ----------
+// ---------- one-off: split a past claim that was claimed but never split (stale-RPC case) ----------
 //   node claim-split.mjs --resplit <claimTxHash>            # dry run: shows what that claim delivered and the 50/50 split
 //   node claim-split.mjs --resplit <claimTxHash> --execute  # sends the two transfers
 // Splits exactly what that claim tx delivered to the agent wallet (its Transfer logs), to the same two pinned addresses.

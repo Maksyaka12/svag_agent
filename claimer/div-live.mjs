@@ -1,4 +1,4 @@
-// $SVAG holder dividends: the LIVE run as a resumable list of steps (22.12.2026: "it must always finish").
+// $SVAG holder dividends: the LIVE run as a resumable list of steps ("it must always finish").
 // claim every currency → swap to ANTc → 30% buy + burn $SVAG · 50% payout wallet → holders · 20% infrastructure.
 //
 // Why it cannot lose money or pay twice:
@@ -6,7 +6,7 @@
 //    broadcast. After a crash / restart / RPC error the next start asks the chain what happened to that exact tx:
 //    mined → its result is used; never landed and its nonce is gone → only then the step is done again.
 //  • amounts come from receipts of our own txs, never from balances, so other agent-wallet money is never touched.
-//  • a node that lags (22.12: "exceeds the balance" 0.4 s after the claim) → wait for the balance, then try again.
+//  • a node that lags ("exceeds the balance" 0.4 s after the claim) → wait for the balance, then try again.
 // → 'done' | 'nothing' | 'retry' (the scheduler starts it again in 10 minutes, it goes on where it stopped)
 import { concatHex, encodeFunctionData, erc20Abi, getAddress, keccak256, formatUnits } from 'viem';
 import { splitPot, weights, allocate } from './div-lib.mjs';

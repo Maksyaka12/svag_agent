@@ -1,4 +1,4 @@
-/* Leaderboard, new look (31.12.2026): on /stocksmaxxing, / and /trade. Structure and lists stay in site.css, this file only restyles them. */
+/* Leaderboard, new look: on /stocksmaxxing, / and /trade. Structure and lists stay in site.css, this file only restyles them. */
 .sboard-sec { color: #fff; padding: 104px 0 100px; background: radial-gradient(860px 620px at 30% 66%, #2A5CFF 0, rgba(28,70,255,.55) 42%, transparent 76%), linear-gradient(180deg, #0A1C7E 0, #0A1A74 100%); }
 body[data-page="leaderboard"] .sboard-sec { padding-top: 124px; }
 .sboard-sec .tz-cv { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .5s; }

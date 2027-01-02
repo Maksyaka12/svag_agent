@@ -1,4 +1,4 @@
-/* svagbot.com home (20.12.2026, localhost): hero in two columns — copy + contract on the left, the voxel mascot on the right.
+/* svagbot.com home: hero in two columns — copy + contract on the left, the voxel mascot on the right.
    Background (rays, glow, flying bills) stays as it was. Top menu: one wide bar, brand left, pages centre, @svag_bot right. */
 
 /* ---------- hero: two columns ---------- */
@@ -68,8 +68,8 @@
 }
 @media (prefers-reduced-motion: reduce) { .h-h1, .hero-side .stack { animation: none; } }
 
-/* ---------- launchpad block (23.12): one dark window like /svagbot, headline and buttons shared with /launchpad (.lp5-*),
-   right = the real first launch on X (18.12): post → robot → reply ---------- */
+/* ---------- launchpad block: one dark window like /svagbot, headline and buttons shared with /launchpad (.lp5-*),
+   right = the real first launch on X: post → robot → reply ---------- */
 .home-lp { padding: 96px 0; }
 .hlw-wrap { max-width: 1240px; }
 .hlw { border-radius: 26px; background: rgba(6,13,51,.86); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 30px 80px rgba(0,10,60,.4); color: #fff; overflow: hidden; }

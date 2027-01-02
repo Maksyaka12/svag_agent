@@ -1,5 +1,5 @@
-/* launchpad: pick a pair + settings → the exact post for @svag_bot, opened on X (22.12.2026).
-   Launchpad (o1 / Clanker, 23.12) + pair. Pairs = the real o1 list, all of them are on Clanker too (data/pairs.json, logos img/pairs/, built by apps/tools/build-pairs.mjs). */
+/* launchpad: pick a pair + settings → the exact post for @svag_bot, opened on X.
+   Launchpad (o1 / Clanker) + pair. Pairs = the real o1 list, all of them are on Clanker too (data/pairs.json, logos img/pairs/, built by apps/tools/build-pairs.mjs). */
 (function () {
   'use strict';
   var box = document.querySelector('[data-lpp]'); if (!box) return;
@@ -39,7 +39,7 @@
     o.push('launchpad: ' + PADS[pad], 'pair: ' + pair);
     if (buy && sell && buy === sell && buy !== 1.5) o.push('tax: ' + buy + '%');
     if (buy && sell && buy !== sell) o.push('buy tax: ' + buy + '%', 'sell tax: ' + sell + '%');
-    // one person ("@bob") or several with their percent ("30% @bob, 20% @ann", 25.12, Clanker only); what is left stays with me
+    // one person ("@bob") or several with their percent ("30% @bob, 20% @ann", Clanker only); what is left stays with me
     var to = val('to'), WHO = /^(0x[0-9a-f]{40}|(?:https?:\/\/)?(?:(?:www\.)?(?:x|twitter)\.com\/)?@?\w{1,15})$/i, clean = function (w) { return /^0x.{40}$/i.test(w) ? w : '@' + w.replace(/^.*[\/@]/, ''); }, note = '';
     var parts = to.split(/\s*[,;]\s*/).filter(Boolean).map(function (p) { var m = /^(\d+(?:\.\d+)?)\s*%\s*(\S+)$/.exec(p) || /^(\S+)\s+(\d+(?:\.\d+)?)\s*%?$/.exec(p); return m ? (/^\d/.test(m[1]) && !/^0x/i.test(m[1]) ? { n: +m[1], w: m[2] } : { n: +m[2], w: m[1] }) : { w: p }; });
     var many = parts.length > 1 || (parts[0] && parts[0].n > 0 && parts[0].n < fee.me), used = parts.reduce(function (s, p) { return s + (p.n || 0); }, 0), good = parts.every(function (p) { return WHO.test(p.w); });

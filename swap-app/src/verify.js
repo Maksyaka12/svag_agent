@@ -1,5 +1,5 @@
-// S1 (security review): decode the KyberSwap router calldata returned by /route/build and verify it BEFORE signing.
-// MetaAggregationRouterV2.swap(SwapExecutionParams) — selector 0xe21fd0e9 (checked 26.11 against live build calldata).
+// S1: decode the KyberSwap router calldata returned by /route/build and verify it BEFORE signing.
+// MetaAggregationRouterV2.swap(SwapExecutionParams) — selector 0xe21fd0e9 (checked against live build calldata).
 // The router itself enforces that dstReceiver gets ≥ minReturnAmount, so checking these fields bounds what can happen.
 import { decodeFunctionData, parseAbi } from 'viem';
 
@@ -44,7 +44,7 @@ export function verifyCalldata(d, amt, ctx) {
 
 // ---- LI.FI Diamond (Base 0x1231DEB6f5749EF6cE6943a275A1D3E7486F4EaE) ----
 // Pinned from LI.FI's official deployments (github.com/lifinance/contracts deployments/base.json "LiFiDiamond";
-// docs.li.fi/smart-contracts/deployments-contract-addresses), checked 02.12 — never taken from the API.
+// docs.li.fi/smart-contracts/deployments-contract-addresses), checked — never taken from the API.
 // Same-chain swaps use GenericSwapFacetV3: swapTokens{Single,Multiple}V3{ERC20ToERC20,ERC20ToNative,NativeToERC20}
 // (bytes32 txId, string integrator, string referrer, address receiver, uint256 minAmountOut, SwapData | SwapData[]).
 // The facet sends the output to `receiver` and reverts if it is below `minAmountOut`, so checking these fields bounds the
@@ -79,7 +79,7 @@ export function verifyLifi(q, amt, ctx) {
   const steps = Array.isArray(sd) ? sd : [sd];
   const fn = d.functionName;
   if (ctx.native !== fn.endsWith('NativeToERC20') || !!ctx.nativeOut !== fn.endsWith('ERC20ToNative')) fail('function does not match the tokens');
-  // 22.12.2026: LI.FI now leaves this label empty in the calldata. It is an event tag only (moves no funds; the fee check
+  // LI.FI now leaves this label empty in the calldata. It is an event tag only (moves no funds; the fee check
   // below still rejects any integrator fee), so empty is fine; someone else's name is not.
   if (integrator !== LIFI_INTEGRATOR && integrator !== '') fail('unexpected integrator');
   if (referrer !== '' && referrer !== '0x' && !eq(referrer, ZERO)) fail('unexpected referrer');   // '0x' = LI.FI's empty value since 12.2026
@@ -89,7 +89,7 @@ export function verifyLifi(q, amt, ctx) {
   if (!eq(steps[0].sendingAssetId, tin)) fail('token in mismatch');
   if (!eq(steps[steps.length - 1].receivingAssetId, tout)) fail('token out mismatch');
   if (steps[0].fromAmount !== amt) fail('amount in mismatch');
-  // security review F1: the facet pulls fromAmount of sendingAssetId from the user for EVERY requiresDeposit step → only
+  // the facet pulls fromAmount of sendingAssetId from the user for EVERY requiresDeposit step → only
   // step 0 may deposit (exactly amt of token in), and assets must chain step to step (no second asset pulled in)
   if (steps[0].requiresDeposit !== true) fail('route does not deposit your token');
   if (steps.slice(1).some((s) => s.requiresDeposit !== false)) fail('spends more than amount in');

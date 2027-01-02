@@ -1,6 +1,6 @@
 // $SVAG payout agent — always-on. Watches Base blocks, finds every swap on the SVAG/ANTc pool (any venue),
 // credits the trader 50% of the fee the o1 hook paid us (= 0.25% of the trade's ANTc leg) and pays it out in ANTc.
-// Site bonus (01.12): trades made on svagbot.com get REBATE_BPS_SITE (75% → 0.375%) while the payout wallet's reserve
+// Site bonus: trades made on svagbot.com get REBATE_BPS_SITE while the payout wallet's reserve
 // covers it (reserve guard, lib/bonus.mjs); otherwise the normal rate. Each trade stores the rate applied (trades.bps).
 // Design: DESIGN.md · Ops: README.md
 //
@@ -131,7 +131,7 @@ async function reconcile() {
 // reserve = payout wallet ANTc − owed to traders − in-flight payouts; threshold = max(floor, N days of average credited
 // rebates over the last 7 days). Alert ONLY on a state change (state kept in meta, so restarts don't re-alert).
 // Rule: ANY error or a slow read (> GUARD_TIMEOUT_MS) → today's normal rate and payouts carry on as before.
-// Security review 01.12:
+// Hardening:
 //   F1 every pass with trades re-reads the reserve (fresh=true) and spends it trade by trade (applySiteBonus), so a burst
 //      or a catch-up after downtime can't grant more bonus than the reserve holds above the threshold;
 //   F4 a failed/slow read is cached for 30 s (one 5 s wait at most, not one per tick); a good one for 60 s (tick refresh);

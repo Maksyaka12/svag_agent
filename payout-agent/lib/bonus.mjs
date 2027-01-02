@@ -1,5 +1,5 @@
-// Site bonus: trades made on svagbot.com get REBATE_BPS_SITE (7500 = 75% of our fee share =
-// 0.375% of the ANTc leg) instead of REBATE_BPS (5000 = 50% = 0.25%). The claim split stays 50/50, so the extra 25%
+// Site bonus: trades made on svagbot.com get REBATE_BPS_SITE (basis points of our fee share,
+// paid in ANTc) instead of REBATE_BPS. The claim split does not change, so the extra part
 // comes from the payout wallet's RESERVE (rebates nobody could take: excluded/contract wallets, < $0.01 dust, caps).
 // Reserve guard: reserve < ~N days of average payouts → site trades fall back to REBATE_BPS (never below it, never
 // negative). Alert only when the state changes. Pure functions here (unit-tested); I/O lives in worker.mjs.
@@ -65,7 +65,7 @@ export async function failSafe(fn, ms = 5000, onError = () => {}) {
   finally { clearTimeout(t); }
 }
 
-// ---------- F2/F3 (security review 01.12): bonus config parsing that can never crash the worker or overpay ----------
+// ---------- F2/F3: bonus config parsing that can never crash the worker or overpay ----------
 // Only the NEW variables are parsed here; REBATE_BPS keeps its original parsing in core.mjs (just capped at 10000).
 export const SITE_BPS_MAX = 7500n;
 // REBATE_BPS_SITE is clamped to [REBATE_BPS, 7500] (a typo like 75000 can't overpay; a site trade never gets less).
@@ -89,7 +89,7 @@ export function parseBonusConfig(env, baseBps) {
   return { siteBps, days, floor, warnings };
 }
 
-// ---------- F1 (security review 01.12): per-pass reserve budget ----------
+// ---------- F1: per-pass reserve budget ----------
 // The guard gives the reserve at the start of a pass. Every credit in the pass is owed from the same balance, so the
 // budget is decremented by each ok trade's normal rebate, and a site trade gets the bonus only if the reserve stays
 // ≥ threshold after its EXTRA (rebate@site − rebate@normal); otherwise it keeps the normal rate (flips mid-batch).
@@ -113,7 +113,7 @@ export async function failSafeValue(fn, ms = 5000, onError = () => {}, fallback 
   finally { clearTimeout(t); }
 }
 
-// ---------- F4/F6 (security review 01.12): guard cache + single flight ----------
+// ---------- F4/F6: guard cache + single flight ----------
 // guard({ fresh }) → Promise<result|null>. One evaluation at a time (callers share the in-flight promise → no duplicate
 // alerts); a failure (or an evaluation still running) is cached `failMs` so a bad RPC costs one wait, not one per tick;
 // a good result is reused for `okMs` unless fresh=true. evaluate() resolves { ok: true, ... } or throws.

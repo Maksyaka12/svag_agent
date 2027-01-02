@@ -1,4 +1,4 @@
-/* Trade section (31.12.2026): starts the 3D scene, small live touches around the swap card, live numbers. Never touches the swap itself. */
+/* Trade section: starts the 3D scene, small live touches around the swap card, live numbers. Never touches the swap itself. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, sec = $('#swap'); if (!sec) return;

@@ -1,6 +1,6 @@
 // REGRESSION (rule: current payouts must stay 100% the same). 58 REAL mainnet trades (receipts + every
 // chain read recorded by tools/make-regression-fixtures.mjs) replayed offline through
-//   • the FROZEN pre-bonus analyse()  (test/fixtures/core-legacy.mjs, lib/core.mjs as deployed before 01.12)
+//   • the FROZEN pre-bonus analyse()  (test/fixtures/core-legacy.mjs, lib/core.mjs as deployed before the site bonus)
 //   • the new analyse()               (lib/core.mjs)
 // and then through the unchanged ledger + payout planner. No network, no keys.
 import { test } from 'node:test';
@@ -118,7 +118,7 @@ test('EntryPoint tx whose input cannot be decoded → no bonus, trade still paid
   assert.equal(n.bps, 5000); assert.equal(n.site, false); assert.deepEqual(pickOld(n), pickOld(o));
 });
 
-// the exact worker path since the security review: analyse() with NO options (old call) + applySiteBonus(budget)
+// the exact worker path since the analyse() with NO options (old call) + applySiteBonus(budget)
 import { applySiteBonus } from '../lib/bonus.mjs';
 test('worker path (analyse + applySiteBonus): no budget or bonus unset → identical; big budget → only site rebates differ', async () => {
   const neu = await load('../lib/core.mjs', { REBATE_BPS: undefined, REBATE_BPS_SITE: '7500' });

@@ -14,7 +14,7 @@ export const TOKENS = {
 export const OTHER = ['ETH', 'USDC', 'ANTc'];            // what $SVAG can be traded against here
 export const POOL_ID = '0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b';   // SVAG/ANTc v4 pool (DexScreener listing)
 export const PAYOUT_WALLET = '0x8462EB544F39c498a85863fDA7752435E7fEec23';   // pays ANTc to traders (ERC-8004 agent #1231937)
-export const PAYOUT_START_BLOCK = 62590000n;              // first payout transfer is block 62590656 (26.11.2026 15:55 UTC; Base ~5 blocks/s)
+export const PAYOUT_START_BLOCK = 62590000n;              // first payout transfer is block 62590656 (15:55 UTC; Base ~5 blocks/s)
 // ERC-8021 site Builder Code: API swaps carry the SAME code as svagbot.com, so the worker treats them as site trades
 export const SITE_BUILDER_CODE = 'bc_ofkgcsgc';
 export const SITE_SUFFIX = Attribution.toDataSuffix({ codes: [SITE_BUILDER_CODE] });

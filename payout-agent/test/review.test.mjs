@@ -1,4 +1,4 @@
-// Security-review fixes (01.12): F1 per-pass reserve budget, F2 bps clamps, F3 config parsing never crashes,
+// F1 per-pass reserve budget, F2 bps clamps, F3 config parsing never crashes,
 // F4 failure cache, F6 single flight. Offline.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

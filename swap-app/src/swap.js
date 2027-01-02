@@ -5,7 +5,7 @@
 import { formatUnits, parseUnits, getAddress } from 'viem';
 
 import { quoteAll, buildTx, autoSlippageBps, KYBER_ROUTER } from './routes.js';
-import { watchPrize, checkWalletPrize } from './prize.js';   // site prize popup (12.12) — never affects the swap
+import { watchPrize, checkWalletPrize } from './prize.js';   // site prize popup — never affects the swap
 
 const KYBER = 'https://aggregator-api.kyberswap.com/base/api/v1';
 const CLIENT_ID = 'svagbot';

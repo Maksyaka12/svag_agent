@@ -45,7 +45,7 @@ function routeView(q, tout, bps) {
     gasUsd: q.gasUsd, ...(q.path?.length ? { via: q.path } : {}) };
 }
 
-// 25.12: any token launched through @svag_bot, against its paired asset (default), ETH or USDC: same as the token page
+// any token launched through @svag_bot, against its paired asset (default), ETH or USDC: same as the token page
 export async function launchedPair(args) {
   const { l, d } = await find(args.address), q = d.launch?.quote || {}, qa = String(q.address || '').toLowerCase(), same = (t) => t.addr.toLowerCase() === qa;
   if (args.side !== 'buy' && args.side !== 'sell') throw bad('side must be "buy" or "sell" (buy = get the launched token)');

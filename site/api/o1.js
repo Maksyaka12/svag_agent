@@ -1,7 +1,7 @@
-// Same-origin proxy to o1's keyed launchpad API for the token pages (19.12.2026). The key stays server-side
+// Same-origin proxy to o1's keyed launchpad API for the token pages. The key stays server-side
 // (env O1_API_KEY). Only a few read routes + the dividend claim prepare pass, and only for tokens launched through
 // @svag_bot (o1 integrator = agent wallet) or $SVAG itself. Everything else → 400.
-//   GET  /api/o1?__p=token&token=0x…              → GET  /tokens/8453/{token}   (fallback when the public API says 429, 20.12)
+//   GET  /api/o1?__p=token&token=0x…              → GET  /tokens/8453/{token}   (fallback when the public API says 429)
 //   GET  /api/o1?__p=holders&token=0x…            → GET  /tokens/8453/{token}/holders?limit=100
 //   GET  /api/o1?__p=trades&token=0x…[&cursor=]   → GET  /tokens/8453/{token}/trades?limit=100
 //   GET  /api/o1?__p=dividends&wallet=0x…         → GET  /wallets/{wallet}/dividends?chain_id=8453   (only our tokens kept)

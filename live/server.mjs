@@ -1,4 +1,4 @@
-// svag-live (22.12.2026): one source of launchpad numbers for every visitor of svagbot.com.
+// svag-live: one source of launchpad numbers for every visitor of svagbot.com.
 //   GET /state      everything at once (launch list + every token, o1-shaped)       GET /stream   the same live (SSE)
 //   GET /img/0x….webp   our copy of the token picture                                GET /health
 //   GET /burns      every $SVAG burn, newest first
@@ -13,7 +13,7 @@ const get = async (u, h = {}) => { const r = await fetch(u, { headers: { accept:
 const LAUNCHER = E.LAUNCHER_URL || 'https://svag-launcher-production.up.railway.app';
 let gt = { at: 0, v: {} };   // 24 h change of non-ETH paired assets, every 5 min
 const RPCS = [...(E.LIVE_RPC || '').split(',').map((s) => s.trim()).filter(Boolean), 'https://base-rpc.publicnode.com', 'https://gateway.tenderly.co/public/base', 'https://base.gateway.tenderly.co'];
-// 23.12: tokens launched on Clanker get their record from Clanker's public index, in o1's shape (lib/clanker.mjs)
+// tokens launched on Clanker get their record from Clanker's public index, in o1's shape (lib/clanker.mjs)
 let px = {};
 const clanker = makeClanker({ rpc: makeRpc(RPCS), getJson: async (u) => (await get(u)).json(), quoteUsd: async (a) => {
   if (a === ZERO || a === '0x4200000000000000000000000000000000000006') return engine.st.quotes[ZERO]?.usd || +(await (await get('https://api.exchange.coinbase.com/products/ETH-USD/stats')).json()).last;

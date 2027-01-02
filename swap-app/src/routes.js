@@ -2,7 +2,7 @@
 // failing never blocks the swap); the highest amount out wins. Both pass our integrator name "svagbot" (Kyber
 // source/x-client-id, LI.FI integrator) — no integrator fee (LI.FI keeps its own fixed 0.25%, already in its amount out).
 // Every build is verified (S1) against the pinned router/Diamond + the user's tokens/amount/recipient/slippage before it can
-// be simulated or signed. OpenOcean was removed 02.12 (Base Dashboard attributes aggregator swaps via Kyber/LI.FI only).
+// be simulated or signed. OpenOcean was removed (Base Dashboard attributes aggregator swaps via Kyber/LI.FI only).
 import { verifyCalldata, verifyLifi, LIFI_DIAMOND, LIFI_INTEGRATOR } from './verify.js';
 
 // KyberSwap endpoint: the browser goes through our same-origin proxy (site/api/kyber.js keeps the API key server-side);
@@ -26,7 +26,7 @@ const KNOWN_TOKENS = ['0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913', '0xb20000000
 const eq = (a, b) => !!a && !!b && a.toLowerCase() === b.toLowerCase();
 const timeout = (ms) => AbortSignal.timeout(ms);
 
-// Auto slippage for this pair: launch-time volatility (26.11: 1-min price range > 1% in 44% of active minutes,
+// Auto slippage for this pair: launch-time volatility (1-min price range > 1% in 44% of active minutes,
 // > 2% in 22%) + the trade's own price impact. 2.5% floor, 5% cap.
 export const autoSlippageBps = (impact) => Math.min(500, Math.max(250, Math.round(150 + (impact || 0) * 15000)));
 
@@ -61,7 +61,7 @@ async function lifiQuote(tin, tout, amt, slippageBps, account) {
 }
 
 // SVAG's USD price = live price in our main pool (Uniswap v4 StateView.getSlot0, read on chain) × ANTc's USD price.
-// Aggregator / DexScreener SVAG prices lag the pool when it moves fast (13.12: "8.23%" and "6.73%" impact on $1–3 buys
+// Aggregator / DexScreener SVAG prices lag the pool when it moves fast ("8.23%" and "6.73%" impact on $1–3 buys
 // whose real cost was ~1–2.5%). Falls back to DexScreener if the chain read fails.
 const SVAG_ADDR = '0xb200000000000000000000c6BFaaf26aAd50f901', ANTC_ADDR = '0xb20000000000000000000016e38FD364d271Ba28';
 const MAIN_PAIR = '0xfc93768ac628364eaec1494d560f4749b20576165c18bdde9c61f623abdef66b';
@@ -134,7 +134,7 @@ export async function buildTx(q, tin, tout, amt, slippageBps, account) {
   }
   if (q.src !== 'LI.FI') throw new Error('unknown route source');
   const j = await lifiFetch(tin, tout, amt, slippageBps, account);   // quote + tx in one call → always fresh
-  // security review F2: LI.FI's own estimate can't set its own floor alone. The fresh estimate must stay within 0.5% of
+  // LI.FI's own estimate can't set its own floor alone. The fresh estimate must stay within 0.5% of
   // the quote that was ranked, and when Kyber also quoted, LI.FI's min out must be at least Kyber's out minus slippage
   // minus 1% (so LI.FI stays a fallback when the Kyber build fails, but a forged response can leak at most ~1% vs Kyber).
   const fresh = BigInt(j.estimate.toAmount);

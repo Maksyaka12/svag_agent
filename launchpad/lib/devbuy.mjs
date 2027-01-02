@@ -1,4 +1,4 @@
-// 25.12: dev buy on Clanker for EVERY pair, stocks too. Clanker's SDK only knows ETH and USDC, but its on-chain buy
+// dev buy on Clanker for EVERY pair, stocks too. Clanker's SDK only knows ETH and USDC, but its on-chain buy
 // contract takes any route of up to 4 hops through Uniswap v3, PancakeSwap v3 and Aerodrome pools. We find the pools on chain,
 // try the whole launch + buy with each route on live Base (nothing signed) and keep the one that buys the most tokens.
 import { encodeAbiParameters, parseAbi, parseAbiItem, decodeEventLog, encodeFunctionData } from 'viem';

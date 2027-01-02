@@ -31,12 +31,12 @@ export const C = {
   MIN_ETH_RESERVE: parseUnits(env('MIN_ETH_RESERVE', '0.0002'), 18),
   DENYLIST_MAX_AGE_H: Number(env('DENYLIST_MAX_AGE_H', '36')),
   CHUNK: BigInt(env('LOGS_CHUNK', '1500')), // Alchemy free tier: max 10 blocks per eth_getLogs → LOGS_CHUNK=10                                                  // base-docs: keep eth_getLogs ranges < 2,000 blocks
-  // payout wallet's own Builder Code (registered 26.11.2026 for 0x8462…ec23); override with BUILDER_CODE
+  // payout wallet's own Builder Code (registered for 0x8462…ec23); override with BUILDER_CODE
   // also attribute to the app's Base Dashboard project code (bc_ofkgcsgc); ERC-8021 is multi-code
   AGENT_SUFFIX: Attribution.toDataSuffix({ codes: ['bc_ofkgcsgc', env('BUILDER_CODE', 'bc_aflpdfd0')] }),
   SITE_SUFFIX: Attribution.toDataSuffix({ codes: ['bc_ofkgcsgc'] }).toLowerCase().slice(2),
 };
-// REBATE_BPS: original parsing above, only capped at 10000 (security review F2: never more than our whole fee share).
+// REBATE_BPS: original parsing above, only capped at 10000 (never more than our whole fee share).
 if (C.REBATE_BPS > 10000n) C.REBATE_BPS = 10000n;
 // site bonus — parsed separately so a bad value can never crash the worker (F3) or overpay (F2):
 //   REBATE_BPS_SITE (default 5000 = no change; production 7500, clamped to [REBATE_BPS, 7500]),

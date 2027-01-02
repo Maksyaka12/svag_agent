@@ -1,4 +1,4 @@
-/* svagbot.com/mcp for people, new look (31.12.2026). Loaded after site.css, pages.css, nav.css. */
+/* svagbot.com/mcp for people, new look. Loaded after site.css, pages.css, nav.css. */
 .mc, .ma, .mt, .ms { position: relative; isolation: isolate; }
 .mc .wrap, .ma .wrap, .mt .wrap, .ms .wrap { width: 100%; max-width: 1280px; }
 .mc-h { font-size: clamp(40px, 6vw, 84px); font-weight: 500; line-height: .98; letter-spacing: -.045em; }

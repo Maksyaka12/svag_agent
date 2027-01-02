@@ -1,4 +1,4 @@
-/* Leaderboard (31.12.2026): starts the 3D podium when the section is near. The old flat podium stays in the page as the fallback without WebGL. */
+/* Leaderboard: starts the 3D podium when the section is near. The old flat podium stays in the page as the fallback without WebGL. */
 (function () {
   'use strict';
   var sec = document.getElementById('stocks'), box = sec && sec.querySelector('.lb-stage'), started = false; if (!box) return;

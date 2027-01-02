@@ -13,7 +13,7 @@ export const CLANKER_FACTORY = '0x572e88D3cD7f23E4241EB6ceDD96667271bF09A0';   /
 export const CLANKER_SUFFIX = Attribution.toDataSuffix({ codes: ['bc_ofkgcsgc', 'bc_zbb142kp'] });
 const eq = (a, b) => String(a).toLowerCase() === String(b).toLowerCase();
 export const clankerUrl = (token) => 'https://www.clanker.world/clanker/' + token;
-/** pairs the SDK can buy into by itself; for all others devbuy.mjs finds the route (25.12) */
+/** pairs the SDK can buy into by itself; for all others devbuy.mjs finds the route */
 export const sdkBuyPair = (quote) => eq(quote, ZERO) || eq(quote, KNOWN.USDC.addr);
 export const MAX_SPLIT = 7;   // Clanker V5: 1 to 7 fee recipients, written in the token
 
@@ -26,11 +26,11 @@ export function clankerToken(s, policy) {
     name: s.name, symbol: s.symbol, image: s.imageUrl, chainId: 8453,
     metadata: { ...(s.description ? { description: s.description } : {}), socialMediaUrls: socials, auditUrls: [] },
     context: { interface: 'svagbot', ...(/^\d{5,25}$/.test(String(s.postId || '')) ? { platform: 'twitter', messageId: String(s.postId), ...(s.xId ? { id: String(s.xId) } : {}) } : {}) },
-    ...(s.payer ? { tokenAdmin: s.creator } : {}),   // 24.12: our gas wallet sends it, the person is the creator
+    ...(s.payer ? { tokenAdmin: s.creator } : {}),   // our gas wallet sends it, the person is the creator
     metadataEditable: s.editable === true, antiSnipeEnabled: s.antiSnipe !== false,
     buyFee: Number(sh.tax) / 1e6, sellFee: Number(sh.sell) / 1e6,
     pool: { pairedToken: s.quote || ZERO },
-    // 25.12: several recipients = Clanker's own reward slots, each is paid straight from the fee escrow. Everyone else is the
+    // several recipients = Clanker's own reward slots, each is paid straight from the fee escrow. Everyone else is the
     // admin of their own slot, so the creator cannot take a promised share back later.
     rewards: { recipients: s.split?.length ? s.split.map((p) => ({ recipient: p.address, admin: p.address, bps: p.bps })) : [{ recipient: s.feeRecipient || s.creator, admin: s.creator, bps: 10000 }] },
     integrator: { address: INTEGRATOR, share: integrator },
@@ -41,7 +41,7 @@ export function clankerToken(s, policy) {
 }
 const weiToEth = (w) => `${w / 10n ** 18n}.${String(w % 10n ** 18n).padStart(18, '0')}`;
 
-// 23.12: the SDK reads everything at one fixed block, and a public node that has not seen that block yet answers "block not
+// the SDK reads everything at one fixed block, and a public node that has not seen that block yet answers "block not
 // found" (it broke the first live launch). prepare() signs and sends nothing, so it simply runs again, next time on the other node.
 export async function withRetry(fn, clients, { tries = 6, waitMs = 1500, log = console.log } = {}) {
   for (let i = 0; ; i++) {
@@ -56,7 +56,7 @@ export function makeClanker(...clients) {
 }
 function onNode(pub) {
   const read = (functionName) => pub.readContract({ address: CLANKER_FACTORY, abi: TaxRWAERC20LaunchpadFactory_abi, functionName });
-  /** launch fee in wei (0 on 23.12; Clanker can change it, so it is read every time) */
+  /** launch fee in wei (Clanker can change it, so it is read every time) */
   const fee = () => read('nativeLaunchFee');
   async function prepare(spec) {
     if (!eq(TAX_ADDRESSES[8453].factory, CLANKER_FACTORY)) throw new Error('clanker factory changed in the package: check before use');

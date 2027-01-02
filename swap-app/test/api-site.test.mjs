@@ -75,7 +75,7 @@ test('one token, trades, holders, creators; unknown token → 404, nothing else 
   const n = asked.length; for (const w of ['', '/trades', '/holders', '/candles']) assert.equal((await call('launches/0x1111111111111111111111111111111111111111' + w)).status, 404); assert.equal(asked.length, n);
   for (const p of ['launches/x', 'creators/a%20b', 'holder-rewards/2026-1-1', 'launches?limit=9999', 'launches?search=' + 'a'.repeat(80), `launches/${A}/trades?cursor=a%26token%3D1`]) assert.equal((await call(p)).status, 400, p);
 });
-test('the rest of the site (25.12 audit): fee parts, trade fee and side, burn + dividends, fake check, about, next payout', async () => {
+test('the rest of the site: fee parts, trade fee and side, burn + dividends, fake check, about, next payout', async () => {
   const t = (await call('launches/' + A)).body; assert.deepEqual(t.fees.wherePctOfTrade.buy, { launchpad: 0.5, svagProtocol: 0.2, creator: 0.4, holders: 0.4, burn: 0 }); assert.equal(t.kind, 'crypto'); assert.equal(t.immutable, true);
   assert.equal((await call('launches?kind=stock')).body.matched, 1); assert.equal((await call('launches?sort=trending')).status, 200); assert.equal((await call(`launches/${A}/trades?side=buy`)).body.trades.length, 0); assert.equal((await call(`launches/${A}/trades?side=sell`)).body.trades[0].price, 0.01);
   const { burnAndDividends, revenueWaiting } = await import('../api/endpoints/launches.mjs'), client = { call: async () => ({ data: '0x' + (10n ** 24n).toString(16).padStart(64, '0') }) };

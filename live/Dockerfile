@@ -1,4 +1,4 @@
-# svag-live (22.12.2026): live launchpad numbers for svagbot.com. Read-only, no wallet keys. State on /data.
+# svag-live: live launchpad numbers for svagbot.com. Read-only, no wallet keys. State on /data.
 FROM node:24-slim
 WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/*

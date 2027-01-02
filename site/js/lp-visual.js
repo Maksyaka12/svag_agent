@@ -1,4 +1,4 @@
-/* launchpad hero: the picture on the right is static (20.12.2026), only the stats count up. */
+/* launchpad hero: the picture on the right is static, only the stats count up. */
 /* stats count up once when the first real number lands (Magic UI "Number Ticker" idea, own code) */
 (function () {
   'use strict';

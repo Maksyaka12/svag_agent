@@ -1,4 +1,4 @@
-/* Home, story (31.12.2026): wallet → $SVAG launch → the team → money on Base, one 3D scene driven by the scroll.
+/* Home, story: wallet → $SVAG launch → the team → money on Base, one 3D scene driven by the scroll.
    site.js keeps the step in #story[data-step] and the progress in --p1; this file only draws. Robot, coins, stage: scene-kit.js */
 import { THREE, PI, RM, R, T, cl, mix, ease, rnd, robot, coinSet, stage, tex } from './scene-kit.js';
 

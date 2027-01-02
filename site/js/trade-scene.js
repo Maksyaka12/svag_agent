@@ -1,4 +1,4 @@
-/* Trade section (31.12.2026): the mascot on growing stacks of ANTc coins, real 3D. Loaded by js/trade.js when the section is near.
+/* Trade section: the mascot on growing stacks of ANTc coins, real 3D. Loaded by js/trade.js when the section is near.
    startScene(section, stageBox) -> { drop(n), party() }. Coin, robot and stage: scene-kit.js */
 import { PI, RM, R, T, cl, mix, ease, rnd, robot, coinSet, stage } from './scene-kit.js';
 const STACKS = [[-132, 6, 1], [-46, -16, 3], [36, 8, 5], [124, -8, 7]]; // x, z, coins: a chart that goes up

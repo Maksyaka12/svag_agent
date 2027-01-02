@@ -1,4 +1,4 @@
-// Site detection across the Builder Code format change (01.12): smart-wallet site swaps used to carry bc_ofkgcsgc INSIDE
+// Site detection across the Builder Code format change: smart-wallet site swaps used to carry bc_ofkgcsgc INSIDE
 // the userOp callData (site appended it to the inner router call); now the site sends wallet_sendCalls with the
 // `dataSuffix` capability, so the wallet puts it at the END of the userOp callData (base-docs builder-codes). Both must be
 // site trades. New-format userOps are produced by the SITE's own send path (apps/swap-app/src/wallet.js sendRaw) against

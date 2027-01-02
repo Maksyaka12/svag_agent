@@ -67,7 +67,7 @@ if (!LIVE) {   // dry run: the same math on quoted amounts, nothing signed
 }
 
 if (!eq(account().address, AGENT)) { out('stop: key is not the agent wallet'); process.exit(1); }
-// 21.12: holders are paid from the payout wallet. Its key comes from the environment, read once and removed from the environment, never printed.
+// holders are paid from the payout wallet. Its key comes from the environment, read once and removed from the environment, never printed.
 let pk = (process.env.PAYOUT_PRIVATE_KEY || '').trim(); delete process.env.PAYOUT_PRIVATE_KEY;
 if (!pk) { out('stop: no PAYOUT_PRIVATE_KEY (holders are paid from the payout wallet)'); process.exit(1); }
 if (!pk.startsWith('0x')) pk = '0x' + pk;

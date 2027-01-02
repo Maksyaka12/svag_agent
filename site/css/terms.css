@@ -1,4 +1,4 @@
-/* Terms & eligibility, new look (31.12.2026). Loaded after site.css, pages.css, nav.css. */
+/* Terms & eligibility, new look. Loaded after site.css, pages.css, nav.css. */
 .te { position: relative; isolation: isolate; } .te .wrap { width: 100%; max-width: 1280px; }
 .te-top { color: #fff; padding: 132px 0 90px; background: radial-gradient(980px 640px at 78% 30%, #4F8DFF 0, rgba(45,104,255,.62) 40%, transparent 76%), linear-gradient(180deg, #0A33DC, #0A3BF0); }
 .te-top h1 { font-size: clamp(46px, 9vw, 124px); font-weight: 500; line-height: .94; letter-spacing: -.05em; } .te-top h1 em { font-style: normal; color: var(--lime); }

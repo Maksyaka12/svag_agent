@@ -60,7 +60,7 @@ test('o1 limits: the minute limit is not taken for the day one', async () => {
   const { dayLeft } = await import('../lib/limits.mjs'); const h = (l, r) => new Headers({ 'x-ratelimit-limit': l, 'x-ratelimit-remaining': r });
   assert.equal(dayLeft(h('300', '254')), null); assert.equal(dayLeft(h('25000', '22050')), 22050); assert.equal(dayLeft(h('25000', '0')), 0); assert.equal(dayLeft(new Headers()), null);
 });
-/* ---------- Clanker launches (23.12.2026) ---------- */
+/* ---------- Clanker launches ---------- */
 import { toRecord, feesOf } from '../lib/clanker.mjs';
 const row = { contract_address: '0x1696125aafCaFF2cD759944Df03F0e695582CCcc', name: 'Clank Squad', symbol: 'CLANG', supply: '1' + '0'.repeat(27), pool_address: '0x' + '8'.repeat(64), pool_config: { pairedToken: '0x' + '0'.repeat(40) }, extensions: { tax: { fees: { buyTaxRate: 1500000, sellTaxRate: 1500000 },
   split: { burnAllocationShare: 0, creatorAllocationShare: 80000000, dividendAllocationShare: 0, integratorAllocationShare: 20000000 }, integratorFeeRecipient: '0x53C689F7c1cf61b1CC2BF7124b997c0F7D3c1d73', admittedPolicy: { protocolFeeConfiguration: { protocolTaxShare: 10000000, maximumProtocolFeeRate: 1000000, minimumProtocolFeeRate: 500000 } } } } };
@@ -70,7 +70,7 @@ test('clanker record: o1 shape, ETH is currency0, fees follow the volume (0.8% c
   const r = newRec(CA); r.o1 = d; r.full = true; addSwaps(r, [s('a', 1, 9, 1)], now); const m = market(r, { usd: 1500 }, now); assert.equal(m.fee_revenue[0].creator_raw, '8000000000000000'); assert.equal(Math.round(m.market_cap.usd), 1500);
   assert.throws(() => toRecord({ ...row, extensions: {} }, null, {}));
 });
-test('a Clanker token nobody traded yet (25.12): shows its start price, not $0; the first swap takes over', async () => {
+test('a Clanker token nobody traded yet: shows its start price, not $0; the first swap takes over', async () => {
   const { market, newRec } = await import('../lib/market.mjs'), CA = '0x' + 'c'.repeat(40);
   const row = { contract_address: CA, name: 'A', symbol: 'A', supply: '1000000000000000000000000000', starting_market_cap: 2.5, pool_address: '0x' + '1'.repeat(64), pool_config: { pairedToken: '0x' + '0'.repeat(40) },
     extensions: { tax: { fees: { buyTaxRate: 1500000, sellTaxRate: 1500000 }, split: {}, admittedPolicy: { protocolFeeConfiguration: { protocolTaxShare: 10000000, minimumProtocolFeeRate: 500000, maximumProtocolFeeRate: 1000000 } } } } };

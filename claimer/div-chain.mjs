@@ -16,12 +16,12 @@ export const ANTC = '0xb20000000000000000000016e38FD364d271Ba28', ANTC_DEC = 8;
 export const USDC = '0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913';
 export const NATIVE = '0xEeeeeEeeeEeEeeEeEeEeeEEEeeeeEeeeeeeeEEeE', ZERO = '0x0000000000000000000000000000000000000000';
 export const FEE_ESCROW = '0xFae34Bd1311b37d315bF412cc1a4e441F07f4517';
-// 25.12: our 0.2% from tokens launched on Clanker goes into the same pot. Clanker V5 has its own FeeEscrow, same functions and events
+// our 0.2% from tokens launched on Clanker goes into the same pot. Clanker V5 has its own FeeEscrow, same functions and events
 export const CLANKER_ESCROW = '0x5dd237d1f716C65426CCd2FAe82B95109825FA61', ESCROWS = [FEE_ESCROW, CLANKER_ESCROW];
 export const KYBER_ROUTER = '0x6131B5fae19EA4f9D964eAc0408E4408b66337b5';
 const KYBER = 'https://aggregator-api.kyberswap.com/base/api/v1', KH = { 'x-client-id': 'svagbot' };
 export const SUFFIX = Attribution.toDataSuffix({ codes: ['bc_ofkgcsgc', 'bc_zbb142kp'] });
-// 21.12: holders are paid from the payout wallet (the one that pays earn-stocks), with its own Builder Codes
+// holders are paid from the payout wallet (the one that pays earn-stocks), with its own Builder Codes
 export const PAYOUT = '0x8462EB544F39c498a85863fDA7752435E7fEec23';
 export const PAYOUT_SUFFIX = Attribution.toDataSuffix({ codes: ['bc_ofkgcsgc', 'bc_aflpdfd0'] });
 export const ESCROW_ABI = parseAbi(['function owed(address recipient, address currency) view returns (uint256)', 'function claimTo(address currency, address destination)']);

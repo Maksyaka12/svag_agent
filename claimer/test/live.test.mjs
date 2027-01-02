@@ -76,7 +76,7 @@ function check(W, { holders = 4 } = {}) {
 
 test('a normal day', async () => { const W = world(); const f = await W.finish(); assert.deepEqual(f, { r: 'done', tries: 1 }); check(W); assert.equal(await runLive(W.deps), 'done'); check(W); });
 
-test('22.12: the node does not see the claimed ETH yet → waits, same run', async () => {
+test('the node does not see the claimed ETH yet → waits, same run', async () => {
   const W = world(); let n = 0; W.hooks.staleEth = () => W.owed[ZERO] === 0n && n++ < 8;
   assert.equal((await W.finish()).tries, 1); check(W);
 });
@@ -141,7 +141,7 @@ test('when to start', () => {
   assert.equal(divDue({ ...base, now: at(3), open: true }), true); assert.equal(divDue({ ...base, now: at(13), open: true, nextTry: at(14) }), false);
 });
 
-test('fees from Clanker launches go into the same pot (25.12), the same currency in both escrows, also after a kill', async () => {
+test('fees from Clanker launches go into the same pot, the same currency in both escrows, also after a kill', async () => {
   for (const kill of [false, true]) {
     const W = world({ tokens: 2 }); W.owed2[ZERO] = 4n * 10n ** 15n; W.owed2[addr(9000)] = 3n * 10n ** 18n;
     let n = 0; if (kill) W.hooks.saved = (f) => f === 'run.json' && ++n % 7 === 0 && n < 60;
@@ -151,7 +151,7 @@ test('fees from Clanker launches go into the same pot (25.12), the same currency
     assert.ok([...Object.values(W.owed), ...Object.values(W.owed2)].every((v) => v === 0n));
   }
 });
-test('a run saved before 25.12 (no escrow in it) goes on with o1; an unknown escrow is never called', async () => {
+test('a run in the older format (no escrow in it) goes on with o1; an unknown escrow is never called', async () => {
   const W = world({ tokens: 1 }); W.files['run.json'] = { date: '2026-12-22', at: NOW, tries: 0, gas: '0', items: [{ currency: ZERO, tin: NATIVE, claim: {}, sw: {} }, { currency: addr(9000), tin: addr(9000), escrow: addr(5), claim: {}, sw: {} }] };
   const f = await W.finish(); assert.equal(f.r, 'done'); assert.equal(W.files['payouts.json'].payouts[0].claimed.length, 1); assert.equal(W.owed[ZERO], 0n); assert.equal(W.owed[addr(9000)], 10n ** 18n);
 });

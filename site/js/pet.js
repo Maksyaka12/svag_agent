@@ -1,4 +1,4 @@
-/* svagbot page mascot (23.12.2026): your svagbot sits on the window. Not connected → asleep, connect X wakes him up.
+/* svagbot page mascot: your svagbot sits on the window. Not connected → asleep, connect X wakes him up.
    Connected → awake, working on his laptop. Looks after the cursor, hops on a tap. Reads the page status only. */
 (function () {
   'use strict';

@@ -1,4 +1,4 @@
-/* Home (31.12.2026): starts the 3D scenes of the story and the fake check when they are near. Without WebGL the sections keep their text. */
+/* Home: starts the 3D scenes of the story and the fake check when they are near. Without WebGL the sections keep their text. */
 (function () {
   'use strict';
   function near(el, go) { if (el) new IntersectionObserver(function (es, io) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); go(); } }, { rootMargin: '400px 0px' }).observe(el); }

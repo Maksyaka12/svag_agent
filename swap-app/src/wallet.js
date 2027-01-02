@@ -17,7 +17,7 @@ let active = null;       // active Privy wallet object (ConnectedWallet)
 const listeners = new Set();
 
 const SMART = new Set(['base_account', 'coinbase_wallet', 'coinbase_smart_wallet']); // wallets that estimate their own gas
-// 20.12: one account can hold the person's own wallet AND the svagbot wallet (embedded, tied to their X); they pick
+// one account can hold the person's own wallet AND the svagbot wallet (embedded, tied to their X); they pick
 // which one the site uses (nav menu). Default: their own wallet first, else the svagbot one. The choice is kept per browser.
 const PREF = 'svag:use';
 let prefer = null; try { prefer = localStorage.getItem(PREF); } catch (e) {}
@@ -73,7 +73,7 @@ export async function loginX() { const p = await timeout(privy(), PRIVY_TIMEOUT_
 export async function linkX() { const p = await timeout(privy(), PRIVY_TIMEOUT_MS, 'privy not ready'); return p.linkX(); }
 export async function ensureEmbedded() { const p = await timeout(privy(), PRIVY_TIMEOUT_MS, 'privy not ready'); return p.ensureEmbedded(); }
 export async function accessToken() { const p = await timeout(privy(), PRIVY_TIMEOUT_MS, 'privy not ready'); return p.token(); }
-// 20.12 svagbot top up: send ETH from the person's own wallet (connected through Privy's wallet picker) to their svagbot
+// svagbot top up: send ETH from the person's own wallet (connected through Privy's wallet picker) to their svagbot
 // wallet. Same send path as swaps, so the site Builder Code rides along. → { hash, from }
 const extOf = (s) => (s.wallets || []).find((w) => w.address && w.walletClientType !== 'privy') || null;
 export async function fundFrom(to, value) {
@@ -186,8 +186,8 @@ async function isContractAccount(addr) {
 export async function isSmartWallet(wallet) { return SMART.has(wallet.walletClientType) || isContractAccount(wallet.address); }
 
 // Smart wallets choose their own gas limit = about the gas they saw used; the ANTc pools revert when gas left at their
-// check is under ~250k, so many smart-wallet swaps failed (13.12). Fix: one extra no-op call AFTER the
-// swap in the same batch (same single signature) to our soft gas pad 0xc6561f96…8f5b (28-byte contract, deployed 13.12
+// check is under ~250k, so many smart-wallet swaps failed. Fix: one extra no-op call AFTER the
+// swap in the same batch (same single signature) to our soft gas pad 0xc6561f96…8f5b (28-byte contract, deployed
 // by the agent wallet, tx 0xa5fc428b…): with plenty of gas it burns ~283k in a precompile (so the wallet budgets that),
 // with little gas it just stops. Never reverts, holds nothing. The swap runs first and gets the headroom.
 // (A plain precompile pad was tried first and failed: it ran out of gas itself and reverted the batch.)
@@ -195,11 +195,11 @@ export async function isSmartWallet(wallet) { return SMART.has(wallet.walletClie
 // REQUIRES the burn when tx.gasprice < basefee (a gas estimate), so the wallet budgets it; on chain it only burns if
 // >300k gas is left, else stops. Source + notes: apps/wallet-tools/gas-pad/deploy.mjs.
 export const GAS_PAD_CALL = { to: '0xb97b1066e341ca04c366f75cf4e2b1a1c7bd0ab3', data: '0x', value: 0n };
-const PAD_ENABLED = false;   // OFF 13.12 after the v2 live test (0 of 4)
+const PAD_ENABLED = false;   // OFF after the v2 live test (0 of 4)
 const PAD_FOR = new Set(['0x6131b5fae19ea4f9d964eac0408e4408b66337b5', '0x1231deb6f5749ef6ce6943a275a1d3e7486f4eae']);   // KyberSwap router, LI.FI Diamond
-// Real cause (13.12, measured on 9 failed userOps): the wallet's gas limit is the EXACT minimum at estimate time, so a
+// Real cause (measured on 9 failed userOps): the wallet's gas limit is the EXACT minimum at estimate time, so a
 // few hundred gas of drift by inclusion trips the ANTc pools' gas-left guard. Fix: a gas FLOOR call BEFORE the swap in
-// the same batch (one signature, one tx). Floor contract 0xb3d1…7220 (12 bytes, no storage/owner/funds, deployed 13.12
+// the same batch (one signature, one tx). Floor contract 0xb3d1…7220 (12 bytes, no storage/owner/funds, deployed
 // by the agent wallet, tx 0x78606aff…): reverts unless gasleft() >= the 32-byte number we pass, burns nothing. The
 // wallet's estimate must clear the floor, so the swap after it gets that headroom (+~25% in simulation of the failed
 // swaps). Unused gas is not charged (EntryPoint v0.6). Source: apps/wallet-tools/gas-pad/deploy.mjs --floor.

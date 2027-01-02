@@ -1,4 +1,4 @@
-/* One token list for launchpad, token page, home and the svagbot cabinet (20.12.2026).
+/* One token list for launchpad, token page, home and the svagbot cabinet.
    data/launches.json = curated entries (pictures, posts, pinned $SVAG) + the live list from the launcher's public port
    (/api/launcher/public/launches, a Vercel rewrite to Railway). Every launch done by @svag_bot shows up without editing
    the file. Launcher not reachable (local dev, not deployed yet) → the file alone, as before. */
@@ -10,9 +10,9 @@
     if (!l || !/^0x[0-9a-fA-F]{40}$/.test(String(l.token))) return null;
     return { ca: l.token, name: l.name || l.symbol, ticker: l.symbol, img: null, creator: l.username, via: 'x', pad: l.launchpad === 'clanker' ? 'clanker' : 'o1', at: iso(l.at),
       pair: l.quote === 'ANT' ? 'ANTc' : (l.quote || 'ETH'),   // o1 renamed ANTc → ANT; one name on the site
-            feesTo: Array.isArray(l.fees_to) && l.fees_to.length ? l.fees_to : null,   // 25.12: [{ to: '@name' | 0x…, percent }], percent of the creator part; null = the creator alone
+            feesTo: Array.isArray(l.fees_to) && l.fees_to.length ? l.fees_to : null,   // [{ to: '@name' | 0x…, percent }], percent of the creator part; null = the creator alone
       post_id: l.post_id || null, post: l.post_id ? 'https://x.com/' + (l.post_by || l.username) + '/status/' + l.post_id : null, live: true,
-      // 21.12: the real launch post (BORN FROM): words, author name, handle, avatar, time
+      // the real launch post (BORN FROM): words, author name, handle, avatar, time
       post_text: l.post_text || null, post_by: l.post_by || null, post_by_name: l.post_by_name || null, avatar: l.avatar || null, post_at: l.post_at || null };
   }
   /** part of the creator fees (0..1) that goes to this X account or address; the creator alone → 1 for them, 0 for others */
@@ -21,9 +21,9 @@
     var sum = l.reduce(function (s, p) { return s + p.percent; }, 0);
     return sum ? l.reduce(function (s, p) { return s + (String(p.to).toLowerCase().replace(/^@/, '') === w ? p.percent : 0); }, 0) / sum : 0;
   };
-  // o1 token data (20.12): the public o1 API first (per visitor IP: 2000/day, 60/min); on 429 / error → our keyed proxy
+  // o1 token data: the public o1 API first (per visitor IP: 2000/day, 60/min); on 429 / error → our keyed proxy
   // /api/o1?__p=token (O1_API_KEY server-side, cached 30 s). One request per token per page, shared by all scripts.
-  /* Live numbers (22.12): one shared source, live on Railway. /api/live/state = everything in one request (CDN),
+  /* Live numbers: one shared source, live on Railway. /api/live/state = everything in one request (CDN),
      then a live stream that sends only what changed (a trade shows up ~2 s after it lands on Base). Before, every browser
      asked o1 about every token and ran into its limits, so totals were short and late. Service down → the old way below. */
   var LIVE = '/api/live', STREAM = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? LIVE + '/stream' : 'https://svag-live-production.up.railway.app/stream';
@@ -68,7 +68,7 @@
     }, true);
   };
   var o1c = {};
-  window.o1Token = function (ca, fresh) {   // fresh (21.12): skip the page cache, for the live refresh
+  window.o1Token = function (ca, fresh) {   // fresh: skip the page cache, for the live refresh
     ca = String(ca || '').toLowerCase(); if (!/^0x[0-9a-f]{40}$/.test(ca)) return Promise.resolve(null);
     if (live.tokens[ca]) return Promise.resolve({ data: live.tokens[ca] });
     return window.svagLiveStart().then(function () { return live.tokens[ca] ? { data: live.tokens[ca] } : direct(ca, fresh); });
@@ -81,7 +81,7 @@
     return (o1c[ca] = fetch('https://api.launch.o1.exchange/v1/tokens/8453/' + ca).then(function (r) { return r.ok ? r.json() : viaProxy(); }, viaProxy)
       .then(function (j) { if (!j || !j.data) delete o1c[ca]; return j; }));
   };
-  // where a token was launched (23.12): logo + name, used by cards, filters, token page and cabinet
+  // where a token was launched: logo + name, used by cards, filters, token page and cabinet
   window.svagPad = { o1: { name: 'o1', img: '/img/brand/o1.png', cls: 'lg-o1' }, clanker: { name: 'Clanker', img: '/img/brand/clanker.svg', cls: 'lg-ck' } };
   window.svagPadLg = function (p) { var x = window.svagPad[p] || window.svagPad.o1; return '<span class="lg ' + x.cls + '"><img src="' + x.img + '" alt=""></span>'; };
   var cache = null;
@@ -100,9 +100,9 @@
   };
   window.svagLauncherApi = API;
 
-  // coin logo next to an amount (21.12): ETH / ANTc / USDC files we host; any other asset → its o1 logo if given, else none
+  // coin logo next to an amount: ETH / ANTc / USDC files we host; any other asset → its o1 logo if given, else none
   var COIN = { ETH: '/img/tok/eth.svg', WETH: '/img/tok/eth.svg', USDC: '/img/tok/usdc.svg', ANTc: '/img/antc.webp', ANT: '/img/antc.webp' };
-  // 31.12: logos of every pair (stocks and coins) by contract address, never by name: a fake "NVDA" must not get the real logo.
+  // logos of every pair (stocks and coins) by contract address, never by name: a fake "NVDA" must not get the real logo.
   // data/pair-logos.json is built by apps/tools/build-pairs.mjs. Resolves to { address: 'img/pairs/….webp' }, {} when it does not load.
   var plP = null;
   window.svagPairLogos = function () {
@@ -114,7 +114,7 @@
     var src = COIN[sym] || (/^(https:\/\/|\/img\/)/.test(url || '') ? url : '');
     return src ? '<img class="coin-i" src="' + src + '" alt="" width="18" height="18">' : '';
   };
-  // claim in progress (21.12: a long silent wait looked frozen): spinner in the button + changing status lines
+  // claim in progress (a long silent wait looked frozen): spinner in the button + changing status lines
   window.svagClaimUI = function (btn, msg, on, text, bad) {
     clearInterval(btn._ci);
     if (on) {
@@ -129,7 +129,7 @@
     if (msg && text != null) { msg.textContent = text; msg.classList.toggle('bad', !!bad); }
   };
 
-  /* Fee split of a launched token from its o1 record (21.12.2026). o1 reports only creator_raw and protocol_raw (o1's
+  /* Fee split of a launched token from its o1 record. o1 reports only creator_raw and protocol_raw (o1's
      own cut). Every trade pays the tax; o1 takes p = clamp(tax × protocol_tax_share, min, max) of the volume, the rest
      (tax − p) is split by the launch config: creator / holders (dividends) / burn / svag protocol (integrator).
      So rest = protocol_raw × (tax − p) / p (checked against creator_raw on $BLOCKY: exact). Amounts in the paired

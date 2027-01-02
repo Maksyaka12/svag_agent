@@ -9,7 +9,7 @@ export const registryAbi = parseAbi([
   'function getAgentWallet(uint256 agentId) view returns (address)',
   'function setAgentWallet(uint256 agentId, address newWallet, uint256 deadline, bytes signature)',
 ]);
-// EIP-712 (checked 27.11 against eip712Domain(): name ERC8004IdentityRegistry, version 1, chainId 8453, verifyingContract = proxy)
+// EIP-712 (checked against eip712Domain(): name ERC8004IdentityRegistry, version 1, chainId 8453, verifyingContract = proxy)
 export const typedData = ({ agentId, newWallet, owner, deadline }) => ({
   domain: { name: 'ERC8004IdentityRegistry', version: '1', chainId: 8453, verifyingContract: REGISTRY },
   types: { AgentWalletSet: [{ name: 'agentId', type: 'uint256' }, { name: 'newWallet', type: 'address' }, { name: 'owner', type: 'address' }, { name: 'deadline', type: 'uint256' }] },

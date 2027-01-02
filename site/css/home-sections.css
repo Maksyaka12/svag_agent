@@ -1,4 +1,4 @@
-/* Home sections, new look (31.12.2026): story, agents, launch, fake check, chart, links, "When token?".
+/* Home sections, new look: story, agents, launch, fake check, chart, links, "When token?".
    Trade and How it works: trade.css, leaderboard: leader.css */
 .hs-h { font-size: clamp(40px, 6vw, 84px); font-weight: 500; line-height: .98; letter-spacing: -.045em; }
 .hs-h em { font-style: normal; color: var(--lime); }

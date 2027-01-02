@@ -142,7 +142,7 @@
   }, { threshold: 0, rootMargin: '-40% 0px 0px 0px' }).observe(hero);
 
   }
-  // shared nav (20.12): pages that use this file (trade.html) mark their own menu item, like js/pages.js does
+  // shared nav: pages that use this file (trade.html) mark their own menu item, like js/pages.js does
   var pgName = document.body.getAttribute('data-page');
   if (pgName) $$('[data-pg]').forEach(function (l) { if (l.getAttribute('data-pg') === pgName) { l.classList.add('active'); l.setAttribute('aria-current', 'page'); } });
   /* ---------- glass nav: sliding active indicator + mobile sheet ---------- */
@@ -439,7 +439,7 @@
     return fetch(url, opts).finally(function () { clearTimeout(t); });
   }
   var SITE_BONUS = true;
-  // Claude Maxxing banners (13.12, worker PRIZES=live): home pill + swap ticket. Off → set false and redeploy.
+  // Claude Maxxing banners (worker PRIZES=live): home pill + swap ticket. Off → set false and redeploy.
   var CLAUDE_MAXXING = true;
   function setGeo(state) {
     geo = state;
@@ -593,7 +593,7 @@
         sbReady = true;
         $$('.nav-lb').forEach(function (a) { a.hidden = false; });
         dispatchEvent(new Event('resize'));   // re-place the nav indicator now that the menu has one more item
-        // totals count up and the podium rises when they are on screen. 25.12: this used to wait for ONE IntersectionObserver
+        // totals count up and the podium rises when they are on screen. this used to wait for ONE IntersectionObserver
         // signal; when the browser merged or missed it, the board stayed at zeros with an empty podium. Now we look ourselves until done.
         var onScreen = function (n) { var b = n.getBoundingClientRect(); return b.height > 0 && b.top < innerHeight * 0.9 && b.bottom > 0; };
         var wake = function () {
@@ -620,7 +620,7 @@
       var was = sbOn; sbOn = !!(near.swap || near.stocks); if (sbOn && !was) load();
     }, { rootMargin: '600px 0px' });
     if ($('#swap')) sbIo.observe($('#swap')); sbIo.observe(sb);
-    // 24.12: "leaderboard" in the menu of any page = /#stocks. The section used to be hidden until its data came, so the
+    // "leaderboard" in the menu of any page = /#stocks. The section used to be hidden until its data came, so the
     // browser found nothing and stayed on top of the home page. Now it is always there; while the blocks above it are still
     // filling in (they push it down) we keep it in place, until the visitor scrolls or 4 s pass.
     var atBoard = location.hash === '#stocks';
@@ -635,7 +635,7 @@
     setTimeout(load, atBoard ? 0 : 1200);
     document.addEventListener('visibilitychange', function () { if (!document.hidden && sbOn) load(); });
 
-    // claude winners (22.12): wallets that won a month of Claude Pro, with the winning swap and the prize transfer
+    // claude winners: wallets that won a month of Claude Pro, with the winning swap and the prize transfer
     var winAt = 0, winDay = function (iso) { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
     var txUrl = function (h) { return 'https://basescan.org/tx/' + h; };
     var loadWinners = function () {
@@ -650,7 +650,7 @@
           refill(list, ws.map(function (w) {
             var sent = w.status === 'sent' && w.sentTx;
             var li = row(coin(), w.wallet, 'won ' + winDay(w.wonAt), sent ? 'prize sent ↗' : w.status === 'expired' ? 'expired' : 'pending', w.status === 'expired' ? 'not claimed in 7 days' : '$' + w.usd + ' in $ANTc', sent ? txUrl(w.sentTx) : null);
-            if (!sent) $('.sb-amt', li).classList.add(w.status === 'expired' ? 'is-expired' : 'is-pending');   // 28.12: sent green, pending orange, expired red
+            if (!sent) $('.sb-amt', li).classList.add(w.status === 'expired' ? 'is-expired' : 'is-pending');   // sent green, pending orange, expired red
             $('.sb-who small', li).appendChild(link(txUrl(w.winTx), 'winning swap ↗'));
             return li;
           }));

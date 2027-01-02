@@ -1,4 +1,4 @@
-/* svagbot.com home, launchpad block (20.12.2026): replays the REAL first launch on X (18.12.2026):
+/* svagbot.com home, launchpad block: replays the REAL first launch on X:
    the post flies in whole, Claude is "cooking…", then @svag_bot's real reply with the o1 card flies in.
    Both posts always keep their space (only opacity/transform change), so the page never jumps. */
 (function () {

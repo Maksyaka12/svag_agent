@@ -1,4 +1,4 @@
-/* svagbot page (rebuilt 20.12.2026). Two states inside the terminal window:
+/* svagbot page. Two states inside the terminal window:
    - signed out: what svagbot is + one block "connect your X to set up your svagbot";
    - signed in with X: the person's own svagbot, like a Claude Code session: who, wallet (balance, top up by address /
      QR / from a browser wallet, export key), fees ready to claim (Claim all → launcher /me/claim), stats, my tokens.
@@ -10,7 +10,7 @@
   var $ = function (s) { return document.querySelector(s); };
   var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   var out = $('[data-cab-out]'), box = $('[data-cab-in]');
-  var RPC = 'https://mainnet.base.org', ESCROWS = ['0xFae34Bd1311b37d315bF412cc1a4e441F07f4517', '0x5dd237d1f716C65426CCd2FAe82B95109825FA61'],   // creator fees wait in two places: o1, Clanker (23.12)
+  var RPC = 'https://mainnet.base.org', ESCROWS = ['0xFae34Bd1311b37d315bF412cc1a4e441F07f4517', '0x5dd237d1f716C65426CCd2FAe82B95109825FA61'],   // creator fees wait in two places: o1, Clanker
     O1 = 'https://api.launch.o1.exchange/v1/tokens/8453/';
   var usd = function (n) { if (n == null || isNaN(n)) return '–'; return n >= 1e3 ? '$' + (n / 1e3).toFixed(1) + 'K' : '$' + n.toFixed(2); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
@@ -20,9 +20,9 @@
   function status(on, user) { var st = $('[data-cab-status]'); if (!st) return; st.textContent = on ? 'connected · @' + user : 'not connected'; st.classList.toggle('on', !!on); }
   function view(signedIn) { out.hidden = signedIn; box.hidden = !signedIn; }
 
-  // 23.12: one clear next step after signing in: top up → first post → gone
+  // one clear next step after signing in: top up → first post → gone
   // enough ETH for a launch → "you're all set" next to the name; otherwise the strip below says what is missing
-  // 24.12: Clanker needs no ETH, so an empty wallet is ready for Clanker; o1 opens after a top up
+  // Clanker needs no ETH, so an empty wallet is ready for Clanker; o1 opens after a top up
   function allSet(full) { $('[data-cab-set]').hidden = false; $('[data-cab-set-t]').textContent = full ? 'you\'re all set' : 'ready on Clanker'; $('[data-cab-sub]').textContent = full ? 'ready to launch · tag @svag_bot on X' : 'launch free on Clanker · add ETH for o1'; }
   function nextStep(bal, tokens) {
     var n = $('[data-cab-next]'); if (!n) return; var low = bal < 0.0015; allSet(!low); n.hidden = tokens > 0; if (n.hidden) return;
@@ -32,7 +32,7 @@
     $('[data-cab-next-p]').textContent = low ? 'X is connected and your wallet is ready.' : 'write "@svag_bot launch something based", or describe your own token. it can go to o1 or Clanker.';
     $('[data-cab-next-top]').onclick = function () { $('[data-cab-topup]').click(); };
   }
-  // 24.12: my launches, filter by launchpad (all / o1 / Clanker)
+  // my launches, filter by launchpad (all / o1 / Clanker)
   var padSel = 'all', padOf = function (t) { return t.pad === 'clanker' ? 'clanker' : 'o1'; };
   function padFilter(tokens) {
     var box = $('[data-cab-flt]'), list = $('[data-cab-tokens]'), cnt = { all: tokens.length, o1: 0, clanker: 0 };
@@ -49,7 +49,7 @@
     box.onclick = function (e) { var b = e.target.closest('[data-pf]'); if (!b) return; var k = b.getAttribute('data-pf'); padSel = k; draw(); var f = box.querySelector('[data-pf="' + k + '"]'); if (f) f.focus({ preventScroll: true }); };
     draw();
   }
-  /* ---------- what the wallet holds (23.12: it showed only ETH) ----------
+  /* ---------- what the wallet holds (it showed only ETH) ----------
      ETH, USDC, ANTc, $SVAG, every token launched through svagbot (own or bought) and the assets they are paired with.
      One eth_call (Multicall3) for all balances; prices from the live service. Used by the wallet panel and by Send. */
   var MC3 = '0xcA11bde05977b3631167028862bE2a173976CA11', SVAG_CA = '0xb200000000000000000000c6BFaaf26aAd50f901', ANTC_CA = '0xb20000000000000000000016e38FD364d271Ba28';
@@ -159,7 +159,7 @@
           [].forEach.call(document.querySelectorAll('[data-cab-owed] .cd-cl'), function (x) { x.onclick = function () { if (me.claim) me.claim(x.getAttribute('data-cur'), x); }; });
         });
         var total = 0;
-        // 21.12: a token that pays its holders shows what they earned; holders only → that instead of my 0
+        // a token that pays its holders shows what they earned; holders only → that instead of my 0
         var earnCell = function (d, earned) {
           var sp = d && window.svagSplit ? window.svagSplit(d) : null, h = sp && sp.shares.holders > 0, c = !sp || sp.shares.creator > 0;
           if (h && !c) return '<div class="cd-tok-c r"><span class="mono">holders earned</span><b class="lime">' + usd(sp.holdersUsd) + '</b></div>';
@@ -254,7 +254,7 @@
       keys.forEach(function (k) { var b = sdBal[k]; if (b.img || !b.ca) return; (window.o1Token ? window.o1Token(b.ca) : fetch(O1 + b.ca).then(function (r) { return r.json(); })).then(function (d) { var u = d && d.token && d.token.image_url; if (u) { b.img = u; sdList(); sdTok(); } }).catch(function () {}); });
     }).catch(function (e) { sel.innerHTML = '<option>–</option>'; sdSay(String(e.message || e), true); });
   }
-  // 21.12: token picker with real logos (replaces the plain <select>; the hidden select still holds the value)
+  // token picker with real logos (replaces the plain <select>; the hidden select still holds the value)
   function sdLogo(b) { var fb = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="20" fill="#0052FF"/><text x="20" y="26" font-family="Arial" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">' + String(b.sym || '?').charAt(0).toUpperCase() + '</text></svg>');
     return '<img src="' + esc(b.img || fb) + '" alt="" data-fb="' + fb + '">'; }
   document.addEventListener('error', function (e) { var i = e.target, f = i && i.getAttribute && i.getAttribute('data-fb'); if (f) { i.removeAttribute('data-fb'); i.src = f; } }, true);   // no picture → a letter (inline onerror is blocked by our CSP)
@@ -360,7 +360,7 @@
       launches().then(function (l) {
         var u = String(s.x.username || '').toLowerCase();
         show({ username: s.x.username, avatar: s.x.avatar, wallet: s.embedded, tokens: l.filter(function (t) { return String(t.creator || '').toLowerCase() === u; }),
-          shared: l.filter(function (t) { return String(t.creator || '').toLowerCase() !== u && window.svagShareOf(t, u) > 0; }),   // 25.12: tokens of other people that pay me a part of their creator fees
+          shared: l.filter(function (t) { return String(t.creator || '').toLowerCase() !== u && window.svagShareOf(t, u) > 0; }),   // tokens of other people that pay me a part of their creator fees
           exportKey: function () { window.svagAuth.exportKey(); }, signOut: function () { window.svagAuth.logout(); }, claim: claimAll });
       });
       return;
@@ -377,7 +377,7 @@
     if (xTaken && (s.address || s.authed)) { a.loginX().catch(function () {}); return; }   // that X has its own svagbot → sign in with it
     (s.address || s.authed ? a.linkX() : a.loginX()).catch(function (e) { if (/already|linked/i.test(e && e.message || '')) taken(); });
   });
-  // 20.12: this X was used to sign in before, so it already has its own svagbot account (Privy: linked_to_another_user).
+  // this X was used to sign in before, so it already has its own svagbot account (Privy: linked_to_another_user).
   // It can't be linked to the wallet login; one click signs out of the wallet and signs in with that X instead.
   var xTaken = false;
   function taken() {
@@ -390,7 +390,7 @@
   if (window.svagAuth) onAuth(window.svagAuth.state());
 })();
 
-// signed-out picture: dashed lines from each step card to the mascot, measured so they always touch both (20.12)
+// signed-out picture: dashed lines from each step card to the mascot, measured so they always touch both
 (function () {
   var box = document.querySelector('.cbm'), svg = document.querySelector('[data-cbm-flow]');
   if (!box || !svg) return;

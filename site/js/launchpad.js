@@ -1,4 +1,4 @@
-/* svag launchpad: list + token page. Data: data/launches.json (preview) → later the launcher API.
+/* launchpad: list + token page. Data: data/launches.json (preview) → later the launcher API.
    Live numbers for real tokens: GeckoTerminal public API (already allowed in the site CSP). */
 (function () {
   'use strict';
@@ -19,7 +19,7 @@
   function short(a) { return a.slice(0, 6) + '…' + a.slice(-4); }
 
   function live(t) {   // fills mcap / vol / chg / img for real tokens; demo tokens keep their sample numbers
-    if (t.demo || (t.o1d && t.o1d.market_data && t.o1d.market_data.change_24h != null)) return Promise.resolve(t);   // 22.12: the live service already has the 24h change
+    if (t.demo || (t.o1d && t.o1d.market_data && t.o1d.market_data.change_24h != null)) return Promise.resolve(t);   // the live service already has the 24h change
     return gtFetch(GT + 'tokens/' + t.ca + '?include=top_pools', { headers: { accept: 'application/json' } }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !j.data) return t;
       var a = j.data.attributes || {};
@@ -47,7 +47,7 @@
       t.creatorUsd = fee.creator_raw ? +fee.creator_raw / dec * qu : 0;
       var cs = +cfg.creator_allocation_share || 0, is = +cfg.integrator_allocation_share || 0;
       t.claudeUsd = cs ? t.creatorUsd * is / cs : 0;   // old estimate (kept for tokens without a tax config)
-      var sp = window.svagSplit && window.svagSplit(d);   // 21.12: real split (creator / holders / burn / svag protocol)
+      var sp = window.svagSplit && window.svagSplit(d);   // real split (creator / holders / burn / svag protocol)
       t.split = sp; t.holdersUsd = sp ? sp.holdersUsd : 0; if (sp) { t.claudeUsd = sp.protocolUsd; t.burnUsd = sp.burnUsd; }
       t.tradesLife = +life.trades || 0;
       t.tax = cfg.buy_tax_rate ? +cfg.buy_tax_rate / 1e6 : null; t.taxCfg = cfg; t.protoCfg = (d.launch && d.launch.tax && d.launch.tax.protocol) || null;
@@ -56,8 +56,8 @@
       return t;
     }).catch(function () { return t; });
   }
-  // last-seen token data in localStorage: pages paint at once from it, then refresh (19.12)
-  var KS = 'svag:lp:v5';  // v5 23.12: launchpad (o1 / Clanker)  // v4 21.12: launch posts (BORN FROM) added;   // v2 20.12: $SVAG born-from post changed
+  // last-seen token data in localStorage: pages paint at once from it, then refresh
+  var KS = 'svag:lp:v5';  // launchpad (o1 / Clanker)  // launch posts (BORN FROM) added;   // $SVAG born-from post changed
   function stash(l) { try { localStorage.setItem(KS, JSON.stringify({ at: Date.now(), l: l })); } catch (e) {} return l; }
   function peek() { try { var j = JSON.parse(localStorage.getItem(KS) || 'null'); return j && Date.now() - j.at < 7 * 864e5 ? j.l : null; } catch (e) { return null; } }
   function load(fast, fresh) { return window.svagLaunches().then(function (tokens) { return Promise.all(tokens.map(function (t) { return o1(t, fresh).then(function (t) { return fast ? t : Promise.race([live(t), new Promise(function (ok) { setTimeout(function () { ok(t); }, 1500); })]); }); })); }).then(stash); }
@@ -66,7 +66,7 @@
   function isStock(t) { return !!t.pair && !CRYPTO[t.pair]; }
   function tile(t, i) {
     var up = (t.chg || 0) >= 0, href = t.href || ('/token?ca=' + t.ca);
-    var pad = window.svagPad[t.pad] ? t.pad : 'o1', lg = window.svagPadLg(pad);   // 23.12: where it was launched instead of "live"
+    var pad = window.svagPad[t.pad] ? t.pad : 'o1', lg = window.svagPadLg(pad);   // where it was launched instead of "live"
     var badge = t.pinned ? '<i class="tile-real tile-pin tile-pad mono">' + lg + 'Claude' + "'" + 's token</i>' : t.demo ? '<i class="tile-demo mono">example</i>' : '<i class="tile-real tile-pad p-' + pad + '" title="launched on ' + window.svagPad[pad].name + '">' + lg + window.svagPad[pad].name + '</i>';
     return '<li class="tile reveal-up in' + (t.pinned ? ' is-pin' : '') + '" data-ca="' + esc(String(t.ca).toLowerCase()) + '" style="--d:' + (i * 50) + 'ms"><a href="' + esc(href) + '">' +
       '<div class="tile-img"><img data-tok="' + esc(t.ticker) + '" src="' + esc(t.img) + '" alt="" loading="lazy">' + badge + pairChip(t.pair || 'ETH') + '</div>' +
@@ -100,7 +100,7 @@
     group('.lpf-tabs', 'kind', 'data-kind'); group('.lpf-sort', 'sort', 'data-sort');
     $$('.lpf-view button').forEach(function (b) { b.addEventListener('click', function () {
       $$('.lpf-view button').forEach(function (x) { x.classList.toggle('on', x === b); }); grid.setAttribute('data-view', b.getAttribute('data-view')); }); });
-    // 23.12: own dropdowns (the browser's <select> list ignored our design): button + list, mouse, touch and keyboard
+    // own dropdowns (the browser's <select> list ignored our design): button + list, mouse, touch and keyboard
     var dds = [], dropdown = function (key, first, change) {
       var root = $('[data-dd="' + key + '"]'), name = root.getAttribute('data-dd-label'), items = [], val = '', sig = '';
       root.innerHTML = '<button type="button" class="dd-b" aria-haspopup="listbox" aria-expanded="false"></button><ul class="dd-l" role="listbox" hidden></ul>';
@@ -133,10 +133,10 @@
     var lastChg;
     function keepChg(l) { if (!lastChg) { lastChg = {}; (peek() || []).forEach(function (t) { if (t.chg != null) lastChg[t.ca.toLowerCase()] = t.chg; }); } l.forEach(function (t) { var k = t.ca.toLowerCase(); if (t.chg != null) lastChg[k] = t.chg; else if (lastChg[k] != null) t.chg = lastChg[k]; }); }
     load().then(paint);
-    // 21.12: live numbers like o1: every 15 s (tab visible) fresh o1 data, tiles + stats updated in place,
+    // live numbers like o1: every 15 s (tab visible) fresh o1 data, tiles + stats updated in place,
     // a changed value flashes green (up) or red (down)
     var flash = function (el, dir) { if (!el || !dir) return; el.classList.remove('tick-up', 'tick-down'); void el.offsetWidth; el.classList.add(dir > 0 ? 'tick-up' : 'tick-down'); };
-    // 22.12: the live service tells the page when something changed; the timer is only for when it is down
+    // the live service tells the page when something changed; the timer is only for when it is down
     var tick = 0, L0 = window.svagLive || {};
     window.addEventListener('svag:live', function (e) { if (e.detail.list) load(true, true).then(paint); else update(true); });
     setInterval(function () { if (!document.hidden && !L0.ok) update(); }, 60000);
@@ -163,7 +163,7 @@
       if (l.some(function (t) { return t.demo; })) $('[data-lp-note]').textContent = 'tiles marked "example" are previews of how launches look. real launches come first.';
     }
     function stats(l) {
-      // 22.12: a total is shown only when every token is in it. a half-loaded list used to show e.g. 83 trades of 1,600
+      // a total is shown only when every token is in it. a half-loaded list used to show e.g. 83 trades of 1,600
       if (l.some(function (t) { return !t.demo && !t.pinned && t.volLife == null; })) return;
       var real = l.filter(function (t) { return !t.demo && !t.pinned; }), sum = function (k) { return real.reduce(function (n, t) { return n + (+t[k] || 0); }, 0); };
       $('[data-stat="count"]').textContent = real.length; $('[data-stat="vol"]').textContent = usd(sum('volLife'));
@@ -213,8 +213,8 @@
     var c0 = peek(); if (c0 && c0.some(function (x) { return x.ca.toLowerCase() === ca; })) show(c0);
     load(true).then(function (l) { show(l); var t = l.filter(function (x) { return x.ca.toLowerCase() === ca; })[0];
       if (t && !t.demo) live(t).then(function () { stash(l); show(l); }); });
-    // 21.12: live numbers on the token page too (every 15 s while the tab is visible)
-    var tk = 0, L1 = window.svagLive || {}; setInterval(function () { if (!document.hidden && !L1.ok) load(tk++ % 4 !== 3, true).then(show); }, 60000);   // 22.12: only when the live service is down
+    // live numbers on the token page too (every 15 s while the tab is visible)
+    var tk = 0, L1 = window.svagLive || {}; setInterval(function () { if (!document.hidden && !L1.ok) load(tk++ % 4 !== 3, true).then(show); }, 60000);   // only when the live service is down
     window.addEventListener('svag:live', function (e) { if (e.detail.cas.indexOf(ca) >= 0) load(true, true).then(show); });
     function show(l) {
       var first = !shown++;
@@ -232,7 +232,7 @@
         posttext: t.post_text || (t.via === 'x' ? '@svag_bot launch ' + t.name + ' $' + t.ticker : 'asked @svag_bot in the svagbot chat'),
         postat: t.post_at ? new Date(t.post_at).toLocaleString('en-GB', { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short', year: 'numeric' }) : ago(t.at) + ' ago',
         creatorusd: usd(t.creatorUsd || 0), claudeusd: usd(t.claudeUsd || 0), holdersusd: usd(t.holdersUsd || 0) };
-      // 21.12: the launch post can arrive after the first paint (saved list first, live list later) → repaint BORN FROM
+      // the launch post can arrive after the first paint (saved list first, live list later) → repaint BORN FROM
       if (!first && t.post_text && t.post_text !== shownPost) { shownPost = t.post_text; set('postby', vals.postby); set('postbyname', vals.postbyname); set('postat', vals.postat);
         $$('[data-t="posttext"]').forEach(function (el) { el.innerHTML = esc(vals.posttext).replace(/(@\w+|\$[A-Z]+)/g, '<span class="at">$1</span>'); });
         if (t.avatar) $$('[data-t-avatar]').forEach(function (el) { el.src = t.avatar; });
@@ -258,14 +258,14 @@
       var rest = { creator: sh('creator_allocation_share'), claude: sh('integrator_allocation_share'), holders: sh('dividend_allocation_share'), burn: sh('burn_allocation_share') };
       if (!cfg.creator_allocation_share) rest = { creator: 0.8, claude: 0.2, holders: 0, burn: 0 };
       // o1's protocol fee = 10% of the tax, but at least 0.5% and at most 1% of the trade (launch.tax.protocol); the rest
-      // splits by the token's shares. Checked on BLOCKY 19.12: creator 0.8%, svag 0.2%, o1 0.5% of volume.
+      // splits by the token's shares. Checked on BLOCKY creator 0.8%, svag 0.2%, o1 0.5% of volume.
       var pc = t.protoCfg || { protocol_tax_share: '10000000', minimum_protocol_fee_rate: '500000', maximum_protocol_fee_rate: '1000000' };
       var o1pct = Math.min(tax, Math.max(+pc.minimum_protocol_fee_rate / 1e6, Math.min(+pc.maximum_protocol_fee_rate / 1e6, tax * +pc.protocol_tax_share / 1e8)));
       var side = tax ? (tax - o1pct) / tax : 0;
       var rows = [['creator · @' + t.creator, rest.creator * side, '#B6F569'], ['svag protocol', rest.claude * side, '#3C8AFF'],
         ['holder rewards', rest.holders * side, '#FFD12F'], ['burned', rest.burn * side, '#FC401F'], [ck ? 'Clanker' : 'o1 exchange', tax ? o1pct / tax : 0, 'rgba(255,255,255,.35)']]
         .filter(function (r) { return r[1] > 0; });
-      if (t.feesTo && !t.pinned && rows.length && /^creator/.test(rows[0][0])) {   // 25.12: the creator part paid to several people, one row each
+      if (t.feesTo && !t.pinned && rows.length && /^creator/.test(rows[0][0])) {   // the creator part paid to several people, one row each
         var all = t.feesTo.reduce(function (s, p) { return s + p.percent; }, 0), c0 = rows.shift();
         rows = t.feesTo.map(function (p) { var h = String(p.to); return [(h.toLowerCase() === '@' + String(t.creator).toLowerCase() ? 'creator · ' : 'fee share · ') + (/^0x/.test(h) ? short(h) : h), c0[1] * p.percent / all, c0[2]]; }).concat(rows);
       }
@@ -285,7 +285,7 @@
       if (!first) return;
       if (!t.demo) { window.__tk = t.ca; window.dispatchEvent(new CustomEvent('tk:ready', { detail: t.ca })); }
       else { $('[data-tks-msg]').textContent = 'example token: swap is off'; $('[data-tks-go]').disabled = true; }
-      var more = l.filter(function (x) { return x !== t; }).slice(0, 4); var mo = $('[data-more]'); if (mo) mo.innerHTML = more.map(tile).join('');   // section removed from token.html 20.12
+      var more = l.filter(function (x) { return x !== t; }).slice(0, 4); var mo = $('[data-more]'); if (mo) mo.innerHTML = more.map(tile).join('');   // section removed from token.html
     }
   }
 

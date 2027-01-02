@@ -15,7 +15,7 @@ const log = (...a) => console.log(new Date().toISOString(), '[claimer]', ...a);
 let lastDay = null, running = false, child = null;
 const WATCHDOG_MS = Math.max(1000, Number(process.env.OFF_WATCHDOG_MS) || 10 * 60e3);   // a claim + 2 transfers takes ~1 min; a hung o1/RPC call must not hold the lock forever (MEDIUM-2)
 
-// alerts never carry RPC URLs (may hold an API key) or long hex blobs (security review 02.12, LOW-2)
+// alerts never carry RPC URLs (may hold an API key) or long hex blobs
 async function alert(raw) {
   const msg = redact(raw);
   const tg = process.env.TELEGRAM_BOT_TOKEN, chat = process.env.TELEGRAM_CHAT_ID;

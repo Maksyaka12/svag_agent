@@ -1,4 +1,4 @@
-/* /mcp (31.12.2026): your agent (lime) and svagbot (white) joined by a cable. Loop: the question runs to svagbot,
+/* /mcp: your agent (lime) and svagbot (white) joined by a cable. Loop: the question runs to svagbot,
    an unsigned trade comes back, the agent signs it, an ANTc coin lands on it. onStep(0..3) follows the caption. */
 import { THREE, PI, RM, cl, mix, ease, robot, tex, coinSet, stage } from './scene-kit.js';
 function card() {

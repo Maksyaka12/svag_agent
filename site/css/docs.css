@@ -1,4 +1,4 @@
-/* svagbot.com/docs. A classic docs page, measured after docs.base.org (28.12.2026): 14 px menu, 32/24 px headings, 16/28 text, hairlines, one blue.
+/* svagbot.com/docs. A classic docs page, measured after docs.base.org: 14 px menu, 32/24 px headings, 16/28 text, hairlines, one blue.
    On purpose not the look of the site: the site appears only inside the pictures. Pages come from docs. */
 @font-face { font-family: "Geist"; src: url("../fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: "Geist Mono"; src: url("../fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
@@ -87,7 +87,7 @@ main > footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(-
 }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
-/* 29.12: no lonely words and no broken short cells: dates, names and commands stay on one line on a computer */
+/* no lonely words and no broken short cells: dates, names and commands stay on one line on a computer */
 article p, article li, article td, figcaption, .lead, .note p { text-wrap: pretty; } .flow b, .flow span, .cards span, .route b, .route p span { text-wrap: balance; }
 @media (min-width: 1001px) { td.nw, th.nw, td.nw code { white-space: nowrap; } }
 

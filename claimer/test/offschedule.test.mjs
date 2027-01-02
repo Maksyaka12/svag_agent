@@ -1,4 +1,4 @@
-// Off-schedule claim + split (02.12): pure decisions + the real scheduler.mjs against stubbed chain/o1/claim-split.
+// Off-schedule claim + split: pure decisions + the real scheduler.mjs against stubbed chain/o1/claim-split.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -133,7 +133,7 @@ export const api = async () => { throw new Error('o1 API GET -> HTTP 500'); };`)
   const { msgs, runs } = await runScheduler(d, {}); assert.equal(runs.length, 0); assert.ok(msgs.some((m) => /check failed, nothing sent: o1 API/.test(m)), msgs.join('\n')); done(d);
 });
 
-test('review fixes: alert redaction, private-network RESERVE_URL only, config floors', () => {
+test('hardening: alert redaction, private-network RESERVE_URL only, config floors', () => {
   assert.equal(redact('rpc failed URL: https://base-mainnet.g.alchemy.com/v2/SECRETKEY details'), 'rpc failed URL: <url> details');
   const tx = 'https://basescan.org/tx/0x' + 'ab'.repeat(32); assert.equal(redact('done ' + tx), 'done ' + tx);
   assert.equal(redact('data 0x' + 'f'.repeat(100)), 'data <hex>');

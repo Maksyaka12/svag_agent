@@ -1,4 +1,4 @@
-/* Leaderboard (31.12.2026): three mascots on a podium with their cups, coins jump out of the winner's cup. Loaded by js/leader.js.
+/* Leaderboard: three mascots on a podium with their cups, coins jump out of the winner's cup. Loaded by js/leader.js.
    startScene(section, stageBox) -> { party(), step(dt) }. Coin, robot and stage: scene-kit.js */
 import { THREE, PI, RM, T, Y, cl, ease, rnd, robot, coinSet, stage, tex } from './scene-kit.js';
 const W = 100, D = 84, BS = .92, CS = .56;                // block width and depth, robot and coin scale

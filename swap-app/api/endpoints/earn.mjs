@@ -12,7 +12,7 @@ const TRANSFER = parseAbiItem('event Transfer(address indexed from, address inde
 const SAFE = 12n;            // blocks below head treated as final (Base: 2 s blocks); the newest ones are re-read each time
 const FRESH_MS = 15_000;
 const CONC = 6;
-// 25.12: payouts up to the last build come with the code (npm run seed), a cold start reads only the days after it.
+// payouts up to the last build come with the code (npm run seed), a cold start reads only the days after it.
 // Before: 300+ RPC calls and ~18 s on every cold start, growing by ~11 calls a day.
 const fromSeed = () => ({ to: BigInt(seed.to), logs: seed.logs.map(([w, v, block, tx, logIndex, at]) => ({ to: seed.wallets[w], value: BigInt(v), block: BigInt(block), tx, logIndex, at })) });
 let idx = fromSeed(), tail = { at: 0, head: 0n, logs: [] }, inflight = null;

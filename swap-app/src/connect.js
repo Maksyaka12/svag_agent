@@ -16,7 +16,7 @@ function paint(s) {
   if (s && cur.cached && !restored && !s.ready && !(s.address || s.authed)) return;
   cur = s || cur;
   const on = !!(cur.address || cur.authed);
-  // 21.12: keep a snapshot of the public account state (addresses, X handle/avatar) so the next page paints it at once,
+  // keep a snapshot of the public account state (addresses, X handle/avatar) so the next page paints it at once,
   // before Privy loads; Privy's real state replaces it a moment later (signed out there → cleared here)
   try { if (!on) localStorage.removeItem(KEY); else if (!cur.cached) { const { address, authed, x, embedded, kind, choices } = cur; localStorage.setItem(KEY, JSON.stringify({ address, authed, kind, embedded, choices, x: x && { id: x.id, username: x.username, avatar: x.avatar } })); } } catch (e) {}
   for (const b of btns()) {
@@ -28,13 +28,13 @@ function paint(s) {
     b.append(document.createTextNode(!on ? 'connect' + (sheet ? ' →' : '') : cur.kind === 'privy' && cur.x ? '@' + cur.x.username : short(cur.address) || (cur.x ? '@' + cur.x.username : 'connected')));
   }
   window.dispatchEvent(new CustomEvent('svag:auth', { detail: cur }));
-  // 20.12: X just linked on any page → make the svagbot wallet right away, so the switch shows both accounts
-  // 21.12: also once per page load when the wallet exists: the launcher checks our server signer and the bridge adds it if missing
+  // X just linked on any page → make the svagbot wallet right away, so the switch shows both accounts
+  // also once per page load when the wallet exists: the launcher checks our server signer and the bridge adds it if missing
   if (cur.authed && cur.x && !cur.cached && (!cur.embedded || !checkedSigner) && !making) { making = true; checkedSigner = true; load().then((m) => m.ensureEmbedded()).catch(() => {}).finally(() => { setTimeout(() => { making = false; }, 30000); }); }
 }
 let making = false, checkedSigner = false;
 
-// 20.12: next to the active account in the nav: the OTHER account of the same person (one click switches:
+// next to the active account in the nav: the OTHER account of the same person (one click switches:
 // own wallet ↔ svagbot wallet tied to their X), or a "link X" / "link wallet" pill when only one is there; then sign out.
 const OUT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M14 17l5-5-5-5M19 12H8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const X_SVG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>';
@@ -75,7 +75,7 @@ function extras(b, on) {
   } else alt.hidden = true;
 }
 
-// 20.12: a short note under the nav (e.g. a wallet or X that already belongs to another sign-in)
+// a short note under the nav (e.g. a wallet or X that already belongs to another sign-in)
 function toast(t) {
   const el = document.createElement('div'); el.className = 'nav-toast'; el.textContent = t; document.body.append(el);
   setTimeout(() => el.classList.add('off'), 7000); setTimeout(() => el.remove(), 7600);
@@ -132,7 +132,7 @@ window.svagAuth = {
   fundFrom: async (to, value) => (await load()).fundFrom(to, value),
 };
 let was = false, snap = null; try { const v = localStorage.getItem(KEY); was = !!v; snap = v && v !== '1' ? JSON.parse(v) : null; } catch (e) {}
-// back from the X sign-in page (Privy puts privy_oauth_code in the URL): load Privy right away so it finishes the login (20.12)
+// back from the X sign-in page (Privy puts privy_oauth_code in the URL): load Privy right away so it finishes the login
 const back = /[?&]privy_oauth_code=/.test(location.search);
 if (!was && !back) paint(cur);
 if (was && snap && (snap.address || snap.authed)) paint({ ...snap, cached: true });   // instant nav from the last visit

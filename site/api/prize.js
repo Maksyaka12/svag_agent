@@ -1,4 +1,4 @@
-// Same-origin read of the site prize draw (12.12.2026): GET /api/prize?tx=0x… | ?wallet=0x… | ?draw=1&tx=0x… (instant) → forwards to the payout
+// Same-origin read of the site prize draw: GET /api/prize?tx=0x… | ?wallet=0x… | ?draw=1&tx=0x… (instant) → forwards to the payout
 // worker's public read-only endpoint (Vercel env PRIZE_API_URL, e.g. https://<worker>.up.railway.app). No env → "off" (site stays silent).
 // The draw itself happens in the worker (HMAC with a server secret); nothing the browser sends can change the answer.
 function send(res, status, body) {
@@ -8,7 +8,7 @@ function send(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-// GET /api/prize?winners=1 → public winners board for the leaderboard (22.12)
+// GET /api/prize?winners=1 → public winners board for the leaderboard
 async function winners(res) {
   const base = process.env.PRIZE_API_URL;
   if (!base) return send(res, 200, { state: 'off' });

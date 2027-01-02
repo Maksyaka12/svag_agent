@@ -42,7 +42,7 @@ section, footer { position: relative; }
 .scene-blue { color: #fff; background: radial-gradient(ellipse at 50% 62%, var(--glow) 0%, var(--inner) 32%, var(--outer) 62%, var(--deep) 100%); overflow: hidden; --edge: var(--deep); }
 .scene-night { color: #fff; background: var(--night); --edge: var(--night); }
 .scene-white { background: #fff; --edge: #fff; }
-/* scene changes (31.12): a section with .sheet lies over the end of the previous one with round corners. .fade-t / .fade-b = soft join of two blue sections */
+/* scene changes: a section with .sheet lies over the end of the previous one with round corners. .fade-t / .fade-b = soft join of two blue sections */
 :root { --sheet: clamp(28px, 4vw, 56px); }
 .sheet { z-index: 2; margin-top: calc(var(--sheet) * -1); border-radius: var(--sheet) var(--sheet) 0 0; overflow: clip; }
 section:has(+ .sheet), main:has(+ .sheet) > section:last-child { padding-bottom: calc(var(--end, 90px) + var(--sheet)); }
@@ -879,7 +879,7 @@ html { overflow-x: clip; }
 .bt-m { display: none; }
 @media (max-width: 560px) { .bt-d { display: none; } .bt-m { display: inline; } .bt-h { font-size: 22px; } }
 @media (max-width: 400px) { .bt-main { gap: 14px; } .bt-pct b { font-size: 40px; } }
-/* Claude Maxxing (13.12): second home pill + swap ticket */
+/* Claude Maxxing: second home pill + swap ticket */
 [data-claude-max][hidden] { display: none !important; }
 .promos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin: 0 0 22px; max-width: 100%; }
 .promos .promo { margin: 0; }
@@ -983,7 +983,7 @@ html { overflow-x: clip; }
 }
 
 
-/* ===== stocks maxxers: own night scene under the trade section (08.12, data from /api/v1/payouts) ===== */
+/* ===== stocks maxxers: own night scene under the trade section (data from /api/v1/payouts) ===== */
 .sboard-sec { padding: 96px 0 104px; isolation: isolate;
   background: radial-gradient(ellipse at 50% 0%, rgba(47,114,254,.28) 0%, transparent 55%), radial-gradient(ellipse at 85% 100%, rgba(212,162,127,.16) 0%, transparent 50%), var(--night); }
 .sboard-sec[hidden] { display: none; }
@@ -1065,7 +1065,7 @@ html { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) { .sb-live i, .sb-feed li.is-new, .sb-stat::after { animation: none !important; } }
 @media (max-width: 719px) { .sb-stats { gap: 8px; } .sb-stat { padding: 12px 16px; border-radius: 18px; gap: 14px; } .sb-ico, .sb-stat .coin-sm { width: 44px; height: 44px; } .sb-ico-px svg { width: 28px; height: 28px; } .sb-ico-bot .bot { width: 32px; } .sb-stat b { font-size: 28px; } .sb-stat .mono { margin-top: 5px; } }
 
-/* ===== leaderboard dress-up (08.12): trophy, gold podium, rays + confetti, nav item ===== */
+/* ===== leaderboard dress-up: trophy, gold podium, rays + confetti, nav item ===== */
 :root { --gold: #FFC93C; --gold-d: #B8860B; --silver: #D9DEE8; --silver-d: #8A93A6; --bronze: #D4A27F; --bronze-d: #9C6A45; }
 .sboard-sec { overflow-x: clip;
   background: radial-gradient(ellipse at 50% -6%, rgba(255,201,60,.30) 0%, rgba(255,201,60,.08) 30%, transparent 58%), radial-gradient(ellipse at 12% 100%, rgba(47,114,254,.22) 0%, transparent 50%), radial-gradient(ellipse at 88% 100%, rgba(212,162,127,.16) 0%, transparent 50%), var(--night); }
@@ -1135,7 +1135,7 @@ html { overflow-x: clip; }
 .sb-rt { margin: 0; padding: 7px 11px; font-size: 9.5px; white-space: nowrap; }
 .sb-rt.is-tick { background: rgba(182,245,105,.3); transition: background .15s; }
 
-/* ===== leaderboard v4 (08.12): centred title, live podium with the boss lifting the cup, coin rain, counting totals ===== */
+/* ===== leaderboard: centred title, live podium with the boss lifting the cup, coin rain, counting totals ===== */
 /* coin rain behind everything */
 .lb-rain { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
   -webkit-mask: linear-gradient(180deg, #000 0%, #000 55%, transparent 85%); mask: linear-gradient(180deg, #000 0%, #000 55%, transparent 85%); }
@@ -1247,7 +1247,7 @@ html { overflow-x: clip; }
 .podium { margin-top: clamp(80px, 10vw, 130px); }
 @media (max-width: 520px) { .podium { margin-top: 72px; } }
 
-/* ---- leaderboard v5: compact layout (head = title + totals, main = podium | tabbed board) ---- */
+/* ---- leaderboard: compact layout (head = title + totals, main = podium | tabbed board) ---- */
 .sboard-sec { padding: 72px 0 80px; }
 .lb-head { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .lb-head .lb-top { margin: 0; }
@@ -1309,7 +1309,7 @@ html { overflow-x: clip; }
 }
 @media (min-width: 1024px) { .lb-stage .podium { padding-top: 96px; } }
 
-/* ---- podium v6: info on the pedestal face, 3D top, medal, spotlight, floor ---- */
+/* ---- podium: info on the pedestal face, 3D top, medal, spotlight, floor ---- */
 .lb-stage { overflow: hidden; }
 /* spotlight cone from the top onto #1 + soft floor glow */
 .lb-stage::before { content: ""; position: absolute; left: 50%; top: -10%; width: 70%; height: 110%; transform: translateX(-50%); pointer-events: none;
@@ -1404,7 +1404,7 @@ html { overflow-x: clip; }
   .lb-stage .pod.p1 .pod-block { height: 150px; } .lb-stage .pod.p2 .pod-block { height: 128px; } .lb-stage .pod.p3 .pod-block { height: 116px; }
 }
 
-/* ---- podium v7: clean joined podium, original mascots, everyone celebrates in turn ---- */
+/* ---- podium: clean joined podium, original mascots, everyone celebrates in turn ---- */
 .lb-stage .podium { gap: 0; grid-template-columns: 1fr 1.12fr 1fr; max-width: 560px; }
 .lb-stage .pod-block { padding: 14px 0 0; justify-content: flex-start; border-radius: 0;
   background: linear-gradient(180deg, #fff 0%, #E9EEFF 60%, #D3DCFA 100%);
@@ -1447,7 +1447,7 @@ html { overflow-x: clip; }
 .sw-usd { min-height: 15px; margin-top: 2px; font-size: 11px; letter-spacing: .02em; color: rgba(255,255,255,.55); text-transform: none; }
 .sw-usd:empty::before { content: "\00a0"; }
 
-/* 22.12: claude winners tab */
+/* claude winners tab */
 .sb-list li.sb-empty { display: block; padding: 18px 10px; color: rgba(255,255,255,.7); font-size: 13px; text-align: center; }
 #sb-win-list .sb-who small a { color: var(--lime); font: inherit; text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 520px) { .lb-board-h { flex-wrap: wrap; } .lb-board-h .sb-tabs button { padding: 8px 9px; font-size: 9.5px; letter-spacing: 0; white-space: nowrap; } }
@@ -1455,12 +1455,12 @@ html { overflow-x: clip; }
 .sb-src[hidden] { display: none; }
 .lb-board-h .sb-tabs button { white-space: nowrap; padding-left: 11px; padding-right: 11px; letter-spacing: .02em; }
 @media (max-width: 520px) { .lb-board-h .sb-tabs button { padding-left: 9px; padding-right: 9px; letter-spacing: 0; } }
-/* 28.12: Claude winners, prize status colours (sent keeps the lime) */
+/* Claude winners, prize status colours (sent keeps the lime) */
 #sb-win-list .sb-amt.is-pending { color: #FF9F2E; } #sb-win-list .sb-amt.is-expired { color: #FF5A45; } #sb-win-list .sb-amt.is-expired small { letter-spacing: 0; }
-/* 28.12: phones: the three totals keep one-line labels, so the numbers stand in one row */
+/* phones: the three totals keep one-line labels, so the numbers stand in one row */
 @media (max-width: 560px) { .lb-head .lb-s { padding: 14px 3px; } .lb-head .lb-s .mono { font-size: clamp(7.5px, 2.3vw, 9.5px); letter-spacing: .02em; white-space: nowrap; } }
 
-/* footer (31.12.2026): link columns under the slogan */
+/* footer: link columns under the slogan */
 .ft-cols, .ft-legal { width: 100%; max-width: calc(1180px - 2 * var(--gut)); border-top: 1px solid rgba(255,255,255,.22); text-align: left; }
 .ft-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 20px; padding: 32px 0 34px; }
 .ft-cols h2 { margin: 0 0 10px; font-size: 14px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; color: #fff; }
